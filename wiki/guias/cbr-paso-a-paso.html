@@ -7,7 +7,7 @@
 <!-- página publicada -->
 <!--/ICI:HEAD-->
 <title>Una Ms. Pac-Man que aprende de sus casos · Guías · ICI</title>
-<meta name="description" content="El ejemplo guiado de la Práctica 6: de la plantilla de CBR, que guarda casos pero apenas los usa, a una Ms. Pac-Man que aprende en 50 partidas, con un cambio cada vez medido contra los rivales de referencia, una demo con la base de verdad y lo que le falta.">
+<meta name="description" content="Por dónde empezar la Práctica 6: el proyecto, una primera Ms. Pac-Man con CBR que decide entre cuatro acciones, cómo medirla y una lista larga de ideas para que su base aprenda de verdad.">
 <meta name="author" content="Pablo Gutiérrez Sánchez">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -58,13 +58,13 @@
   <header class="masthead">
     <h1>
       Una Ms.&nbsp;Pac-Man que aprende de sus casos
-      <span class="thin">El ejemplo guiado de la Práctica&nbsp;6: de la plantilla a una base que aprende, un cambio cada vez.</span>
+      <span class="thin">Por dónde empezar la Práctica&nbsp;6: una primera versión que funciona, cómo medirla y muchas ideas para mejorarla.</span>
     </h1>
     <p class="standfirst">
-      Veamos cómo pasar de la plantilla, que guarda casos pero apenas los usa, a una Ms.&nbsp;Pac-Man que en 50 partidas
-      aprende a jugar mejor que una regla escrita a mano. Son cinco cambios pequeños, cada uno con su código y con lo que
-      cambió al medirlo (y no todos salieron bien). Al final tenéis la base de casos de verdad para cotillear, y lo que le
-      falta, que es donde entráis vosotros.
+      Veamos cómo pasar de la plantilla, que guarda casos pero apenas los usa, a una primera Ms.&nbsp;Pac-Man que decide
+      entre cuatro acciones y que ya se puede medir en serio. Es un cambio pequeño y lo tenéis entero, con su código. A
+      partir de ahí, que la base aprenda de verdad es cosa vuestra, y al final hay una lista larga de ideas por las que
+      tirar.
     </p>
   </header>
 
@@ -77,9 +77,8 @@
         volver a explicar qué son.
       </p>
       <p>
-        El código de esta página <strong>no viene en el zip</strong>. Está pensado para que lo vayáis escribiendo sobre la
-        plantilla, un paso cada vez y midiendo después de cada uno, como pide el enunciado. En total son unas cien
-        líneas.
+        El código de esta página <strong>no viene en el zip</strong>: son unas sesenta líneas que podéis copiar sobre la
+        plantilla. Las ideas del final no traen código, sólo una pista para arrancar.
       </p>
 
       <section id="proyecto">
@@ -158,54 +157,13 @@
         </div>
       </section>
 
-      <section id="medir">
+      <section id="basico">
         <div class="sec-head">
           <span class="num">02</span>
-          <h2 class="sec">Cómo he medido cada paso</h2>
+          <h2 class="sec">Una primera versión</h2>
         </div>
         <p>
-          Cuando tenía la versión del paso 4, lancé <code>Curva</code> contra los fantasmas agresivos, y salió
-          esto:
-        </p>
-<pre class="pseudo">                       primeras          últimas         D   2·ET_D
-Aggressive           3699 ± 467       3384 ± 586      -315     1497  ruido</pre>
-        <p>
-          O sea, que según esa curva juega peor después de 50 partidas que al principio. Pero en la misma curva hay
-          partidas de 1&#8239;000 puntos y partidas de 7&#8239;650, y con un ruido así diez partidas no bastan para ver una
-          mejora de unos cientos de puntos, ni para un lado ni para el otro. Si la volvéis a lanzar sale otra cosa.
-        </p>
-        <p>
-          Así que cada versión de esta página la he medido 40 veces desde la base vacía, contra los cinco fantasmas de
-          referencia, y de dos formas:
-        </p>
-        <ul>
-          <li>
-            <strong>La curva.</strong> Lo mismo que hace <code>Curva</code>: 50 partidas seguidas aprendiendo, con el plan B
-            apagado. Me quedo con la media de las diez primeras y la de las diez últimas.
-          </li>
-          <li>
-            <strong>La base congelada.</strong> Como en el <a href="../practicas/practica-6.html#concurso">concurso</a>:
-            después de esas 50 partidas, 20 más con la base que ya no aprende. Es la cifra con la que comparo una versión con
-            otra, porque es la que cuenta en el concurso y porque, como veremos, mientras aprende Ms.&nbsp;Pac-Man también
-            prueba cosas que sabe que no son lo mejor.
-          </li>
-        </ul>
-        <p>
-          Cada cifra de las tablas es la media de 40 repeticiones, o sea, de 800 partidas con la base congelada por rival.
-          Vosotros no necesitáis tanto: con <code>Entrenar 50</code> y luego <code>Comparar</code>, que juega 300 partidas
-          con la base congelada contra cada rival, tenéis una medida parecida, y con tres o cuatro <code>Curva</code>
-          seguidas ya se ve si la forma se repite o era casualidad.
-        </p>
-      </section>
-
-      <section id="pasos">
-        <div class="sec-head">
-          <span class="num">03</span>
-          <h2 class="sec">Cinco cambios, paso a paso</h2>
-        </div>
-        <p>
-          Hice los cambios en este orden, uno cada vez, y después de cada uno medí la versión nueva. Cada paso tiene su
-          versión (v1, v2...) y al final hay una tabla con todas.
+          Lo primero es entender por qué la plantilla no aprende, y luego arreglar lo más gordo con un cambio pequeño.
         </p>
 
         <div class="step" id="paso0">
@@ -300,23 +258,17 @@ Aggressive           3699 ± 467       3384 ± 586      -315     1497  ruido</pr
             <p>
               <strong>Al medirlo:</strong> la base congelada pasa de 1&#8239;578 a 2&#8239;645 puntos de media, que es mucho.
               Pero la curva sigue plana (contra <code>Aggressive</code>, 3&#8239;273 al principio y 3&#8239;375 al final), y
-              eso quiere decir que casi todo lo que ha subido no lo han aprendido los casos. Para saber cuánto, medí dos
-              Ms.&nbsp;Pac-Man fijas, sin casos, con las mismas cuatro acciones:
+              eso quiere decir que casi todo lo que ha subido no lo han aprendido los casos.
             </p>
-            <div class="table-scroll">
-              <table class="ancha">
-                <thead><tr><th scope="col">Sin casos</th><th scope="col">Qué hace en cada cruce</th><th scope="col">Media de los 5 rivales</th></tr></thead>
-                <tbody>
-                  <tr><td>Acciones al azar</td><td>Una de las cuatro, al azar. Es lo que hace la v1 con la base vacía y el plan B apagado.</td><td>2&#8239;438</td></tr>
-                  <tr><td>Regla a mano</td><td>Perseguir si hay un comestible a menos de 60 y el peligroso está a más de 15; ir a la píldora si el peligroso está a menos de 25 y la píldora a menos de 30; huir si el peligroso está a menos de 20; si no, comer.</td><td>2&#8239;820</td></tr>
-                </tbody>
-              </table>
-            </div>
             <p>
-              Con las acciones, elegir al azar ya da 2&#8239;438, así que de los 1&#8239;067 puntos que sube la v1, los casos
-              sólo ponen unos 200. Las dos cifras sirven de vara de medir para el resto de la guía: lo que pase de 2&#8239;438
-              lo ha aprendido la base, y la regla de cuatro líneas, que escribí sin afinar nada, es a lo que
-              hay que ganar.
+              Para saber cuánto sí han aprendido, medí una Ms.&nbsp;Pac-Man sin casos que, en cada cruce,
+              elige una de las cuatro acciones al azar (es lo que hace esta versión con la base vacía y el plan B
+              apagado). Saca 2&#8239;438 de media, así que de los 1&#8239;067 puntos que sube esta versión, los casos sólo
+              ponen unos 200. El resto viene de que las acciones, aunque sea al azar, ya juegan mejor que los movimientos.
+            </p>
+            <p>
+              Esa cifra es vuestra vara de medir: lo que pase de 2&#8239;438 lo ha aprendido la base. Con esto tenéis algo
+              que funciona, que se puede medir y que todavía aprende muy poco, y hacer que aprenda es lo que queda.
             </p>
             <div class="note">
               <span class="note-label">¿Y esto no es decidir con reglas?</span>
@@ -330,360 +282,184 @@ Aggressive           3699 ± 467       3384 ± 586      -315     1497  ruido</pr
           </div>
         </div>
 
-        <div class="step" id="paso2">
-          <span class="step-num">2</span>
-          <div class="step-body">
-            <h3 class="label">Votar entre varios vecinos, según cómo les fue</h3>
-            <p>
-              Copiar al vecino más parecido se cree cualquier caso suelto, y en Ms.&nbsp;Pac-Man hay muchos casos sueltos
-              que salieron bien o mal por pura suerte. En vez de eso, el <code>reuse</code> nuevo mira los 15 casos más
-              parecidos, se queda con los que tienen una similitud de 0,8 o más, y para cada acción calcula la media de sus
-              resultados, pesada por la similitud. Gana la acción con mejor media. Es la votación por resultado de la
-              <a href="tema6/reutilizar.html#votar">página 03 de los apuntes</a>.
-            </p>
-            <p>
-              Además hay que explorar, porque si una acción salió mal la primera vez que se probó en una situación, no
-              volvería a ganar allí nunca, y no sabríamos si fue mala suerte. Así que, mientras aprende, si alguna de las cuatro acciones no
-              aparece entre los vecinos que cuentan, se prueba esa (al azar entre las que falten). Con la base congelada no
-              se explora nunca.
-            </p>
-<div class="codigo"><pre><code><span class="k">static final int</span> K = <span class="n">15</span>;              <span class="c">// cuántos vecinos se miran</span>
-<span class="k">static final double</span> UMBRAL = <span class="n">0.8</span>;     <span class="c">// por debajo, el caso no se parece lo bastante</span>
-
-<span class="k">private</span> Accion reuse(Collection&lt;RetrievalResult&gt; eval) {
-    <span class="c">// de cada acción, la media de los resultados de sus vecinos, pesada por la similitud</span>
-    <span class="k">double</span>[] suma = <span class="k">new double</span>[Accion.values().length], peso = <span class="k">new double</span>[Accion.values().length];
-    <span class="k">for</span> (RetrievalResult rr : SelectCases.selectTopKRR(eval, K)) {
-        <span class="k">if</span> (rr.getEval() &lt; UMBRAL) <span class="k">continue</span>;
-        <span class="k">int</span> a = ((MsPacManSolution) rr.get_case().getSolution()).getAction().ordinal();
-        <span class="k">int</span> r = ((MsPacManResult) rr.get_case().getResult()).getScore();
-        suma[a] += rr.getEval() * r;
-        peso[a] += rr.getEval();
-    }
-    Accion mejor = <span class="k">null</span>;
-    <span class="k">double</span> mejorMedia = Double.NEGATIVE_INFINITY;
-    List&lt;Accion&gt; sinProbar = <span class="k">new</span> ArrayList&lt;&gt;();
-    <span class="k">for</span> (Accion a : Accion.values()) {
-        <span class="k">if</span> (peso[a.ordinal()] == <span class="n">0</span>) { sinProbar.add(a); <span class="k">continue</span>; }
-        <span class="k">double</span> media = suma[a.ordinal()] / peso[a.ordinal()];
-        <span class="k">if</span> (media &gt; mejorMedia) { mejorMedia = media; mejor = a; }
-    }
-    <span class="c">// explorar: mientras aprende, lo que nadie ha probado en esta situación se prueba</span>
-    <span class="k">if</span> (aprender &amp;&amp; !sinProbar.isEmpty())
-        <span class="k">return</span> sinProbar.get((<span class="k">int</span>) (Math.random() * sinProbar.size()));
-    <span class="k">return</span> mejor != <span class="k">null</span> ? mejor : planB(<span class="k">null</span>);    <span class="c">// ningún vecino cuenta: el plan B</span>
-}</code></pre></div>
-            <p>
-              <strong>Al medirlo:</strong> la base congelada sube de 2&#8239;645 a 2&#8239;966, mejor contra los cinco rivales,
-              y ya pasa de la regla a mano. Es el paso que más enseña, porque con las mismas acciones lo único que ha
-              cambiado es cómo se usan los casos.
-            </p>
-            <p>
-              Fijaos, eso sí, en que la base congelada juega bastante mejor que las diez últimas partidas de la curva
-              (contra <code>Aggressive</code>, 3&#8239;907 frente a 3&#8239;366). Mientras aprende, Ms.&nbsp;Pac-Man sigue
-              explorando, y eso cuesta puntos. Volvemos a ello en la <a href="#falta">sección 5</a>.
-            </p>
-          </div>
-        </div>
-
-        <div class="step" id="paso3">
-          <span class="step-num">3</span>
-          <div class="step-body">
-            <h3 class="label">Que morir cuente</h3>
-            <p>
-              El resultado de la plantilla son los puntos ganados en los tres cruces siguientes, así que una decisión que
-              acaba en muerte puede salir con un resultado decente, si por el camino se comió unas cuantas pastillas. El
-              <code>MsPacManStorageManager</code> nuevo se apunta cuántas vidas había al decidir cada caso del búfer, y si al
-              revisarlo hay menos, le resta 1&#8239;000:
-            </p>
-<div class="codigo"><pre><code><span class="k">private final static int</span> CASTIGO_MUERTE = <span class="n">1000</span>;   <span class="c">// lo que se resta si muere dentro de la ventana</span>
-Vector&lt;Integer&gt; vidas = <span class="k">new</span> Vector&lt;&gt;();           <span class="c">// las vidas al decidir cada caso del búfer</span>
-
-<span class="k">public void</span> reviseAndRetain(CBRCase newCase) {
-    buffer.add(newCase);
-    vidas.add(game.getPacmanNumberOfLivesRemaining());
-    <span class="k">if</span> (buffer.size() &lt; TIME_WINDOW)
-        <span class="k">return</span>;
-    CBRCase bCase = buffer.remove(<span class="n">0</span>);
-    reviseCase(bCase, vidas.remove(<span class="n">0</span>));
-    retainCase(bCase);
-}
-
-<span class="k">private void</span> reviseCase(CBRCase bCase, <span class="k">int</span> vidasAlDecidir) {
-    MsPacManDescription description = (MsPacManDescription) bCase.getDescription();
-    <span class="k">int</span> resultValue = game.getScore() - description.getScore();
-    <span class="k">if</span> (game.getPacmanNumberOfLivesRemaining() &lt; vidasAlDecidir)
-        resultValue -= CASTIGO_MUERTE;
-    ((MsPacManResult) bCase.getResult()).setScore(resultValue);
-}</code></pre></div>
-            <p>
-              (Y en <code>close()</code>, lo mismo para los que quedan en el búfer al acabar, recorriendo los dos
-              <code>Vector</code> a la vez.)
-            </p>
-            <p>
-              <strong>Al medirlo:</strong> no cambia nada. La media se queda en 2&#8239;958 frente a 2&#8239;966, que es ruido, y por
-              rivales sube contra <code>Intermedio</code> y <code>Avanzado</code> y baja contra los otros tres, también
-              dentro del ruido. Diría que la ventana de tres cruces es demasiado corta: muchas muertes empiezan por una
-              decisión de hace más de tres cruces, y el castigo se lo lleva la última, que a lo mejor no tenía arreglo.
-              Lo dejo porque tiene sentido que morir cuente en algún sitio, pero que conste que así como está no aporta.
-            </p>
-          </div>
-        </div>
-
-        <div class="step" id="paso4">
-          <span class="step-num">4</span>
-          <div class="step-body">
-            <h3 class="label">Comparar sólo lo que importa</h3>
-            <p>
-              La plantilla compara también los puntos (con un rango de 15&#8239;000) y el tiempo (4&#8239;000), y las
-              distancias con un rango de 650. Con esos rangos, un fantasma a 10 pasos y otro a 75 tienen una similitud de
-              0,9, y casi todo se parece a casi todo (está en la
-              <a href="tema6/similitud.html#local">página 02 de los apuntes</a>). Así que quito los puntos y el tiempo de la
-              similitud, y dejo las distancias entre 0 y 100:
-            </p>
-<div class="codigo"><pre><code><span class="c">// MsPacManCBRengine.configure(): fuera score y time, y las distancias con rango 100</span>
-simConfig.addMapping(<span class="k">new</span> Attribute(<span class="s">"nearestPPill"</span>, MsPacManDescription.<span class="k">class</span>), <span class="k">new</span> Interval(<span class="n">100</span>));
-simConfig.addMapping(<span class="k">new</span> Attribute(<span class="s">"nearestGhost"</span>, MsPacManDescription.<span class="k">class</span>), <span class="k">new</span> Interval(<span class="n">100</span>));
-simConfig.addMapping(<span class="k">new</span> Attribute(<span class="s">"edibleGhost"</span>, MsPacManDescription.<span class="k">class</span>), <span class="k">new</span> Equal());
-
-<span class="c">// MsPacManInput: el tope, igual que el rango</span>
-<span class="k">static final int</span> DISTANCIA_MAX = <span class="n">100</span>;</code></pre></div>
-            <p>
-              Los puntos se siguen guardando en la descripción, porque la revisión los necesita para calcular el
-              resultado. Sólo dejan de contar para decidir qué se parece a qué, que es lo que hace quitar su
-              <code>addMapping</code>.
-            </p>
-            <p>
-              <strong>Al medirlo:</strong> tampoco cambia la media (2&#8239;934 frente a 2&#8239;958), pero sí el reparto, y
-              eso tiene su gracia: sube contra <code>Intermedio</code> (101 puntos) y <code>Avanzado</code> (92), y baja
-              contra <code>Random</code> (149) y <code>Aggressive</code> (117). Diría que contra los fantasmas que juegan
-              bien ayuda comparar sólo las distancias, y que contra los más simples los puntos y el tiempo le servían para
-              distinguir el principio de la partida del final, pero no lo he comprobado. Me quedo con esta versión por ser más sencilla, pero la diferencia está
-              en el ruido.
-            </p>
-          </div>
-        </div>
-
-        <div class="step" id="paso5">
-          <span class="step-num">5</span>
-          <div class="step-body">
-            <h3 class="label">Mirar más vecinos</h3>
-            <p>
-              Con 15 vecinos y cuatro acciones, cada acción tiene de media menos de cuatro casos para votar, y con un
-              resultado tan ruidoso eso es poco. Así que subo <code>K</code> a 30:
-            </p>
-<div class="codigo"><pre><code><span class="k">static final int</span> K = <span class="n">30</span>;              <span class="c">// cuántos vecinos se miran</span></code></pre></div>
-            <p>
-              <strong>Al medirlo:</strong> la base congelada sube de 2&#8239;934 a 3&#8239;057 de media, y esta vez sí es una mejora
-              (dos errores típicos de la diferencia son unos 75 puntos). Sube contra <code>Random</code> (161 puntos),
-              <code>Aggressive</code> (295) y <code>Basico</code> (149), y se queda igual contra <code>Intermedio</code> y
-              <code>Avanzado</code>. Y la curva también se mueve por fin: contra <code>Intermedio</code> pasa de 2&#8239;164 en
-              las diez primeras a 2&#8239;439 en las diez últimas, y contra <code>Aggressive</code> de 3&#8239;631 a 3&#8239;971. El
-              tiempo por decisión no cambia (unos 0,2 a 0,4&nbsp;ms), porque la consulta se sigue comparando con toda la
-              base. Ésta es la versión que se queda.
-            </p>
-          </div>
-        </div>
-
-        <h3 class="label" id="resumen">Todo junto</h3>
-        <p>
-          Puntos de media con la base congelada, después de 50 partidas aprendiendo. Cada cifra es la media de 40
-          repeticiones de 20 partidas; dos errores típicos de la diferencia entre dos versiones son unos 75 puntos en la
-          media de los cinco rivales, y por debajo de eso no se distingue de la suerte.
-        </p>
-        <div class="table-scroll">
-          <table class="ancha cb-resumen">
-            <thead><tr><th scope="col">Versión</th><th scope="col">Random</th><th scope="col">Aggressive</th><th scope="col">Basico</th><th scope="col">Intermedio</th><th scope="col">Avanzado</th><th scope="col">Media</th></tr></thead>
-            <tbody>
-              <tr><td>Plantilla</td><td>1&#8239;887</td><td>2&#8239;057</td><td>1&#8239;387</td><td>1&#8239;362</td><td>1&#8239;197</td><td>1&#8239;578</td></tr>
-              <tr class="tenue"><td>Acciones al azar</td><td>3&#8239;455</td><td>3&#8239;071</td><td>2&#8239;071</td><td>1&#8239;938</td><td>1&#8239;653</td><td>2&#8239;438</td></tr>
-              <tr><td>v1 · acciones</td><td>3&#8239;613</td><td>3&#8239;472</td><td>2&#8239;273</td><td>2&#8239;108</td><td>1&#8239;758</td><td>2&#8239;645</td></tr>
-              <tr class="tenue"><td>Regla a mano</td><td>4&#8239;277</td><td>2&#8239;907</td><td>2&#8239;462</td><td>2&#8239;640</td><td>1&#8239;812</td><td>2&#8239;820</td></tr>
-              <tr><td>v2 · votar</td><td>4&#8239;224</td><td>3&#8239;907</td><td>2&#8239;538</td><td>2&#8239;294</td><td>1&#8239;866</td><td>2&#8239;966</td></tr>
-              <tr><td>v3 · morir cuenta</td><td>4&#8239;160</td><td>3&#8239;866</td><td>2&#8239;438</td><td>2&#8239;375</td><td>1&#8239;950</td><td>2&#8239;958</td></tr>
-              <tr><td>v4 · sólo distancias</td><td>4&#8239;011</td><td>3&#8239;749</td><td>2&#8239;394</td><td>2&#8239;476</td><td>2&#8239;042</td><td>2&#8239;934</td></tr>
-              <tr><td>v5 · 30 vecinos</td><td>4&#8239;172</td><td>4&#8239;044</td><td>2&#8239;543</td><td>2&#8239;490</td><td>2&#8239;034</td><td>3&#8239;057</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          De 1&#8239;578 a 3&#8239;057, casi el doble. Pero fijaos en de dónde sale cada cosa: unos 860 puntos los ponen las
-          acciones solas (lo que saca elegirlas al azar), y los otros 619, de 2&#8239;438 a 3&#8239;057, son lo que ha aprendido la
-          base, que es lo que mide esta práctica. En la media le gana a la regla a mano, pero no contra todos: contra
-          <code>Random</code> (4&#8239;277 frente a 4&#8239;172) y contra <code>Intermedio</code> (2&#8239;640 frente a 2&#8239;490) la
-          regla sigue por delante.
-        </p>
       </section>
 
-      <section id="aprendido">
+      <section id="medir">
         <div class="sec-head">
-          <span class="num">04</span>
-          <h2 class="sec">Lo que ha aprendido la base</h2>
+          <span class="num">03</span>
+          <h2 class="sec">Cómo medir</h2>
         </div>
         <p>
-          Si la curva de 50 partidas sale casi plana, ¿cuándo aprende? Para verlo, congelé la base de la v5 después de
-          0, 1, 2, 5, 10, 20 y 50 partidas de entrenamiento, y con cada una jugué 20 partidas (otra vez 40 veces desde la
-          base vacía). Con 0 partidas no hay casos, y como el plan B está apagado, juega al azar entre las cuatro
-          acciones:
-        </p>
-        <figure>
-          <svg class="cb-fig" viewBox="0 0 600 214" role="img" aria-label="Puntos de media con la base congelada después de 0, 1, 2, 5, 10, 20 y 50 partidas de entrenamiento. Contra Aggressive sube de 3 061 a 4 001, y contra Avanzado de 1 688 a 1 969, por encima de la regla a mano en los dos.">
-<text x="44" y="14" class="cb-t cb-eje">Contra Aggressive</text>
-<line x1="44" x2="286" y1="170.0" y2="170.0" class="cb-rej"/>
-<text x="38" y="173.5" class="cb-t cb-dcha">2 800</text>
-<line x1="44" x2="286" y1="149.4" y2="149.4" class="cb-rej"/>
-<text x="38" y="152.9" class="cb-t cb-dcha">3 000</text>
-<line x1="44" x2="286" y1="128.9" y2="128.9" class="cb-rej"/>
-<text x="38" y="132.4" class="cb-t cb-dcha">3 200</text>
-<line x1="44" x2="286" y1="108.3" y2="108.3" class="cb-rej"/>
-<text x="38" y="111.8" class="cb-t cb-dcha">3 400</text>
-<line x1="44" x2="286" y1="87.7" y2="87.7" class="cb-rej"/>
-<text x="38" y="91.2" class="cb-t cb-dcha">3 600</text>
-<line x1="44" x2="286" y1="67.1" y2="67.1" class="cb-rej"/>
-<text x="38" y="70.6" class="cb-t cb-dcha">3 800</text>
-<line x1="44" x2="286" y1="46.6" y2="46.6" class="cb-rej"/>
-<text x="38" y="50.1" class="cb-t cb-dcha">4 000</text>
-<line x1="44" x2="286" y1="26.0" y2="26.0" class="cb-rej"/>
-<text x="38" y="29.5" class="cb-t cb-dcha">4 200</text>
-<text x="44.0" y="184" class="cb-t cb-centro">0</text>
-<text x="84.3" y="184" class="cb-t cb-centro">1</text>
-<text x="124.7" y="184" class="cb-t cb-centro">2</text>
-<text x="165.0" y="184" class="cb-t cb-centro">5</text>
-<text x="205.3" y="184" class="cb-t cb-centro">10</text>
-<text x="245.7" y="184" class="cb-t cb-centro">20</text>
-<text x="286.0" y="184" class="cb-t cb-centro">50</text>
-<line x1="44" x2="286" y1="159.0" y2="159.0" class="cb-curva v0"/>
-<text x="286" y="154.0" class="cb-t cb-dcha cb-tenue">regla a mano</text>
-<path d="M44.0 143.2 L84.3 116.6 L124.7 81.1 L165.0 77.0 L205.3 52.2 L245.7 58.9 L286.0 46.5" class="cb-curva v5"/>
-<circle cx="44.0" cy="143.2" r="3.2" class="cb-punto"/>
-<circle cx="84.3" cy="116.6" r="3.2" class="cb-punto"/>
-<circle cx="124.7" cy="81.1" r="3.2" class="cb-punto"/>
-<circle cx="165.0" cy="77.0" r="3.2" class="cb-punto"/>
-<circle cx="205.3" cy="52.2" r="3.2" class="cb-punto"/>
-<circle cx="245.7" cy="58.9" r="3.2" class="cb-punto"/>
-<circle cx="286.0" cy="46.5" r="3.2" class="cb-punto"/>
-<text x="48.0" y="134" class="cb-t">3 061</text>
-<text x="286.0" y="38.5" class="cb-t cb-dcha">4 001</text>
-<text x="344" y="14" class="cb-t cb-eje">Contra Avanzado</text>
-<line x1="344" x2="586" y1="170.0" y2="170.0" class="cb-rej"/>
-<text x="338" y="173.5" class="cb-t cb-dcha">1 600</text>
-<line x1="344" x2="586" y1="141.2" y2="141.2" class="cb-rej"/>
-<text x="338" y="144.7" class="cb-t cb-dcha">1 700</text>
-<line x1="344" x2="586" y1="112.4" y2="112.4" class="cb-rej"/>
-<text x="338" y="115.9" class="cb-t cb-dcha">1 800</text>
-<line x1="344" x2="586" y1="83.6" y2="83.6" class="cb-rej"/>
-<text x="338" y="87.1" class="cb-t cb-dcha">1 900</text>
-<line x1="344" x2="586" y1="54.8" y2="54.8" class="cb-rej"/>
-<text x="338" y="58.3" class="cb-t cb-dcha">2 000</text>
-<line x1="344" x2="586" y1="26.0" y2="26.0" class="cb-rej"/>
-<text x="338" y="29.5" class="cb-t cb-dcha">2 100</text>
-<text x="344.0" y="184" class="cb-t cb-centro">0</text>
-<text x="384.3" y="184" class="cb-t cb-centro">1</text>
-<text x="424.7" y="184" class="cb-t cb-centro">2</text>
-<text x="465.0" y="184" class="cb-t cb-centro">5</text>
-<text x="505.3" y="184" class="cb-t cb-centro">10</text>
-<text x="545.7" y="184" class="cb-t cb-centro">20</text>
-<text x="586.0" y="184" class="cb-t cb-centro">50</text>
-<line x1="344" x2="586" y1="108.9" y2="108.9" class="cb-curva v0"/>
-<text x="586" y="103.9" class="cb-t cb-dcha cb-tenue">regla a mano</text>
-<path d="M344.0 144.7 L384.3 104.0 L424.7 111.5 L465.0 100.6 L505.3 88.5 L545.7 66.9 L586.0 63.7" class="cb-curva v5"/>
-<circle cx="344.0" cy="144.7" r="3.2" class="cb-punto"/>
-<circle cx="384.3" cy="104.0" r="3.2" class="cb-punto"/>
-<circle cx="424.7" cy="111.5" r="3.2" class="cb-punto"/>
-<circle cx="465.0" cy="100.6" r="3.2" class="cb-punto"/>
-<circle cx="505.3" cy="88.5" r="3.2" class="cb-punto"/>
-<circle cx="545.7" cy="66.9" r="3.2" class="cb-punto"/>
-<circle cx="586.0" cy="63.7" r="3.2" class="cb-punto"/>
-<text x="348.0" y="158.7" class="cb-t">1 688</text>
-<text x="586.0" y="55.7" class="cb-t cb-dcha">1 969</text>
-</svg>
-          <figcaption>Puntos de media con la base congelada, según cuántas partidas lleva aprendiendo (el eje de abajo no va a escala). La línea discontinua es la regla a mano.</figcaption>
-        </figure>
-        <p>
-          Casi todo lo aprende en las diez primeras partidas, y contra <code>Aggressive</code>, la mitad en las dos
-          primeras. Por eso <code>Curva</code>, que compara las diez primeras con las diez últimas, apenas lo ve: cuando
-          acaba la décima, lo gordo ya está hecho. Para vuestras versiones, ésta es una forma mucho más clara de ver si
-          aprenden que una curva suelta, y se monta con lo que ya trae la plantilla: <code>Entrenar 1</code> y
-          <code>Comparar</code>, luego <code>Entrenar 4</code> y <code>Comparar</code>, y así (cada <code>Entrenar</code>
-          sigue desde donde se quedó la base).
+          Una <code>Curva</code> sola engaña. Compara las diez primeras partidas con las diez últimas, y en Ms.&nbsp;Pac-Man
+          hay partidas de 1&#8239;000 puntos y de más de 7&#8239;000 contra el mismo rival, así que con diez partidas por
+          lado una mejora de unos cientos de puntos no se ve. A mí una versión que sí aprendía me salió en una
+          <code>Curva</code> 315 puntos peor al final que al principio, y al relanzarla salió otra cosa.
         </p>
         <p>
-          Y como la base es un CSV, se puede abrir y ver qué ha aprendido. Ésta es una base de verdad, la de la v5 después
-          de una curva de 50 partidas contra <code>Aggressive</code>, con sus 2&#8239;385 casos. Moved la situación y mirad
-          qué decidiría.
-        </p>
-        <div class="demo" data-cbr="cruce">
-          <div class="demo-head">
-            <span class="demo-label">Ejemplo interactivo</span>
-            <h3>Un cruce, con la base de verdad</h3>
-          </div>
-          <div class="demo-stage"><p class="demo-nojs">Este ejemplo necesita JavaScript. Muestra los 30 casos más parecidos a una situación que elegís vosotros, la media de resultados de cada acción entre ellos y la acción que gana.</p></div>
-          <div class="demo-controls"></div>
-          <p class="demo-read" role="status" aria-live="polite"></p>
-        </div>
-        <div class="note tip">
-          <span class="note-label">Qué probar</span>
-          <ul>
-            <li>Comestible "Sí", fantasma a 3 y píldora a 20, y pasad la base de "1 partida" a "5" y a "50". Tras una partida
-              sólo hay un caso que se parezca (un huir que sacó 0 puntos), y tras cinco ya hay siete casos de perseguir con
-              775 de media. Es la curva de arriba, en un solo cruce.</li>
-            <li>Como arranca la demo (comestible, fantasma a 8, píldora a 60, 50 partidas) gana huir, con un solo caso de
-              2&#8239;420 puntos (el 2&#8239;293, que seguramente se comió varios fantasmas seguidos), frente a 22 casos de
-              perseguir con 639 de media. Una media de un solo caso se cree cualquier golpe de suerte. ¿Cómo lo
-              arreglaríais?</li>
-            <li>Comestible "No", fantasma a 8 y píldora a 20: las cuatro acciones salen con medias parecidas, entre 250 y
-              450. Con un fantasma peligroso encima la base no tiene claro qué hacer, porque la descripción no le dice por
-              dónde viene, y huir y comer pueden ser el mismo movimiento o los contrarios según el cruce.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="falta">
-        <div class="sec-head">
-          <span class="num">05</span>
-          <h2 class="sec">Lo que le falta</h2>
-        </div>
-        <p>
-          Esta Ms.&nbsp;Pac-Man aprende, pero está lejos de estar acabada. Esto es lo siguiente que probaría yo, y por
-          dónde empezar es cosa vuestra:
+          Las cifras de esta página son medias de 40 repeticiones desde la base vacía contra los cinco rivales de
+          referencia, siempre con la base congelada después de 50 partidas, como en el
+          <a href="../practicas/practica-6.html#concurso">concurso</a>. Vosotros no necesitáis tanto:
         </p>
         <ul>
           <li>
-            <strong>Explora siempre.</strong> En las versiones de los pasos 3 y 4 medí qué parte de las decisiones son
-            exploración, y no baja con las partidas: entre el 15 y el 19&nbsp;%, al principio y al final. Diría que es porque,
-            cuando una acción gana en una situación, sus casos van llenando los vecinos, las demás dejan de aparecer entre
-            ellos y se vuelven a explorar. Explorar con una probabilidad que vaya bajando, o buscar las acciones que faltan
-            entre más vecinos de los que votan, son dos formas de atacarlo. Se notaría en la curva, más que en la base
-            congelada.
+            <code>Entrenar 50</code> y luego <code>Comparar</code>, que juega 300 partidas con la base congelada contra cada
+            rival. Es la medida buena para decidir si una versión es mejor que otra.
           </li>
           <li>
-            <strong>Las medias de pocos casos.</strong> Es el segundo "Qué probar" de la demo: un caso suelto con suerte
-            le gana a veinte que dicen otra cosa. Se puede pedir un mínimo de casos, o tirar hacia 0 las medias que tienen
-            pocos.
+            Tres o cuatro <code>Curva</code> seguidas, para ver si la forma se repite o era casualidad. Mirad también la
+            primera decena: la base suele aprender sobre todo al principio, y comparar las diez primeras con las diez
+            últimas eso no lo ve. <code>Entrenar 1</code>, <code>Comparar</code>, <code>Entrenar 4</code>,
+            <code>Comparar</code>... lo enseña mejor.
           </li>
           <li>
-            <strong>La descripción.</strong> Son tres números. No sabe por dónde viene el fantasma, ni cuánto le queda al
-            comestible, ni cuántas pastillas quedan. Cada atributo nuevo son los
-            <a href="tema6/jcolibri.html#atributo">cuatro sitios de los apuntes</a>, y una base nueva.
-          </li>
-          <li>
-            <strong>El resultado.</strong> Tres cruces, y un castigo por morir que no aportó nada. La ventana, el castigo y
-            qué cuenta como resultado son decisiones vuestras, y el paso 3 dice que no son obvias.
-          </li>
-          <li>
-            <strong>La base sólo crece.</strong> Tras 50 partidas tiene entre 2&#8239;000 y 4&#8239;400 casos según el rival, y
-            cada decisión tarda de 0,2 a 0,4&nbsp;ms, lejos de los 40&nbsp;ms. Aquí no es un problema, pero si cambiáis la
-            ventana o la búsqueda, vigiladlo. Y quitar casos repetidos o ruidosos puede mejorar las decisiones además del
-            tiempo (está en la <a href="tema6/revisar-retener.html#retener">página 04 de los apuntes</a>).
-          </li>
-          <li>
-            <strong>La regla a mano.</strong> Sigue ganando contra <code>Random</code> e <code>Intermedio</code>, así que
-            hay situaciones que la base todavía no distingue, o que no ha visto bastante.
+            Mientras aprende, Ms.&nbsp;Pac-Man prueba cosas que no son lo mejor que sabe (si exploráis, que es una de las
+            ideas de abajo), así que comparad versiones siempre con la base congelada.
           </li>
         </ul>
+      </section>
+
+      <section id="ideas">
+        <div class="sec-head">
+          <span class="num">04</span>
+          <h2 class="sec">Ideas para que aprenda</h2>
+        </div>
         <p>
-          Lo que cuenta, como en esta página, es que cada cambio vaya medido contra el anterior y apuntado en el diario,
-          también los que no salen.
+          Esto es lo que probaría yo a partir de la primera versión, sin ningún orden. Algunas las he probado y otras no, y
+          de las que he probado no todas salieron bien, así que no os fiéis del título de ninguna: medidla. Podéis hacer
+          las que queráis, en el orden que queráis, o inventar otras. La etiqueta de cada una dice qué fase del ciclo
+          toca.
+        </p>
+        <p>
+          Casi todas se hacen igual: un cambio en <code>MsPacManCBRengine</code> (o en la descripción, la solución o el
+          resultado), <code>Entrenar</code> desde la base vacía y <code>Comparar</code> contra la versión anterior. Si el
+          cambio toca la descripción o el resultado, la base vieja ya no vale: borradla.
+        </p>
+<div class="misiones">
+<article class="mision idea" id="idea-votar">
+  <div>
+    <h3>Votar entre varios vecinos <span class="chip free">Reutilizar</span></h3>
+    <p>La primera versión copia al vecino más parecido, y en Ms.&nbsp;Pac-Man hay muchos casos que salieron bien o mal por pura suerte. Mirad varios vecinos y quedaos con la acción a la que mejor le fue entre ellos. Está en la <a href="tema6/reutilizar.html#votar">página 03 de los apuntes</a>.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p><code>SelectCases.selectTopKRR(evaluados, k)</code> ya os da los <code>k</code> más parecidos, cada uno con su similitud.</p>
+<pre class="pseudo"><b>para cada</b> acción:
+    media(acción) = resultados de los vecinos que la hicieron,
+                    pesados por su similitud
+<b>devolver</b> la acción con mejor media</pre>
+    </details>
+  </div>
+</article>
+<article class="mision idea" id="idea-olvidar">
+  <div>
+    <h3>Olvidar casos <span class="chip free">Retener</span></h3>
+    <p>La base sólo crece: cada cruce de cada partida es un caso nuevo, aunque ya haya cien iguales. Probad a no guardar los casos que no aportan, o a quitar los que contradicen a sus vecinos. Hay varias formas en la <a href="tema6/revisar-retener.html#retener">página 04 de los apuntes</a>.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p>Además del resultado, vigilad el tamaño de la base y el tiempo por decisión, que tienen que quedar lejos de los 40&nbsp;ms.</p>
+    </details>
+  </div>
+</article>
+<article class="mision idea" id="idea-explorar">
+  <div>
+    <h3>Probar lo que no se ha probado <span class="chip free">Reutilizar</span></h3>
+    <p>Si en una situación la primera acción que se probó salió mal, y nunca se prueba otra, la base no sabrá nunca si había algo mejor. De vez en cuando, en vez de lo que dicen los vecinos, probad una acción que no aparece entre ellos.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p>Sólo tiene sentido mientras aprende: con la base congelada, como en el concurso, no se explora.</p>
+<pre class="pseudo"><b>si</b> estoy aprendiendo <b>y</b> hay acciones sin probar entre los vecinos:
+    <b>con probabilidad</b> p: devolver una de ellas
+devolver lo que digan los vecinos</pre>
+    </details>
+  </div>
+</article>
+<article class="mision idea" id="idea-morir">
+  <div>
+    <h3>Que morir cuente <span class="chip free">Revisar</span></h3>
+    <p>El resultado de un caso son los puntos de los cruces siguientes. Un caso en el que Ms.&nbsp;Pac-Man se comió una pastilla y luego murió puede salir igual de bien que uno en el que no pasó nada. Restad algo si pierde una vida dentro de la ventana.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p><code>game.getPacmanNumberOfLivesRemaining()</code> en el cruce del caso y en el de la revisión. Cuánto restar es parte del experimento.</p>
+    </details>
+  </div>
+</article>
+<article class="mision idea" id="idea-descripcion">
+  <div>
+    <h3>Quitar lo que no sirve <span class="chip free">Descripción</span></h3>
+    <p>La descripción de la plantilla lleva la puntuación y el tiempo de la partida. ¿Ayudan a decidir qué hacer en un cruce, o sólo hacen que dos situaciones iguales parezcan distintas porque una pasa al principio y otra al final?</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p>Quitar un atributo es más fácil que añadirlo: basta con sacarlo de la similitud en <code>configure()</code>, sin tocar el CSV.</p>
+    </details>
+  </div>
+</article>
+<article class="mision idea" id="idea-referencia">
+  <div>
+    <h3>Una regla a la que ganar <span class="chip free">Medir</span></h3>
+    <p>La Ms.&nbsp;Pac-Man de las acciones al azar dice cuánto aprende la base. Una regla de cuatro líneas escrita a mano (huir si el fantasma está cerca, ir a la píldora si...) dice si lo que aprende vale la pena. Medidla igual que vuestras versiones y ponedla en la tabla.</p>
+  </div>
+</article>
+<article class="mision idea" id="idea-k">
+  <div>
+    <h3>Cuántos vecinos <span class="chip free">Recuperar</span></h3>
+    <p>Si votáis entre varios vecinos, ¿cuántos? Pocos se creen la suerte de un caso suelto, y muchos mezclan situaciones que no se parecen. Probad varios valores y quedaos con el que mida mejor.</p>
+  </div>
+</article>
+<article class="mision idea" id="idea-pocos">
+  <div>
+    <h3>No fiarse de un caso suelto <span class="chip free">Reutilizar</span></h3>
+    <p>Aunque votéis, una acción con un solo caso que salió muy bien puede ganar a otra con veinte casos que salieron bastante bien. Pedid un mínimo de casos, o tirad hacia abajo la media de las acciones que tienen pocos.</p>
+  </div>
+</article>
+<article class="mision idea" id="idea-atributo">
+  <div>
+    <h3>Un atributo nuevo <span class="chip free">Descripción</span></h3>
+    <p>La descripción no sabe por dónde viene el fantasma, ni cuánto le queda al comestible, ni cuántas pastillas quedan en el nivel. Elegid lo que creáis que cambia la decisión y añadidlo. Son los <a href="tema6/jcolibri.html#atributo">cuatro sitios de los apuntes</a>.</p>
+  </div>
+</article>
+<article class="mision idea" id="idea-similitud">
+  <div>
+    <h3>Afinar la similitud <span class="chip free">Recuperar</span></h3>
+    <p>Cada atributo tiene su función de similitud y su rango, y la global los mezcla. ¿Un fantasma a 10 pasos se parece a uno a 30? ¿Pesa lo mismo la distancia al fantasma que a la píldora? Está en la <a href="tema6/similitud.html#local">página 02 de los apuntes</a>.</p>
+  </div>
+</article>
+<article class="mision idea" id="idea-umbral">
+  <div>
+    <h3>Si nadie se parece <span class="chip free">Reutilizar</span></h3>
+    <p>Con la base casi vacía, el vecino más parecido puede no parecerse en nada. Poned un umbral de similitud, y por debajo, otra cosa: explorar, o el plan B. Los apuntes lo cuentan en <a href="tema6/reutilizar.html#sin-caso">cuando no hay un caso parecido</a>.</p>
+  </div>
+</article>
+<article class="mision idea" id="idea-ventana">
+  <div>
+    <h3>La ventana del resultado <span class="chip free">Revisar</span></h3>
+    <p>La plantilla mira los puntos de los tres cruces siguientes. Con una ventana más corta, una buena acción que tarda en dar puntos (ir a la píldora) sale mal; con una más larga, el resultado mezcla lo que hicieron otros casos. Probad otras, o medir otra cosa que no sean puntos.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p>La <a href="tema6/revisar-retener.html#revisar">página 04 de los apuntes</a> tiene una demo con la ventana.</p>
+    </details>
+  </div>
+</article>
+<article class="mision idea" id="idea-acciones">
+  <div>
+    <h3>Otras acciones <span class="chip free">Solución</span></h3>
+    <p>Las cuatro acciones de la guía son las más simples. Huir lejos de todos los fantasmas y no sólo del más cercano, huir hacia la píldora, comer pastillas lejos de los fantasmas... Cada acción nueva es una opción más entre las que elige la base, y también más casos que hace falta ver.</p>
+  </div>
+</article>
+<article class="mision idea" id="idea-rival">
+  <div>
+    <h3>Una base por rival <span class="chip free">Retener</span></h3>
+    <p>Lo que funciona contra unos fantasmas que persiguen no tiene por qué funcionar contra otros que se mueven al azar. Se puede tener una base por rival, o meter algo del rival en la descripción. Los apuntes lo cuentan en <a href="tema6/revisar-retener.html#por-rival">una base por rival</a>.</p>
+  </div>
+</article>
+<article class="mision idea" id="idea-frio">
+  <div>
+    <h3>Empezar con algo <span class="chip free">Retener</span></h3>
+    <p>Con la base vacía, las primeras partidas son a ciegas. Se puede entrenar antes contra varios rivales, o llenar la base con partidas de una Ms.&nbsp;Pac-Man de reglas para que aprenda de ella. Está en <a href="tema6/revisar-retener.html#frio">el arranque en frío</a>.</p>
+  </div>
+</article>
+</div>
+        <p>
+          Sea cual sea la que probéis, lo que cuenta es que cada cambio vaya medido contra el anterior y apuntado en el
+          diario, también los que no salen.
         </p>
       </section>
 
@@ -700,17 +476,16 @@ simConfig.addMapping(<span class="k">new</span> Attribute(<span class="s">"edibl
           <h2 id="en-esta-pagina">En esta página</h2>
           <ol>
             <li><a href="#proyecto">El proyecto de partida</a></li>
-            <li><a href="#medir">Cómo he medido</a></li>
-            <li><a href="#pasos">Cinco cambios</a></li>
-            <li><a href="#aprendido">Lo que ha aprendido</a></li>
-            <li><a href="#falta">Lo que le falta</a></li>
+            <li><a href="#basico">Una primera versión</a></li>
+            <li><a href="#medir">Cómo medir</a></li>
+            <li><a href="#ideas">Ideas para que aprenda</a></li>
           </ol>
         </nav>
         <nav aria-labelledby="de-la-practica">
           <h2 id="de-la-practica">Práctica 6</h2>
           <ol>
             <li><a href="../practicas/practica-6.html"><span>00</span>El enunciado</a></li>
-            <li><a href="cbr-paso-a-paso.html" aria-current="page"><span>01</span>Una Ms.&nbsp;Pac-Man que aprende</a></li>
+            <li><a href="cbr-paso-a-paso.html" aria-current="page"><span>01</span>Por dónde empezar</a></li>
             <li><a href="tema6/jcolibri.html"><span>02</span>CBR en Ms.&nbsp;Pac-Man</a></li>
           </ol>
         </nav>
@@ -741,8 +516,6 @@ simConfig.addMapping(<span class="k">new</span> Attribute(<span class="s">"edibl
   <!--/ICI:FOOT-->
 </div>
 
-<script src="../assets/js/cbr-base.js" defer></script>
-<script src="../assets/js/cbr.js" defer></script>
 <script src="../assets/js/ici.js" defer></script>
 </body>
 </html>

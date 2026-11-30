@@ -1654,6 +1654,9 @@ table caption {
 
 /* una pista dentro de una misión: plegada y discreta */
 .mision details.pista { margin: .3rem 0 0; }
+/* las ideas de la guía de la P6: tarjetas de misión sin cristal ni puntos */
+.mision.idea { grid-template-columns: minmax(0, 1fr); }
+.mision.idea > div > :is(h3, h4):first-child { grid-column: 1 / -1; grid-row: auto; }
 .mision details.pista summary { cursor: pointer; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--maze); }
 .mision details.pista p { margin: .45rem 0 0; font-size: .92rem; color: var(--ink-2); }
 
@@ -2908,28 +2911,6 @@ figure.lab-uno { max-width: 17rem; }
 .cb-fantasma { fill: var(--blinky); }
 .cb-ruta { fill: none; stroke: var(--ok); stroke-width: 2.4; marker-end: url(#cb-punta-ok); }
 .cb-ruta.mala { stroke: var(--bad); marker-end: url(#cb-punta-mal); }
-/* la demo del cruce, en la guía de la P6: cuatro acciones, sus vecinos y sus medias */
-.cb-pers { fill: var(--inky); }
-.cb-barra.cb-comer { fill: var(--ok); } .cb-barra.cb-huir { fill: var(--blinky); }
-.cb-barra.cb-pers { fill: var(--inky); } .cb-barra.cb-pild { fill: var(--maze); }
-.cb-vecinos { margin: 0; border-bottom: 1px solid var(--line-soft); max-height: 19rem; overflow-y: auto; }
-.cb-vecinos thead th { position: sticky; top: 0; background: var(--surface); }
-.cb-vecinos table { min-width: 36rem; font-size: .8rem; }
-.cb-vecinos td:first-child, .cb-vecinos th:first-child { color: var(--ink-3); }
-.cb-vecinos td.cb-acc { text-align: left; font-weight: 600; }
-.cb-vecinos td.cb-comer { color: var(--ok); } .cb-vecinos td.cb-huir { color: var(--blinky); }
-.cb-vecinos td.cb-pers { color: var(--inky); } .cb-vecinos td.cb-pild { color: var(--maze); }
-.cb-vecinos tr.cb-fuera td { opacity: .45; text-decoration: line-through; }
-.cb-medias { max-width: 40rem; margin: .4rem auto; }
-/* la curva de aprendizaje de la guía */
-.cb-curva { fill: none; stroke-width: 2.2; }
-.cb-curva.v0 { stroke: var(--ink-3); stroke-dasharray: 4 3; } .cb-curva.v1 { stroke: var(--clyde); }
-.cb-curva.v5 { stroke: var(--ok); }
-.cb-fig { display: block; width: 100%; max-width: 44rem; height: auto; margin: 0 auto; }
-.cb-punto { fill: var(--ok); stroke: var(--surface); stroke-width: 1.2; }
-.cb-resumen { min-width: 40rem; font-variant-numeric: tabular-nums; }
-.cb-resumen td + td, .cb-resumen th + th { text-align: right; }
-.cb-resumen tr.tenue td { color: var(--ink-3); font-style: italic; }
 
 /* ---- tema bonus: Código Secreto (assets/js/codenames.js) ----
    Los colores de la tarjeta: rojo, azul, neutral y el asesino. Cada carta con
