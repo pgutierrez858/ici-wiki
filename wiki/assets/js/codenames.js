@@ -375,6 +375,8 @@
       var ver = c.vista || o.clave;
       if (ver) b.classList.add('cn-' + c.color, c.vista ? 'vista' : 'clave');
       if (o.marca && o.marca.indexOf(k) >= 0) b.classList.add('marca');
+      if (o.apunta === k) b.classList.add('apunta');
+      if (o.recien === k) { b.classList.add('recien'); if (o.gira) b.classList.add('gira'); }
       if (ver) b.appendChild(el('span', 'cn-tipo', NOMBRE[c.color]));
       b.appendChild(el('span', 'cn-w', may(c.w)));
       b.setAttribute('aria-label', may(c.w) + (ver ? ', ' + NOMBRE[c.color] : '') + (c.vista ? ', descubierta' : ''));
@@ -755,9 +757,21 @@
 
     function empieza() {
       token++;
-      st = { p: partida(conf.semilla), fase: 'pista', pista: null, cola: null, vista: 'publica', cortina: null, log: [], aviso: '', sugerencia: '' };
+      st = { p: partida(conf.semilla), fase: 'pista', pista: null, cola: null, vista: 'publica', cortina: null, log: [], aviso: '', sugerencia: '',
+        anuncio: null, recien: -1, gira: false, apunta: -1, antes: null };
       try { history.replaceState(null, '', '#semilla=' + conf.semilla); } catch (e) { /* sin historial, da igual */ }
+      var e = st.p.empieza, hs = humanos();
+      anuncia('inicio', e, 'Empieza el ' + NOMBRE[e], 'Tiene 9 cartas que descubrir y el ' + NOMBRE[OTRO[e]] + ' 8. ' + piensa(e) + ' ' +
+        (hs.length > 1 ? 'Jugáis ' + hs.length + ' personas: los colores sólo se enseñan detrás de la cortina.' :
+         hs.length === 1 ? 'Juegas de ' + nomPuesto(hs[0].eq, hs[0].rol) + '; el resto lo lleva la máquina.' :
+         'Sólo máquinas: se ve la tarjeta y, en el historial, por qué da cada pista.'));
       paso();
+    }
+
+    // El rótulo de encima del tablero: qué acaba de pasar y qué viene ahora.
+    function anuncia(tipo, eq, titulo, texto) { st.anuncio = { tipo: tipo, eq: eq, titulo: titulo, texto: texto || '', nuevo: true }; }
+    function piensa(eq) {
+      return conf.puestos[eq].jefe === 'persona' ? 'Su jefe de espías tiene que dar una pista.' : 'Su jefe de espías (máquina) está pensando una pista…';
     }
 
     // Decide qué toca ahora y qué se enseña.
@@ -777,8 +791,9 @@
       } else st.vista = 'publica';
       pinta();
       if (!persona) {
-        var yo = token;
-        setTimeout(function () { if (yo === token) maquina(); }, st.fase === 'pista' ? 700 : 850);
+        // la máquina espera lo justo para que se pueda leer el rótulo anterior
+        var yo = token, espera = st.fase === 'pista' ? 1400 : st.pista.probadas ? 1200 : 1900;
+        setTimeout(function () { if (yo === token) maquina(); }, espera);
       }
     }
 
@@ -789,7 +804,13 @@
         ponPista(q.i, q.n, 'máquina', q);
       } else {
         if (!st.cola) st.cola = adivina(p, st.pista.i, st.pista.n, 0);
-        prueba(st.cola.shift());
+        // antes de descubrirla, la señala un momento
+        var k = st.cola.shift(), yo = token;
+        st.apunta = k;
+        anuncia('apunta', eq, 'El agente ' + NOMBRE[eq] + ' (máquina) va a tocar ' + may(p.cartas[k].w) + '…',
+          'De las que quedan, es la que más se parece a ' + may(st.pista.w) + '.');
+        pinta();
+        setTimeout(function () { if (yo === token) { st.apunta = -1; prueba(k); } }, 900);
       }
     }
 
@@ -806,43 +827,91 @@
       }
       st.log.unshift(ent);
       st.fase = 'adivinar'; st.cola = null; st.aviso = ''; st.sugerencia = '';
+      anuncia('pista', eq, 'Pista del ' + NOMBRE[eq] + ': ' + may(PAL[i]) + ' · ' + n, agentePersona
+        ? 'Os toca adivinar: tocad las cartas que creáis vuestras, hasta ' + (n + 1) + '.'
+        : 'Ahora adivina el agente ' + NOMBRE[eq] + ' (máquina).');
       paso();
     }
 
+    var CARTA = { R: 'roja', A: 'azul', N: 'neutral' };
     function prueba(k) {
-      var p = st.p, eq = p.turno, res = descubre(p, k);
-      st.pista.quedan--; st.pista.probadas++;
-      st.log[0].intentos.push({ w: p.cartas[k].w, color: res.color });
-      if (!res.sigue || st.pista.quedan <= 0 || (st.cola && !st.cola.length)) finTurno();
-      else paso();
+      var p = st.p, eq = p.turno, otro = OTRO[eq], c = p.cartas[k], res = descubre(p, k), pi = st.pista;
+      pi.quedan--; pi.probadas++;
+      st.recien = k; st.gira = true;
+      st.log[0].intentos.push({ w: c.w, color: res.color });
+      var t = 'El agente ' + NOMBRE[eq] + ' toca ' + may(c.w);
+      if (p.ganador) {
+        var m = 'El agente ' + NOMBRE[eq] + ' ha tocado ' + may(c.w) + (p.porAsesino ? ', que era el asesino.' :
+          p.ganador === eq ? ', su última carta ' + CARTA[eq] + '.' :
+          ', que era la última carta ' + CARTA[otro] + ': el ' + NOMBRE[otro] + ' ya no tiene ninguna por descubrir.');
+        st.log[0].fin = m;
+        anuncia('fin', p.ganador, 'Gana el ' + NOMBRE[p.ganador], m + ' Ya se ve la tarjeta entera.');
+        paso();
+        return;
+      }
+      if (!res.sigue) {
+        cambio(t + (res.color === 'N' ? ': es neutral' : ': es ' + CARTA[otro] + ', del otro equipo'),
+          res.color === 'N' ? 'Ha tocado una neutral.' : 'Ha tocado una carta del ' + NOMBRE[otro] + ', que ya tiene una menos.');
+      } else if (pi.quedan <= 0 || (st.cola && !st.cola.length)) {
+        cambio(t + ': es ' + CARTA[eq] + ', ¡acierto!', st.cola
+          ? 'Ya ha probado ' + (pi.n === 1 ? 'la carta' : 'las ' + pi.n + ' cartas') + ' de la pista y se planta.'
+          : 'Ha agotado los ' + pi.probadas + ' intentos.');
+      } else {
+        anuncia('acierto', eq, t + ': es ' + CARTA[eq] + ', ¡acierto!', st.cola
+          ? 'Sigue adivinando.' : 'Podéis seguir (os ' + (pi.quedan === 1 ? 'queda 1 intento' : 'quedan ' + pi.quedan + ' intentos') + ') o plantaros.');
+        paso();
+      }
     }
-    function finTurno() {
-      if (!st.p.ganador) pasaTurno(st.p);
-      st.fase = 'pista'; st.pista = null; st.cola = null;
+    // El turno se acaba: se queda a la vista qué ha pasado y, al rato (o con "Seguir"), pasa al otro equipo.
+    function cambio(titulo, motivo) {
+      var eq = st.p.turno, yo = ++token;
+      st.log[0].fin = motivo;
+      st.fase = 'cambio';
+      anuncia('cambio', eq, titulo, motivo + ' Se acaba el turno del ' + NOMBRE[eq] + ': ahora le toca al ' + NOMBRE[OTRO[eq]] + '.');
+      pinta();
+      setTimeout(function () { if (yo === token) sigueTurno(); }, 3500);
+    }
+    function sigueTurno() {
+      if (st.fase !== 'cambio') return;
+      pasaTurno(st.p);
+      var eq = st.p.turno;
+      st.fase = 'pista'; st.pista = null; st.cola = null; st.recien = -1;
+      anuncia('turno', eq, 'Turno del ' + NOMBRE[eq], piensa(eq));
       paso();
+    }
+    function plantarse() {
+      var n = st.pista.probadas;
+      cambio('El agente ' + NOMBRE[st.p.turno] + ' se planta', 'Ha probado ' + n + (n === 1 ? ' carta.' : ' cartas.'));
     }
 
     function pinta() {
-      var p = st.p, eq = p.turno, hs = humanos();
+      var p = st.p, eq = p.turno;
       var clave = st.vista === 'todo' || (st.vista === 'jefe-R' || st.vista === 'jefe-A');
       var rol = st.fase === 'pista' ? 'jefe' : 'agente';
-      var persona = st.fase !== 'fin' && conf.puestos[eq][rol] === 'persona';
+      var persona = (st.fase === 'pista' || st.fase === 'adivinar') && conf.puestos[eq][rol] === 'persona';
+      var color = ' cn-turno-' + (st.fase === 'fin' ? p.ganador : eq);
 
       estado.innerHTML = '';
+      estado.className = 'cn-estado' + color;
+      var q = { R: quedan(p, 'R'), A: quedan(p, 'A') };
       ['R', 'A'].forEach(function (e) {
-        var s = el('span', 'cn-marcador cn-' + e + (e === eq && st.fase !== 'fin' ? ' turno' : ''));
+        var s = el('span', 'cn-marcador cn-' + e + (e === eq && st.fase !== 'fin' ? ' turno' : '') + (st.antes && q[e] < st.antes[e] ? ' baja' : ''));
         s.appendChild(el('b', null, NOMBRE[e] === 'rojo' ? 'Rojo' : 'Azul'));
-        s.appendChild(document.createTextNode(' quedan ' + quedan(p, e)));
+        s.appendChild(document.createTextNode(' quedan ' + q[e]));
         estado.appendChild(s);
       });
+      st.antes = q;
       var txt = el('span', 'cn-quien');
       if (st.fase === 'fin') txt.textContent = (p.ganador === 'R' ? 'Gana el rojo' : 'Gana el azul') + (p.porAsesino ? ', porque el otro equipo ha tocado al asesino.' : '.');
+      else if (st.fase === 'cambio') txt.textContent = 'Cambio de turno: del ' + NOMBRE[eq] + ' al ' + NOMBRE[OTRO[eq]] + '.';
       else txt.textContent = 'Le toca al ' + nomPuesto(eq, rol) + (persona ? '' : ' (máquina)') + '.';
       estado.appendChild(txt);
 
       zona.innerHTML = '';
+      zona.className = 'cn-zona' + color;
+      pintaAnuncio();
       if (st.cortina) {
-        var cort = el('div', 'cn-cortina');
+        var cort = el('div', 'cn-cortina cn-' + st.cortina.eq);
         cort.appendChild(el('p', 'cn-cortina-t', 'Le toca al ' + nomPuesto(st.cortina.eq, st.cortina.rol) + '.'));
         cort.appendChild(el('p', null, 'Pasadle el ordenador. Los demás, sin mirar: al pulsar se enseña la tarjeta con los colores.'));
         var ok = boton('Soy el ' + nomPuesto(st.cortina.eq, st.cortina.rol) + ': enseñar la tarjeta', function () {
@@ -856,21 +925,23 @@
       }
 
       var puedeTocar = st.fase === 'adivinar' && persona;
-      if (st.pista && st.fase === 'adivinar') {
+      if (st.pista && st.fase === 'adivinar' && st.anuncio.tipo !== 'pista') {
         var pi = el('p', 'cn-pista-actual cn-' + eq);
         pi.appendChild(el('span', 'demo-tag', 'Pista del ' + NOMBRE[eq]));
         pi.appendChild(el('b', null, may(st.pista.w) + ' · ' + st.pista.n));
         if (puedeTocar) pi.appendChild(el('span', 'cn-quedan', 'podéis probar ' + st.pista.quedan + ' más'));
         zona.appendChild(pi);
       }
-      zona.appendChild(dibujaTablero(p, { clave: clave, alPulsar: puedeTocar ? function (k) { prueba(k); } : null }));
+      zona.appendChild(dibujaTablero(p, { clave: clave, alPulsar: puedeTocar ? function (k) { prueba(k); } : null,
+        apunta: st.apunta, recien: st.recien, gira: st.gira }));
+      st.gira = false;
       if (clave && st.vista !== 'todo') zona.appendChild(el('p', 'cn-ojo', 'Estáis viendo la tarjeta del ' + nomPuesto(st.vista.slice(5), 'jefe') + '.'));
 
       if (persona && st.fase === 'pista') zona.appendChild(formPista());
       if (puedeTocar) {
         var bb = barra('cn-acciones');
         bb.appendChild(el('span', 'demo-cuenta', 'Tocad una carta para descubrirla.'));
-        var plant = boton('Plantarse y pasar el turno', finTurno);
+        var plant = boton('Plantarse y pasar el turno', plantarse);
         plant.disabled = st.pista.probadas === 0;
         bb.appendChild(plant);
         zona.appendChild(bb);
@@ -882,9 +953,25 @@
         zona.appendChild(bf);
       }
       pintaHistorial(clave);
-      d.read.textContent = hs.length > 1 ? 'Juegan ' + hs.length + ' personas: los colores sólo se enseñan detrás de la cortina.' :
-        hs.length === 1 ? 'Juegas de ' + nomPuesto(hs[0].eq, hs[0].rol) + '; el resto lo lleva la máquina.' :
-        'Sólo máquinas: se ve la tarjeta y por qué da cada pista.';
+    }
+
+    // Sólo entra con animación (y se lee en voz alta) la primera vez que se pinta cada rótulo.
+    function pintaAnuncio() {
+      var a = st.anuncio;
+      var caja = el('div', 'cn-anuncio cn-' + a.eq + ' cn-an-' + a.tipo + (a.nuevo ? ' entra' : ''));
+      caja.appendChild(el('p', 'cn-anuncio-t', a.titulo));
+      if (a.texto) caja.appendChild(el('p', 'cn-anuncio-x', a.texto));
+      if (st.fase === 'cambio') {
+        var pie = el('div', 'cn-anuncio-pie');
+        pie.appendChild(el('span', 'cn-reloj'));
+        var seguir = boton('Seguir', sigueTurno, 'demo-btn-mini');
+        pie.appendChild(seguir);
+        caja.appendChild(pie);
+        setTimeout(function () { seguir.focus({ preventScroll: true }); }, 0);
+      }
+      zona.appendChild(caja);
+      if (a.nuevo) d.read.textContent = a.titulo + '. ' + a.texto;
+      a.nuevo = false;
     }
 
     function formPista() {
@@ -925,6 +1012,7 @@
         li.appendChild(el('b', null, (e.eq === 'R' ? 'Rojo' : 'Azul') + ' · ' + may(e.w) + ' ' + e.n));
         e.intentos.forEach(function (t) { li.appendChild(el('span', 'cn-intento cn-' + t.color, may(t.w))); });
         var ver = clave && (st.vista === 'todo' || st.vista === 'jefe-' + e.eq);
+        if (e.fin) li.appendChild(el('span', 'cn-fin-turno', e.fin));
         if (e.secreto && ver) li.appendChild(el('span', 'cn-secreto', e.secreto));
         if (e.orden) li.appendChild(el('span', 'cn-secreto', e.orden));
         ol.appendChild(li);

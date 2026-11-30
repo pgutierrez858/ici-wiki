@@ -372,9 +372,124 @@
     reinicia();
   }
 
+  /* ===================== 4 · cruce (guía de la P6) ===================== */
+  // Una decisión de la Ms. Pac-Man de la guía con su base de verdad (assets/js/cbr-base.js):
+  // los K casos más parecidos, la media de resultados de cada acción pesada por la similitud y lo que
+  // se decide. Similitud como en la v5: Interval(100) en las dos distancias, Equal en comestible, media.
+
+  var ACC4 = {
+    C: { nom: 'comer', cls: 'cb-comer' },
+    H: { nom: 'huir', cls: 'cb-huir' },
+    S: { nom: 'perseguir', cls: 'cb-pers' },
+    P: { nom: 'ir a la píldora', cls: 'cb-pild' }
+  };
+  var ORDEN4 = ['C', 'H', 'S', 'P'];
+
+  function creaCruce(nodo) {
+    var B = window.CBR_BASE;
+    if (!B) return;
+    var d = prepara(nodo);
+    var K = 30, UMBRAL = 0.8;
+    var q = { p: 60, g: 8, e: 1 }, partidas = 50;
+
+    var tabla = el('div', 'table-scroll cb-vecinos'); d.stage.appendChild(tabla);
+    var W = 480, H = 150, m = { l: 112, r: 84, t: 10, b: 26 };
+    var svg = sv('svg', { class: 'demo-svg cb-medias', viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+      'aria-label': 'La media de resultados de cada acción entre los vecinos que cuentan' });
+    d.stage.appendChild(svg);
+
+    function sim(c) {
+      return ((1 - Math.abs(c[0] - q.p) / 100) + (1 - Math.abs(c[1] - q.g) / 100) + (c[2] === q.e ? 1 : 0)) / 3;
+    }
+    function dibuja() {
+      var n = B.partidas[partidas - 1];
+      var vs = [];
+      for (var i = 0; i < n; i++) vs.push({ id: i + 1, c: B.casos[i], s: sim(B.casos[i]) });
+      vs.sort(function (a, b) { return b.s - a.s || a.id - b.id; });
+      vs = vs.slice(0, K);
+
+      var suma = {}, peso = {}, cuantos = {};
+      ORDEN4.forEach(function (a) { suma[a] = 0; peso[a] = 0; cuantos[a] = 0; });
+      vs.forEach(function (v) {
+        if (v.s < UMBRAL) return;
+        suma[v.c[3]] += v.s * v.c[4]; peso[v.c[3]] += v.s; cuantos[v.c[3]]++;
+      });
+      var media = {}, mejor = null, sinProbar = [];
+      ORDEN4.forEach(function (a) {
+        if (!peso[a]) { sinProbar.push(a); return; }
+        media[a] = suma[a] / peso[a];
+        if (mejor === null || media[a] > media[mejor]) mejor = a;
+      });
+
+      // la tabla de vecinos
+      tabla.innerHTML = '';
+      var t = el('table', 'cb-tabla'), th = el('thead'), tr = el('tr');
+      ['', 'Caso', 'Píldora', 'Fantasma', 'Comestible', 'Acción', 'Resultado', 'Similitud'].forEach(function (h) {
+        var c = el('th', null, h); c.scope = 'col'; tr.appendChild(c);
+      });
+      th.appendChild(tr); t.appendChild(th);
+      var tb = el('tbody');
+      vs.forEach(function (v, i) {
+        var r = el('tr', v.s < UMBRAL ? 'cb-fuera' : null);
+        [String(i + 1), String(v.id), String(v.c[0]), String(v.c[1]), v.c[2] ? 'sí' : 'no', ACC4[v.c[3]].nom,
+          String(v.c[4]), fmt(v.s, 3)].forEach(function (x, j) {
+          var td = el('td', j === 5 ? 'cb-acc ' + ACC4[v.c[3]].cls : null, x); r.appendChild(td);
+        });
+        tb.appendChild(r);
+      });
+      t.appendChild(tb); tabla.appendChild(t);
+
+      // las barras: la media de cada acción, con el cero en medio
+      svg.innerHTML = '';
+      var ancho = W - m.l - m.r, alto = H - m.t - m.b, fila = alto / 4;
+      var tope = 100;
+      ORDEN4.forEach(function (a) { if (a in media) tope = Math.max(tope, Math.abs(media[a])); });
+      tope = Math.ceil(tope / 100) * 100;
+      var X = function (v) { return m.l + (v + tope) / (2 * tope) * ancho; };
+      svg.appendChild(sv('line', { x1: X(0), x2: X(0), y1: m.t, y2: m.t + alto, class: 'cb-cero' }));
+      [-tope, 0, tope].forEach(function (v) {
+        svg.appendChild(sv('text', { x: X(v), y: H - 8, class: 'cb-t cb-centro' }, String(v)));
+      });
+      ORDEN4.forEach(function (a, i) {
+        var y = m.t + i * fila;
+        svg.appendChild(sv('text', { x: m.l - 8, y: y + fila / 2 + 3.5, class: 'cb-t cb-dcha' }, ACC4[a].nom));
+        if (!(a in media)) {
+          svg.appendChild(sv('text', { x: X(0) + 6, y: y + fila / 2 + 3.5, class: 'cb-t cb-tenue' }, 'sin probar aquí'));
+          return;
+        }
+        var v = media[a], x0 = Math.min(X(0), X(v));
+        svg.appendChild(sv('rect', { x: x0, y: y + 5, width: Math.max(1, Math.abs(X(v) - X(0))), height: fila - 10,
+          class: 'cb-barra ' + ACC4[a].cls + (a === mejor ? ' sel' : '') }));
+        svg.appendChild(sv('text', { x: v >= 0 ? X(v) + 5 : X(v) - 5, y: y + fila / 2 + 3.5,
+          class: 'cb-t' + (v >= 0 ? '' : ' cb-dcha') }, Math.round(v) + ' (' + cuantos[a] + ')'));
+      });
+
+      var cuentan = vs.filter(function (v) { return v.s >= UMBRAL; }).length;
+      var txt = 'Base tras ' + partidas + (partidas === 1 ? ' partida' : ' partidas') + ': ' + n + ' casos. De los ' + K +
+        ' más parecidos cuentan ' + cuentan + ' (similitud de ' + fmt(UMBRAL, 1) + ' o más). ';
+      if (mejor === null) txt += 'Ninguno se parece lo bastante: sin plan B, al azar.';
+      else {
+        txt += 'Con la base congelada, gana ' + ACC4[mejor].nom + ', con ' + Math.round(media[mejor]) + ' de media.';
+        if (sinProbar.length) txt += ' Mientras aprende, en cambio, prueba antes lo que nadie ha probado aquí: ' +
+          sinProbar.map(function (a) { return ACC4[a].nom; }).join(' o ') + '.';
+      }
+      d.read.textContent = txt;
+    }
+
+    var b1 = barra();
+    b1.appendChild(deslizador('Fantasma más cercano', 0, 100, 1, q.g, function (v) { q.g = v; dibuja(); }, String));
+    b1.appendChild(deslizador('Píldora de poder', 0, 100, 1, q.p, function (v) { q.p = v; dibuja(); }, String));
+    var b2 = barra();
+    b2.appendChild(opciones('Comestible', [['Sí', 1], ['No', 0]], q.e, function (v) { q.e = v; dibuja(); }));
+    b2.appendChild(opciones('La base, tras', [['1 partida', 1], ['5', 5], ['20', 20], ['50', 50]], partidas,
+      function (v) { partidas = v; dibuja(); }));
+    d.controls.appendChild(b1); d.controls.appendChild(b2);
+    dibuja();
+  }
+
   /* ============================ arranque ============================ */
 
-  var CREA = { vecinos: creaVecinos, ventana: creaVentana, retener: creaRetener };
+  var CREA = { vecinos: creaVecinos, ventana: creaVentana, retener: creaRetener, cruce: creaCruce };
   Array.prototype.forEach.call(document.querySelectorAll('[data-cbr]'), function (n) {
     var f = CREA[n.getAttribute('data-cbr')];
     if (!f) return;

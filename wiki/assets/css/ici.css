@@ -2908,6 +2908,28 @@ figure.lab-uno { max-width: 17rem; }
 .cb-fantasma { fill: var(--blinky); }
 .cb-ruta { fill: none; stroke: var(--ok); stroke-width: 2.4; marker-end: url(#cb-punta-ok); }
 .cb-ruta.mala { stroke: var(--bad); marker-end: url(#cb-punta-mal); }
+/* la demo del cruce, en la guía de la P6: cuatro acciones, sus vecinos y sus medias */
+.cb-pers { fill: var(--inky); }
+.cb-barra.cb-comer { fill: var(--ok); } .cb-barra.cb-huir { fill: var(--blinky); }
+.cb-barra.cb-pers { fill: var(--inky); } .cb-barra.cb-pild { fill: var(--maze); }
+.cb-vecinos { margin: 0; border-bottom: 1px solid var(--line-soft); max-height: 19rem; overflow-y: auto; }
+.cb-vecinos thead th { position: sticky; top: 0; background: var(--surface); }
+.cb-vecinos table { min-width: 36rem; font-size: .8rem; }
+.cb-vecinos td:first-child, .cb-vecinos th:first-child { color: var(--ink-3); }
+.cb-vecinos td.cb-acc { text-align: left; font-weight: 600; }
+.cb-vecinos td.cb-comer { color: var(--ok); } .cb-vecinos td.cb-huir { color: var(--blinky); }
+.cb-vecinos td.cb-pers { color: var(--inky); } .cb-vecinos td.cb-pild { color: var(--maze); }
+.cb-vecinos tr.cb-fuera td { opacity: .45; text-decoration: line-through; }
+.cb-medias { max-width: 40rem; margin: .4rem auto; }
+/* la curva de aprendizaje de la guía */
+.cb-curva { fill: none; stroke-width: 2.2; }
+.cb-curva.v0 { stroke: var(--ink-3); stroke-dasharray: 4 3; } .cb-curva.v1 { stroke: var(--clyde); }
+.cb-curva.v5 { stroke: var(--ok); }
+.cb-fig { display: block; width: 100%; max-width: 44rem; height: auto; margin: 0 auto; }
+.cb-punto { fill: var(--ok); stroke: var(--surface); stroke-width: 1.2; }
+.cb-resumen { min-width: 40rem; font-variant-numeric: tabular-nums; }
+.cb-resumen td + td, .cb-resumen th + th { text-align: right; }
+.cb-resumen tr.tenue td { color: var(--ink-3); font-style: italic; }
 
 /* ---- tema bonus: Código Secreto (assets/js/codenames.js) ----
    Los colores de la tarjeta: rojo, azul, neutral y el asesino. Cada carta con
@@ -3021,6 +3043,47 @@ button.cn-carta:focus-visible { outline: 2px solid var(--focus); outline-offset:
 .cn-intento.cn-N { background: var(--cn-n); }
 .cn-intento.cn-X { background: var(--cn-x); color: #fff; }
 .cn-secreto { flex-basis: 100%; font-size: .68rem; color: var(--ink-3); }
+.cn-fin-turno { flex-basis: 100%; font-size: .68rem; font-style: italic; color: var(--ink-2); }
+/* el simulador va contando qué pasa: el color del equipo que juega arriba,
+   un rótulo con lo último que ha pasado, la carta recién descubierta con
+   marco y la que va a tocar la máquina parpadeando */
+.cn-estado { border-left: 5px solid transparent; transition: background-color .3s ease, border-color .3s ease; }
+.cn-estado.cn-turno-R { border-left-color: var(--cn-r); background: color-mix(in srgb, var(--cn-r) 9%, transparent); }
+.cn-estado.cn-turno-A { border-left-color: var(--cn-a); background: color-mix(in srgb, var(--cn-a) 9%, transparent); }
+.cn-quien { font-weight: 700; }
+.cn-zona { border-top: 4px solid transparent; transition: border-color .3s ease; }
+.cn-zona.cn-turno-R { border-top-color: var(--cn-r); }
+.cn-zona.cn-turno-A { border-top-color: var(--cn-a); }
+.cn-anuncio { max-width: 46rem; margin: .8rem auto .1rem; padding: .6rem .9rem .7rem; border-left: 5px solid var(--ink-3); border-radius: 3px; background: var(--surface-2); }
+.cn-anuncio.cn-R { border-left-color: var(--cn-r); background: color-mix(in srgb, var(--cn-r) 11%, var(--surface)); }
+.cn-anuncio.cn-A { border-left-color: var(--cn-a); background: color-mix(in srgb, var(--cn-a) 11%, var(--surface)); }
+.cn-anuncio-t { margin: 0; max-width: none; font: 800 1.05rem/1.25 var(--f-display); color: var(--ink); }
+.cn-anuncio-x { margin: .2rem 0 0; max-width: none; font-size: .86rem; line-height: 1.45; color: var(--ink-2); }
+.cn-anuncio.cn-an-pista .cn-anuncio-t, .cn-anuncio.cn-an-fin .cn-anuncio-t { font-size: 1.35rem; letter-spacing: .02em; }
+.cn-anuncio.cn-an-pista.cn-R .cn-anuncio-t, .cn-anuncio.cn-an-fin.cn-R .cn-anuncio-t { color: var(--cn-r); }
+.cn-anuncio.cn-an-pista.cn-A .cn-anuncio-t, .cn-anuncio.cn-an-fin.cn-A .cn-anuncio-t { color: var(--cn-a); }
+.cn-anuncio-pie { display: flex; align-items: center; gap: .7rem; margin-top: .5rem; }
+.cn-reloj { flex: 1; height: 4px; border-radius: 2px; background: var(--line-soft); position: relative; overflow: hidden; }
+.cn-reloj::after { content: ""; position: absolute; inset: 0; background: var(--ink-3); transform-origin: left; animation: cn-reloj 3.5s linear forwards; }
+.cn-R .cn-reloj::after { background: var(--cn-r); }
+.cn-A .cn-reloj::after { background: var(--cn-a); }
+@keyframes cn-reloj { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.cn-carta.recien { outline: 3px solid var(--ink); outline-offset: 2px; z-index: 1; }
+.cn-carta.apunta { outline: 3px dashed var(--pill-ink); outline-offset: 2px; }
+.cn-cortina.cn-R { border-top: 5px solid var(--cn-r); }
+.cn-cortina.cn-A { border-top: 5px solid var(--cn-a); }
+.cn-cortina.cn-R .cn-cortina-t { color: var(--cn-r); }
+.cn-cortina.cn-A .cn-cortina-t { color: var(--cn-a); }
+@media (prefers-reduced-motion: no-preference) {
+  .cn-anuncio.entra { animation: cn-entra .4s cubic-bezier(.16,1,.3,1); }
+  .cn-carta.gira { animation: cn-gira .5s cubic-bezier(.16,1,.3,1); }
+  .cn-carta.apunta { animation: cn-apunta .45s ease-in-out infinite alternate; }
+  .cn-marcador.baja { animation: cn-baja .6s cubic-bezier(.16,1,.3,1); }
+  @keyframes cn-entra { from { opacity: 0; transform: translateY(-.4rem); } to { opacity: 1; transform: none; } }
+  @keyframes cn-gira { from { transform: perspective(30rem) rotateY(90deg); } to { transform: none; } }
+  @keyframes cn-apunta { from { transform: none; } to { transform: scale(1.06); } }
+  @keyframes cn-baja { 0% { transform: scale(1.3); } 100% { transform: none; } }
+}
 /* el tablero dibujado a mano en los apuntes (figuras estáticas) */
 .cn-fig .cn-tablero { padding: 0; margin: 0; }
 .cn-resultado { margin: 0; padding-left: 1.5rem; columns: 2; font: .8rem/1.7 var(--f-mono); color: var(--ink-2); }

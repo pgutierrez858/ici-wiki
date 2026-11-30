@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import es.ucm.fdi.ici.c2627.practica6.grupoYY.MsPacMan;
+import es.ucm.fdi.ici.c2627.practica6.grupoYY.mspacman.MsPacManCBRengine;
 import pacman.controllers.GhostController;
 import pacman.game.util.Stats;
 
@@ -18,7 +19,7 @@ public class Entrenar {
 
     static final int PARTIDAS = 20;            // por rival
     static final long SEMILLA = 100_000;       // lejos de las de Comparar (1 a 300): se mide con partidas no vistas
-    static final String CARPETA = "cbrdata/grupoYY/mspacman/";
+    static final String CARPETA = "cbrdata/" + MsPacManCBRengine.TEAM + "/mspacman/";
 
     public static void main(String[] args) {
         int partidas = args.length > 0 ? Integer.parseInt(args[0]) : PARTIDAS;

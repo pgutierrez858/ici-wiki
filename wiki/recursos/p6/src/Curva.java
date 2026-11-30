@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import es.ucm.fdi.ici.c2627.practica6.grupoYY.MsPacMan;
+import es.ucm.fdi.ici.c2627.practica6.grupoYY.mspacman.MsPacManCBRengine;
 import pacman.controllers.GhostController;
 import pacman.game.Game;
 import pacman.game.util.Stats;
@@ -46,7 +47,7 @@ public class Curva {
 
         MsPacMan pacman = new MsPacMan(carpeta, true, planB);
         GhostController fantasmas = rivales.get(rival).get();
-        Path base = Paths.get("cbrdata/grupoYY/" + carpeta + "/" + fantasmas.getClass().getCanonicalName() + ".csv");
+        Path base = Paths.get("cbrdata/" + MsPacManCBRengine.TEAM + "/" + carpeta + "/" + fantasmas.getClass().getCanonicalName() + ".csv");
         if (Files.deleteIfExists(base))
             System.out.println("Borrada la base anterior, para empezar sin casos: " + base);
 

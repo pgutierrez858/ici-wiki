@@ -25,7 +25,7 @@ import pacman.game.Game;
 /** El ciclo CBR de Ms. Pac-Man: recuperar, reutilizar, y revisar y retener (en MsPacManStorageManager). */
 public class MsPacManCBRengine implements StandardCBRApplication {
 
-    final static String TEAM = "grupoYY";  // cambiad YY por vuestra letra, aquí y en plaintextconfig.xml
+    public final static String TEAM = "grupoYY";  // cambiad YY por vuestra letra, aquí y en plaintextconfig.xml
 
     // El .xml se busca en el classpath (Eclipse lo copia a bin/); los .csv, en el disco, desde la carpeta del proyecto
     final static String CONNECTOR_FILE_PATH = "es/ucm/fdi/ici/c2627/practica6/" + TEAM + "/mspacman/plaintextconfig.xml";
