@@ -7,7 +7,7 @@
 <!-- página publicada -->
 <!--/ICI:HEAD-->
 <title>CBR en Ms. Pac-Man · Tema 6 · ICI</title>
-<meta name="description" content="La plantilla de la Práctica 6 clase por clase: cómo se reparte un caso en tres clases de jCOLIBRI, cómo es una línea del CSV de la base, el ciclo que se ejecuta en cada cruce, dónde se configura la similitud y sus pesos, qué hay que tocar para añadir un atributo, y cómo se entrena y se mide, con las cifras de la plantilla tal cual.">
+<meta name="description" content="La plantilla de la Práctica 6 fichero a fichero: dónde se hace cada una de las cuatro R, cómo se llama al controlador, de dónde salen los CSV, cómo se cambian los vecinos, la similitud, los pesos y los atributos, cómo depurar y cómo se lee una curva, cada cosa con su código.">
 <meta name="author" content="Pablo Gutiérrez Sánchez">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
@@ -60,235 +60,931 @@
     <p class="tema-when">Tema 6 · 05 · Razonamiento basado en casos</p>
     <h1>
       CBR en Ms. Pac-Man
-      <span class="thin">Las cuatro R de las páginas anteriores, en las clases de la plantilla.</span>
+      <span class="thin">La plantilla de la Práctica&nbsp;6, fichero a fichero: dónde está cada cosa y cómo se cambia.</span>
     </h1>
     <p class="standfirst">
-      Qué clase hace cada cosa, cómo se guarda un caso en el CSV, qué pasa en cada cruce, dónde se cambian la similitud y
-      los pesos, los cuatro sitios que hay que tocar para añadir un atributo y cómo se entrena y se mide. Al final, lo que
-      la plantilla hace de la forma más simple, que es por donde empezar a mejorarla.
+      Esta página es para tenerla abierta mientras programáis. Cuenta dónde se hace cada una de las cuatro R, cómo se
+      llama al controlador, de dónde salen los CSV, y cómo se cambian los vecinos, la similitud, los pesos y los
+      atributos, cada cosa con su código.
     </p>
   </header>
 
   <div class="cols" id="contenido" tabindex="-1">
     <main>
-      <section id="piezas" data-corto="Las piezas">
+      <section id="idea" data-corto="La idea">
         <div class="sec-head">
           <span class="num">01</span>
-          <h2 class="sec">Qué clase hace cada cosa</h2>
+          <h2 class="sec">La idea en un minuto</h2>
         </div>
         <p>
-          Todo está en <code>es.ucm.fdi.ici.c2627.practica6.grupoYY</code>. Las clases de <code>CBRengine/</code> son
-          utilidades que no hace falta tocar, y lo vuestro está en <code>mspacman/</code>.
+          La Ms.&nbsp;Pac-Man de la plantilla lleva una libreta, la <strong>base de casos</strong>, donde apunta cada cruce
+          por el que pasa. Entre cruce y cruce no decide nada (sigue recto por el pasillo), y cada vez que llega a un cruce
+          hace esto:
         </p>
+        <ol>
+          <li><strong>Mira cómo está la cosa</strong>: a cuántos pasos tiene el fantasma más cercano, la píldora de poder
+            más cercana, cuántos puntos lleva... Eso es la <strong>consulta</strong>.</li>
+          <li><strong>Recuperar</strong>: busca en la libreta el cruce apuntado que más se parece al de ahora.</li>
+          <li><strong>Reutilizar</strong>: si a aquel cruce le fue bien, hace lo mismo que hizo entonces. Si no, prueba
+            otra cosa.</li>
+          <li><strong>Revisar</strong>: un par de cruces más tarde, mira cuántos puntos ha ganado desde que decidió. Eso
+            es el <strong>resultado</strong> de la decisión.</li>
+          <li><strong>Retener</strong>: apunta el cruce en la libreta, con lo que hizo y el resultado que le dio.</li>
+        </ol>
+        <p>
+          Cuantas más partidas juega, más cruces tiene apuntados, y la gracia es que decida mejor. Cada cruce apuntado es un
+          <strong>caso</strong>, y tiene tres partes: la <strong>descripción</strong> (cómo estaba la cosa), la
+          <strong>solución</strong> (qué hizo) y el <strong>resultado</strong> (cómo le fue).
+        </p>
+        <figure class="wide">
+          <figcaption>Un cruce, de principio a fin. Debajo de cada paso, lo que pasa en el ejemplo de esta página</figcaption>
+          <svg class="explica" viewBox="0 0 640 112" role="img" aria-label="Cinco cajas seguidas con flechas: mirar (fantasma a 60, píldora a 30), recuperar (el más parecido es el caso 2, con 0,99), reutilizar (le fue bien, copia DOWN), revisar (más tarde, más 90 puntos) y retener (una línea más en el CSV).">
+            <defs><marker id="ciclo-punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--ink-3)"/></marker></defs>
+            <rect x="1" y="8" width="110" height="96" rx="6" class="mc-maq-caja"/>
+            <text x="56" y="36" class="mc-maq-nom">mirar</text>
+            <text x="56" y="66" class="mc-t mc-centro">fantasma a 60</text>
+            <text x="56" y="82" class="mc-t mc-centro">píldora a 30</text>
+            <path d="M113 56H129" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ciclo-punta)"/>
+            <rect x="133" y="8" width="110" height="96" rx="6" class="mc-maq-caja"/>
+            <text x="188" y="36" class="mc-maq-nom">recuperar</text>
+            <text x="188" y="66" class="mc-t mc-centro">el más parecido:</text>
+            <text x="188" y="82" class="mc-t mc-centro">caso 2 (0,99)</text>
+            <path d="M245 56H261" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ciclo-punta)"/>
+            <rect x="265" y="8" width="110" height="96" rx="6" class="mc-maq-caja"/>
+            <text x="320" y="36" class="mc-maq-nom">reutilizar</text>
+            <text x="320" y="66" class="mc-t mc-centro">le fue bien:</text>
+            <text x="320" y="82" class="mc-t mc-centro">copia DOWN</text>
+            <path d="M377 56H393" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ciclo-punta)"/>
+            <rect x="397" y="8" width="110" height="96" rx="6" class="mc-maq-caja"/>
+            <text x="452" y="36" class="mc-maq-nom">revisar</text>
+            <text x="452" y="66" class="mc-t mc-centro">más tarde:</text>
+            <text x="452" y="82" class="mc-t mc-centro">+90 puntos</text>
+            <path d="M509 56H525" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ciclo-punta)"/>
+            <rect x="529" y="8" width="110" height="96" rx="6" class="mc-maq-caja"/>
+            <text x="584" y="36" class="mc-maq-nom">retener</text>
+            <text x="584" y="66" class="mc-t mc-centro">una línea más</text>
+            <text x="584" y="82" class="mc-t mc-centro">en el CSV</text>
+          </svg>
+        </figure>
+      </section>
+
+      <section id="piezas" data-corto="Dónde está cada cosa">
+        <div class="sec-head">
+          <span class="num">02</span>
+          <h2 class="sec">Dónde está cada cosa</h2>
+        </div>
+        <p>
+          El proyecto <code>Practica6</code>, con lo que hace cada fichero. La práctica está toda en la carpeta
+          <code>mspacman/</code>: lo marcado con <strong>✎</strong> es lo que tocáis, y lo demás se queda como viene.
+        </p>
+<pre>Practica6/
+  src/
+    VerPartida.java    una partida en pantalla (rival y velocidad)
+    Entrenar.java      llena la base jugando sin pantalla
+    Curva.java         mide si aprende, partida a partida
+    Comparar.java      enfrenta dos versiones
+    Rivales.java, Metrica.java, GhostsAggressive.java...
+                       los rivales y las medidas
+    es/ucm/fdi/ici/c2627/practica6/grupoYY/
+      MsPacMan.java                  el controlador
+      mspacman/                      <strong>la práctica</strong>
+<strong>✎</strong>       MsPacManInput.java           qué se mira del juego
+<strong>✎</strong>       MsPacManDescription.java     la descripción del caso
+<strong>✎</strong>       MsPacManSolution.java        la solución del caso
+<strong>✎</strong>       MsPacManResult.java          el resultado del caso
+<strong>✎</strong>       MsPacManCBRengine.java       recuperar y reutilizar
+<strong>✎</strong>       MsPacManStorageManager.java  revisar y retener
+<strong>✎</strong>       plaintextconfig.xml          las columnas del CSV
+      CBRengine/                     piezas de jCOLIBRI
+  lib/                 los fantasmas rivales
+  cbrdata/grupoYY/     las bases de casos (sale al entrenar)</pre>
+        <p>
+          <code>VerPartida</code> se toca para elegir rival y velocidad, y los argumentos de <code>Entrenar</code> y
+          <code>Curva</code> van en <span class="path">Run Configurations</span>, no en el código. La lista entera de
+          qué se toca y qué no, fichero a fichero, está en la <a href="../cbr-paso-a-paso.html#que-tocar">guía</a>.
+        </p>
+        <p>Y cada fase del ciclo, en qué método está:</p>
         <div class="table-scroll">
           <table class="ancha">
-            <thead><tr><th scope="col">Idea del tema</th><th scope="col">Clase</th><th scope="col">Qué hace</th></tr></thead>
+            <thead><tr><th scope="col">Fase</th><th scope="col">Dónde</th><th scope="col">Qué se cambia ahí</th></tr></thead>
             <tbody>
-              <tr><td>Descripción del caso</td><td><code>MsPacManDescription</code></td><td>Los atributos que se comparan: <code>score</code>, <code>time</code>, <code>nearestPPill</code>, <code>nearestGhost</code> y <code>edibleGhost</code>.</td></tr>
-              <tr><td>Solución</td><td><code>MsPacManSolution</code></td><td>El movimiento elegido, <code>action</code>.</td></tr>
-              <tr><td>Resultado</td><td><code>MsPacManResult</code></td><td>Los puntos ganados en los 3 cruces siguientes, <code>score</code>.</td></tr>
-              <tr><td>Consulta</td><td><code>MsPacManInput</code></td><td>Mira el <code>Game</code> y rellena una descripción. Es la clase <code>Input</code> de las prácticas 3 y 4.</td></tr>
-              <tr><td>Recuperar y reutilizar</td><td><code>MsPacManCBRengine</code></td><td>La similitud (en <code>configure</code>), y la búsqueda y la decisión (en <code>cycle</code> y <code>reuse</code>).</td></tr>
-              <tr><td>Revisar y retener</td><td><code>MsPacManStorageManager</code></td><td>La cola de 3 cruces, el resultado y el guardado.</td></tr>
-              <tr><td>Base de casos</td><td><code>CachedLinearCaseBase</code></td><td>Los casos en memoria durante la partida. Los nuevos se escriben al acabarla.</td></tr>
-              <tr><td>El fichero</td><td><code>CustomPlainTextConnector</code> y <code>plaintextconfig.xml</code></td><td>Lee y escribe el CSV, con las columnas en el orden que dice el XML.</td></tr>
-              <tr><td>El controlador</td><td><code>MsPacMan</code></td><td>Lo junta todo: carga la base al empezar, da una vuelta al ciclo en cada cruce y guarda al terminar.</td></tr>
+              <tr><td>La&nbsp;consulta</td><td><code>MsPacManInput</code>, métodos <code>parseInput</code> y <code>getQuery</code></td><td>Qué se mira del juego en cada cruce.</td></tr>
+              <tr><td>Recuperar</td><td><code>MsPacManCBRengine</code>, método <code>configure</code></td><td>Qué atributos se comparan, con qué similitud y con qué peso.</td></tr>
+              <tr><td>Recuperar</td><td><code>MsPacManCBRengine</code>, método <code>reuse</code> (primera línea)</td><td>Cuántos vecinos se miran (la <var>k</var>).</td></tr>
+              <tr><td>Reutilizar</td><td><code>MsPacManCBRengine</code>, métodos <code>reuse</code>, <code>planB</code> y <code>alAzar</code></td><td>Qué acción sale de los vecinos, y qué se hace cuando no sirven.</td></tr>
+              <tr><td>Revisar</td><td><code>MsPacManStorageManager</code>, método <code>reviseCase</code> y constante <code>TIME_WINDOW</code></td><td>Cómo se calcula el resultado y cuándo.</td></tr>
+              <tr><td>Retener</td><td><code>MsPacManStorageManager</code>, método <code>retainCase</code></td><td>Qué casos se guardan.</td></tr>
             </tbody>
           </table>
         </div>
         <p>
-          Las tres clases del caso implementan <code>CaseComponent</code> de jCOLIBRI <!--cite recio-jcolibri2--><span class="cita">[<a href="#ref-recio-jcolibri2" id="cita-recio-jcolibri2">1</a>]</span><!--/cite-->, que pide un atributo <code>id</code>
-          y un getter y un setter por campo, y nada más <!--cite recio-cbr-jcolibri | transp. 9–10--><span class="cita">[<a href="#ref-recio-cbr-jcolibri" id="cita-recio-cbr-jcolibri">2</a>, transp. 9–10]</span><!--/cite-->. jCOLIBRI lee y escribe los campos por su nombre, así que
-          <strong>el nombre del campo, el del método y el del XML tienen que coincidir</strong>.
+          Las tres clases del caso (descripción, solución y resultado) implementan <code>CaseComponent</code> de jCOLIBRI <!--cite recio-jcolibri2--><span class="cita">[<a href="#ref-recio-jcolibri2" id="cita-recio-jcolibri2">1</a>]</span><!--/cite-->,
+          que sólo pide un atributo <code>id</code> y un getter y un setter por campo <!--cite recio-cbr-jcolibri | transp. 9–10--><span class="cita">[<a href="#ref-recio-cbr-jcolibri" id="cita-recio-cbr-jcolibri">2</a>, transp. 9–10]</span><!--/cite-->. jCOLIBRI lee
+          y escribe los campos por su nombre, así que <strong>el nombre del campo, el del getter y el setter y el del XML
+          tienen que coincidir</strong> (el campo <code>edibleTime</code> va con <code>getEdibleTime</code>,
+          <code>setEdibleTime</code> y <code>&lt;Map&gt;edibleTime&lt;/Map&gt;</code>).
         </p>
       </section>
 
-      <section id="csv" data-corto="Un caso en el CSV">
+      <section id="controlador" data-corto="Cómo se llama al controlador">
         <div class="sec-head">
-          <span class="num">02</span>
-          <h2 class="sec">Un caso en el CSV</h2>
+          <span class="num">03</span>
+          <h2 class="sec">Cómo se llama al controlador</h2>
         </div>
         <p>
-          La base de casos contra cada rival es un fichero de texto con un caso por línea. Contra
-          <code>GhostsAggressive</code>, por ejemplo, está en <code>cbrdata/grupoYY/mspacman/GhostsAggressive.csv</code>
-          (dentro de la carpeta del proyecto). Una línea:
+          El controlador es <code>MsPacMan</code>, y se crea con tres cosas: en qué carpeta está su base de casos, si
+          aprende (o sea, si escribe casos nuevos) y si usa el plan B cuando ningún caso le sirve.
         </p>
-        <pre>2,50,20,28,650,false,UP,90</pre>
+<pre><code>new MsPacMan("mspacman", true, false)
+//           carpeta     aprende  plan B</code></pre>
+        <p>
+          Hay dos atajos: <code>new MsPacMan()</code> es <code>new MsPacMan("mspacman", true, true)</code>, y
+          <code>new MsPacMan("vacia", false)</code> es <code>new MsPacMan("vacia", false, true)</code>. Así lo crea cada
+          programa:
+        </p>
         <div class="table-scroll">
           <table class="ancha">
-            <thead><tr><th scope="col">Columna</th><th scope="col">Valor</th><th scope="col">Parte</th><th scope="col">Qué es</th></tr></thead>
+            <thead><tr><th scope="col">Programa</th><th scope="col">Cómo lo crea</th><th scope="col">Carpeta</th><th scope="col">Aprende</th><th scope="col">Plan B</th></tr></thead>
             <tbody>
-              <tr><td><code>id</code></td><td>2</td><td>todas</td><td>El número del caso. Se escribe una vez y se copia a las tres partes al leer.</td></tr>
-              <tr><td><code>score</code></td><td>50</td><td>descripción</td><td>Puntos al llegar al cruce.</td></tr>
-              <tr><td><code>time</code></td><td>20</td><td>descripción</td><td>Tics de partida.</td></tr>
-              <tr><td><code>nearestPPill</code></td><td>28</td><td>descripción</td><td>Pasos hasta la píldora de poder más cercana.</td></tr>
-              <tr><td><code>nearestGhost</code></td><td>650</td><td>descripción</td><td>Pasos hasta el fantasma más cercano. 650 es el tope, y quiere decir que no había ninguno fuera de la casa.</td></tr>
-              <tr><td><code>edibleGhost</code></td><td>false</td><td>descripción</td><td>Si ese fantasma era comestible.</td></tr>
-              <tr><td><code>action</code></td><td>UP</td><td>solución</td><td>El movimiento elegido.</td></tr>
-              <tr><td><code>score</code></td><td>90</td><td>resultado</td><td>Puntos ganados hasta tres cruces después. Se llama igual que el de la descripción, pero es el campo de <code>MsPacManResult</code>.</td></tr>
+              <tr><td><code>VerPartida</code></td><td><code>new MsPacMan()</code></td><td><code>mspacman</code></td><td>sí</td><td>sí</td></tr>
+              <tr><td><code>Entrenar</code></td><td><code>new MsPacMan()</code></td><td><code>mspacman</code></td><td>sí</td><td>sí</td></tr>
+              <tr><td><code>Comparar</code>, la v0</td><td><code>new MsPacMan("vacia", false)</code></td><td><code>vacia</code></td><td>no</td><td>sí</td></tr>
+              <tr><td><code>Comparar</code>, la v1</td><td><code>new MsPacMan("mspacman", false)</code></td><td><code>mspacman</code></td><td>no</td><td>sí</td></tr>
+              <tr><td><code>Curva</code></td><td><code>new MsPacMan("curva", true, false)</code></td><td><code>curva</code></td><td>sí</td><td>no</td></tr>
+              <tr><td>El concurso, al entrenar</td><td><code>new MsPacMan("concurso", true, false)</code></td><td><code>concurso</code></td><td>sí</td><td>no</td></tr>
+              <tr><td>El concurso, al jugar</td><td><code>new MsPacMan("concurso", false, false)</code></td><td><code>concurso</code></td><td>no</td><td>no</td></tr>
             </tbody>
           </table>
         </div>
         <p>
-          El orden lo da <code>plaintextconfig.xml</code>: primero el id, y luego los <code>&lt;Map&gt;</code> de la
-          descripción, los de la solución y los del resultado, cada uno en el orden en que aparece. Como es texto, podéis
-          abrirlo, contar casos con una hoja de cálculo o borrar a mano los que sobren, y para depurar viene muy bien (si
-          Ms. Pac-Man hace algo raro, buscad en el CSV el caso que recuperó).
+          Fijaos en que <code>VerPartida</code> y <code>Entrenar</code> usan la misma carpeta, así que lo que veis en
+          pantalla juega con la base que haya dejado <code>Entrenar</code> (y la sigue llenando). Para ver la partida contra
+          otro rival, cambiad los fantasmas en la línea de <code>VerPartida</code>:
+        </p>
+<pre><code>executor.runGame(new MsPacMan(), new GhostsAggressive(), 40);   // 40 ms por tic</code></pre>
+        <p>
+          Una vez creado, el motor del juego llama a tres métodos de <code>MsPacMan</code>, y vosotros a ninguno:
+        </p>
+        <ol>
+          <li><code>preCompute(rival)</code>, una vez antes de la partida, con el nombre de la clase de los fantasmas. Lee
+            el CSV de ese rival.</li>
+          <li><code>getMove(game, tiempo)</code>, en cada tic. Si Ms.&nbsp;Pac-Man no está en un cruce devuelve
+            <code>NEUTRAL</code> (sigue como iba), y si está en uno da una vuelta al ciclo y devuelve el movimiento.</li>
+          <li><code>postCompute()</code>, una vez al acabar. Puntúa los casos que quedaban pendientes y los escribe en el
+            CSV.</li>
+        </ol>
+      </section>
+
+      <section id="csv" data-corto="De dónde salen los CSV">
+        <div class="sec-head">
+          <span class="num">04</span>
+          <h2 class="sec">De dónde salen los CSV</h2>
+        </div>
+        <p>
+          Cada base de casos es un fichero de texto, un CSV con un caso por línea, y hay <strong>uno por rival</strong>
+          (lo que se aprende contra unos fantasmas no se mezcla con lo de otros). La ruta se arma así, desde la carpeta del
+          proyecto:
+        </p>
+<pre>cbrdata/  grupoYY/  mspacman/  GhostsAggressive.csv
+          TEAM      carpeta    clase del rival</pre>
+        <p>
+          <code>TEAM</code> es la constante de <code>MsPacManCBRengine</code>, la carpeta es el primer argumento del
+          constructor y el nombre del fichero lo pone el rival. Después de un <code>Entrenar</code> tendréis esto:
+        </p>
+<pre>cbrdata/grupoYY/mspacman/
+  GhostsAggressive.csv
+  GhostsRandom.csv
+  es.ucm.fdi.ici.rivales.GhostsBasico.csv
+  es.ucm.fdi.ici.rivales.GhostsIntermedio.csv
+  es.ucm.fdi.ici.rivales.GhostsAvanzado.csv</pre>
+        <p>
+          Los ficheros los crea jCOLIBRI la primera vez, y cada partida que aprende añade sus casos al final. Si no los
+          veis en Eclipse, clic derecho sobre el proyecto y <span class="path">Refresh</span> (<kbd>F5</kbd>).
+        </p>
+        <h3 class="label">Una línea del CSV</h3>
+        <p>Esta sale de una partida de verdad contra <code>GhostsAggressive</code>:</p>
+        <pre>2,70,43,36,75,false,DOWN,200</pre>
+        <p>
+          Se lee así: en el caso 2, Ms.&nbsp;Pac-Man llevaba 70 puntos, iba por el tic 43, tenía la píldora de poder a 36
+          pasos y el fantasma más cercano a 75, que no era comestible. Bajó, y ganó 200 puntos hasta que el caso se revisó.
+          Columna a columna:
+        </p>
+        <div class="table-scroll">
+          <table class="ancha">
+            <thead><tr><th scope="col">Columna</th><th scope="col">Valor</th><th scope="col">Parte del caso</th><th scope="col">Qué es</th></tr></thead>
+            <tbody>
+              <tr><td><code>id</code></td><td>2</td><td>las tres</td><td>El número del caso.</td></tr>
+              <tr><td><code>score</code></td><td>70</td><td>descripción</td><td>Puntos al llegar al cruce.</td></tr>
+              <tr><td><code>time</code></td><td>43</td><td>descripción</td><td>Tics de partida.</td></tr>
+              <tr><td><code>nearestPPill</code></td><td>36</td><td>descripción</td><td>Pasos hasta la píldora de poder más cercana (650 si no queda ninguna).</td></tr>
+              <tr><td><code>nearestGhost</code></td><td>75</td><td>descripción</td><td>Pasos hasta el fantasma más cercano (650 si están todos en la cárcel).</td></tr>
+              <tr><td><code>edibleGhost</code></td><td>false</td><td>descripción</td><td>Si ese fantasma era comestible.</td></tr>
+              <tr><td><code>action</code></td><td>DOWN</td><td>solución</td><td>El movimiento que eligió.</td></tr>
+              <tr><td><code>score</code></td><td>200</td><td>resultado</td><td>Los puntos que ganó desde ese cruce hasta que se revisó. Se llama igual que el de la descripción, pero es el campo de <code>MsPacManResult</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          El orden de las columnas lo pone <code>plaintextconfig.xml</code>: primero el id, y luego cada
+          <code>&lt;Map&gt;</code> de la descripción, de la solución y del resultado, en el orden en que están escritos.
+          Como es texto, se puede abrir y mirar, y para depurar viene muy bien: si Ms.&nbsp;Pac-Man hace algo raro, buscad
+          en el CSV el caso que recuperó.
         </p>
         <div class="note trap">
-          <span class="note-label">Si cambiáis la descripción, el CSV viejo ya no vale</span>
+          <span class="note-label">Si cambiáis las columnas, borrad los CSV</span>
           <p>
-            El conector lee las columnas por posición, así que si añadís o quitáis un atributo, los ficheros que ya teníais
-            tienen otra forma y se van a leer mal, sin avisar. Borrad <code>cbrdata/grupoYY/</code> (o cambiad de carpeta)
-            cada vez que cambie la descripción, y volved a entrenar.
+            jCOLIBRI lee las columnas por su posición. Si añadís o quitáis un atributo, los CSV que ya teníais tienen otra
+            forma y se leen mal (la consola se llena de <code>Error creating case</code>, y esos casos se pierden). Cada vez
+            que cambie la descripción, la solución o el resultado, borrad la carpeta <code>cbrdata/grupoYY/</code> y volved
+            a entrenar.
           </p>
         </div>
       </section>
 
-      <section id="cruce" data-corto="En cada cruce">
+      <section id="cruce" data-corto="Un cruce, paso a paso">
         <div class="sec-head">
-          <span class="num">03</span>
-          <h2 class="sec">Lo que pasa en cada cruce</h2>
+          <span class="num">05</span>
+          <h2 class="sec">Un cruce, paso a paso</h2>
         </div>
-        <ol>
-          <li>Antes de la partida, <code>preCompute(rival)</code> recibe el nombre de la clase de los fantasmas y carga su
-            CSV en memoria.</li>
-          <li>En cada tic, <code>getMove</code> mira si Ms. Pac-Man está en un cruce, y si no lo está devuelve
-            <code>NEUTRAL</code>, con lo que sigue por el pasillo como iba.</li>
-          <li>En un cruce, <code>MsPacManInput</code> construye la consulta y el motor da una vuelta al ciclo:
-            <pre class="pseudo"><span class="var">eval</span> = <span class="fn">NNScoringMethod.evaluateSimilarity</span>(casos, consulta, simConfig)   <span class="var">// recuperar: la similitud con todos</span>
-<span class="var">mejor</span> = <span class="fn">SelectCases.selectTopKRR</span>(<span class="var">eval</span>, 1)                         <span class="var">// el más parecido</span>
-<span class="var">acción</span> = su solución, o el plan B si sim &lt; 0,7 o resultado &lt; 100      <span class="var">// reutilizar (el plan B de la plantilla: al azar)</span>
-<span class="fn">storageManager.reviseAndRetain</span>(caso nuevo con la consulta y la acción)   <span class="var">// a la cola</span></pre>
-          </li>
-          <li>Tres cruces después, el caso sale de la cola, se le pone como resultado la diferencia de puntos y pasa a la
-            base.</li>
-          <li>Al acabar la partida, <code>postCompute</code> revisa lo que quede en la cola y
-            <code>CachedLinearCaseBase.close()</code> añade al CSV los casos nuevos.</li>
-        </ol>
         <p>
-          Para cambiar cómo se recupera, mirad <code>selectTopKRR(eval, k)</code>: con un <var>k</var> mayor devuelve los
-          <var>k</var> mejores, cada uno con su caso (<code>get_case()</code>) y su similitud (<code>getEval()</code>), y con
-          eso se puede escribir cualquiera de las votaciones de la <a href="reutilizar.html#votar">página 03</a>.
+          Esto es lo que pasa cuando Ms.&nbsp;Pac-Man llega a un cruce, en el orden en que pasa y con el método que lo hace.
+          Todo empieza en <code>getMove</code> de <code>MsPacMan</code>:
+        </p>
+<pre><code>MsPacManInput input = new MsPacManInput(game);
+input.parseInput();                    // 1. mirar el juego
+cbrEngine.cycle(input.getQuery());     // 2 a 4. el ciclo
+return cbrEngine.getSolution();        // el movimiento elegido</code></pre>
+        <div class="step">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <h3 class="label">Mirar el juego</h3>
+            <p>
+              <code>MsPacManInput.parseInput()</code> calcula las distancias, los puntos y el tiempo, y
+              <code>getQuery()</code> los mete en una <code>MsPacManDescription</code>. Esa es la consulta.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <h3 class="label">Recuperar</h3>
+            <p>
+              En <code>cycle</code>, una línea compara la consulta con <strong>todos</strong> los casos de la base y le da
+              a cada uno una similitud entre 0 y 1 (1 es idéntico). Cómo se calcula ese número está en la
+              <a href="#similitud">sección siguiente</a>.
+            </p>
+<pre><code>Collection&lt;RetrievalResult&gt; eval = NNScoringMethod.evaluateSimilarity(caseBase.getCases(), query, simConfig);</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <h3 class="label">Reutilizar</h3>
+            <p>
+              <code>reuse(eval)</code> se queda con el caso más parecido y copia su acción, salvo que no se fíe de él: si
+              se parece menos de 0,7 o le fue mal (menos de 100 puntos), usa el plan B, que en la plantilla es una dirección
+              al azar.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <div class="step-body">
+            <h3 class="label">A la cola</h3>
+            <p>
+              Si aprende, <code>cycle</code> monta un caso nuevo con la consulta y la acción elegida, con el resultado
+              todavía vacío, y se lo pasa a <code>MsPacManStorageManager.reviseAndRetain</code>, que lo deja en una cola.
+              El resultado no se puede saber en el momento: hay que esperar a ver qué pasa.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">5</span>
+          <div class="step-body">
+            <h3 class="label">Revisar y retener, dos cruces después</h3>
+            <p>
+              La cola guarda tres casos (<code>TIME_WINDOW = 3</code>). Cuando entra el tercero, sale el más viejo, se le
+              pone de resultado los puntos que se han ganado desde su cruce, y pasa a la base. Por ejemplo, para el caso
+              de la línea de arriba:
+            </p>
+<pre class="cuenta">cruce A  (el del caso)     llevaba   70 puntos
+cruce B                    llevaba  150 puntos
+cruce C  (sale de la cola) lleva    270 puntos
+
+resultado = 270 − 70
+          = 200</pre>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">6</span>
+          <div class="step-body">
+            <h3 class="label">Al acabar la partida</h3>
+            <p>
+              <code>postCompute</code> revisa los casos que quedaban en la cola con los puntos que hayan llegado a ganar, y
+              escribe en el CSV todos los casos nuevos de la partida. La partida siguiente ya empieza con ellos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="similitud" data-corto="La similitud y los pesos">
+        <div class="sec-head">
+          <span class="num">06</span>
+          <h2 class="sec">Recuperar: la similitud y los pesos</h2>
+        </div>
+        <p>Todo está en el método <code>configure()</code> de <code>MsPacManCBRengine</code>:</p>
+<pre><code>simConfig = new NNConfig();
+simConfig.setDescriptionSimFunction(new Average());
+simConfig.addMapping(new Attribute("score", MsPacManDescription.class), new Interval(15000));
+simConfig.addMapping(new Attribute("time", MsPacManDescription.class), new Interval(4000));
+simConfig.addMapping(new Attribute("nearestPPill", MsPacManDescription.class), new Interval(650));
+simConfig.addMapping(new Attribute("nearestGhost", MsPacManDescription.class), new Interval(650));
+simConfig.addMapping(new Attribute("edibleGhost", MsPacManDescription.class), new Equal());</code></pre>
+        <p>
+          Cada <code>addMapping</code> dice cómo se compara un atributo, y da un número entre 0 y 1 para ese atributo (es la
+          similitud <strong>local</strong>) <!--cite recio-cbr-jcolibri | transp. 27–29--><span class="cita">[<a href="#ref-recio-cbr-jcolibri">2</a>, transp. 27–29]</span><!--/cite-->. Después, <code>Average</code> hace la media de
+          todas, y esa media es la similitud del caso.
+        </p>
+
+        <h3 class="label">Un ejemplo, con las cuentas</h3>
+        <p>
+          Supongamos que Ms.&nbsp;Pac-Man llega a un cruce con 90 puntos, en el tic 50, con la píldora a 30 pasos y el
+          fantasma a 60, no comestible. ¿Cuánto se parece al caso 2 de arriba (70 puntos, tic 43, píldora a 36, fantasma a
+          75, no comestible)?
+        </p>
+        <p>
+          <code>Interval(R)</code> resta los dos valores, divide la diferencia entre <var>R</var>, el número que va entre
+          paréntesis, y lo resta de 1:
+        </p>
+<pre class="cuenta">similitud local = 1 − diferencia / R
+
+score         1 − 20 / 15000  = 1 − 0,001 = 0,999
+time          1 −  7 / 4000   = 1 − 0,002 = 0,998
+nearestPPill  1 −  6 / 650    = 1 − 0,009 = 0,991
+nearestGhost  1 − 15 / 650    = 1 − 0,023 = 0,977
+edibleGhost   Equal: los dos son false          = 1</pre>
+        <p>Y la similitud del caso es la media de las cinco:</p>
+<pre class="cuenta">(0,999 + 0,998 + 0,991 + 0,977 + 1) / 5
+= 4,965 / 5
+= 0,993</pre>
+        <p>
+          Se parecen un 0,993, casi idénticos. Ahora, ¿y si en el caso 2 el fantasma hubiera estado a 400 pasos, muy lejos?
+          Sólo cambia una línea:
+        </p>
+<pre class="cuenta">nearestGhost  1 − 340 / 650   = 1 − 0,523 = 0,477
+
+(0,999 + 0,998 + 0,991 + 0,477 + 1) / 5
+= 4,465 / 5
+= 0,893</pre>
+        <p>
+          Con el fantasma a 60 pasos o a 400, la plantilla dice que los dos cruces se parecen un 0,893, y eso es más que el
+          0,7 que pide para fiarse del caso. Para que el fantasma cuente más, se le da un <strong>peso</strong>.
+        </p>
+
+        <h3 class="label">Los pesos</h3>
+        <p>Sin decir nada, cada atributo pesa 1. Para que el fantasma pese 3, en <code>configure()</code>:</p>
+<pre><code>simConfig.setWeight(new Attribute("nearestGhost", MsPacManDescription.class), 3.0);</code></pre>
+        <p>
+          Con pesos, la media multiplica cada similitud por su peso y divide entre la suma de los pesos. El mismo ejemplo,
+          con el fantasma a 400:
+        </p>
+<pre class="cuenta">pesos:  1 + 1 + 1 + 3 + 1 = 7
+
+(0,999 + 0,998 + 0,991 + 3 · 0,477 + 1) / 7
+= (0,999 + 0,998 + 0,991 + 1,431 + 1) / 7
+= 5,419 / 7
+= 0,774</pre>
+        <p>
+          Baja de 0,893 a 0,774: el fantasma ya tira más de la similitud. Cuánto pesar cada atributo es una de las
+          decisiones de la práctica.
+        </p>
+
+        <h3 class="label">Otras formas de comparar</h3>
+        <p>
+          Para cambiar cómo se compara un atributo, se cambia lo que va al final de su <code>addMapping</code>. jCOLIBRI
+          trae estas, que son las que más se usan aquí:
+        </p>
+        <div class="table-scroll">
+          <table class="ancha">
+            <thead><tr><th scope="col">Función</th><th scope="col">Qué da</th><th scope="col">Por ejemplo</th></tr></thead>
+            <tbody>
+              <tr><td><code>new Interval(R)</code></td><td>1 − diferencia / R. Cuanto más pequeño es <var>R</var>, antes deja de parecerse.</td><td><code>new Interval(100)</code>: a 50 pasos de diferencia, 0,5.</td></tr>
+              <tr><td><code>new Threshold(T)</code></td><td>1 si la diferencia es como mucho <var>T</var>, y 0 si es mayor. O se parecen o no.</td><td><code>new Threshold(20)</code>: 15 pasos de diferencia dan 1, y 25 dan 0.</td></tr>
+              <tr><td><code>new Equal()</code></td><td>1 si son iguales y 0 si no. Para <code>Boolean</code>, <code>enum</code> o números que tienen que coincidir.</td><td><code>edibleGhost</code>: true y true dan 1, true y false dan 0.</td></tr>
+            </tbody>
+          </table>
+        </div>
+<pre><code>// la píldora: o está a menos de 20 pasos de diferencia, o no se parece
+simConfig.addMapping(new Attribute("nearestPPill", MsPacManDescription.class), new Threshold(20));</code></pre>
+        <p>
+          <code>Threshold</code> hay que importarlo, igual que <code>Interval</code>:
+          <code>import es.ucm.fdi.gaia.jcolibri.method.retrieve.NNretrieval.similarity.local.Threshold;</code> (en Eclipse,
+          <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> lo pone solo).
+        </p>
+        <div class="note tip">
+          <span class="note-label">Cuidado con los rangos de Interval</span>
+          <p>
+            Si la diferencia es mayor que <var>R</var>, <code>Interval</code> da un número negativo y hunde la media. Por
+            eso las distancias de la plantilla tienen un tope de 650 (<code>DISTANCIA_MAX</code> en
+            <code>MsPacManInput</code>) y su <var>R</var> es 650. Si añadís un atributo, poned un <var>R</var> que sea su
+            valor más grande posible.
+          </p>
+        </div>
+
+        <h3 class="label">Quitar un atributo de la similitud</h3>
+        <p>
+          Basta con comentar su <code>addMapping</code>. El atributo se sigue calculando y guardando en el CSV, pero ya no
+          cuenta para decidir qué caso se parece más, así que no hace falta borrar la base.
+        </p>
+<pre><code>// simConfig.addMapping(new Attribute("score", MsPacManDescription.class), new Interval(15000));</code></pre>
+      </section>
+
+      <section id="vecinos" data-corto="Cuántos vecinos (k)">
+        <div class="sec-head">
+          <span class="num">07</span>
+          <h2 class="sec">Recuperar: cuántos vecinos (la k)</h2>
+        </div>
+        <p>
+          La plantilla mira un solo vecino, el más parecido (es un 1-NN). La línea está al principio de
+          <code>reuse</code>:
+        </p>
+<pre><code>RetrievalResult first = SelectCases.selectTopKRR(eval, 1).iterator().next();</code></pre>
+        <p>
+          <code>selectTopKRR(eval, k)</code> devuelve los <var>k</var> casos más parecidos, ordenados de más a menos (si la
+          base tiene menos de <var>k</var>, devuelve los que haya). De cada vecino se saca su similitud, su solución y su
+          resultado así:
+        </p>
+<pre><code>Collection&lt;RetrievalResult&gt; vecinos = SelectCases.selectTopKRR(eval, 5);
+for (RetrievalResult vecino : vecinos) {
+    double similitud = vecino.getEval();
+    MsPacManSolution solucion = (MsPacManSolution) vecino.get_case().getSolution();
+    MsPacManResult resultado = (MsPacManResult) vecino.get_case().getResult();
+    System.out.println(similitud + " " + solucion.getAction() + " " + resultado.getScore());
+}</code></pre>
+        <p>
+          (El <code>println</code> viene muy bien para ver qué vecinos encuentra en una partida de
+          <code>VerPartida</code>, y luego se quita.) Con varios vecinos hay que decidir qué acción sale de ellos. Lo más
+          sencillo es una votación: cada vecino vota por su acción y gana la que más votos tiene. Este
+          <code>reuse</code> cambia el de la plantilla por eso:
+        </p>
+<pre><code>private MOVE reuse(Collection&lt;RetrievalResult&gt; eval) {
+    int k = 5;
+    Collection&lt;RetrievalResult&gt; vecinos = SelectCases.selectTopKRR(eval, k);
+
+    // Cada vecino vota por su acción
+    Map&lt;MOVE, Integer&gt; votos = new HashMap&lt;&gt;();
+    for (RetrievalResult vecino : vecinos) {
+        MsPacManSolution solucion = (MsPacManSolution) vecino.get_case().getSolution();
+        votos.merge(solucion.getAction(), 1, Integer::sum);
+    }
+
+    // Gana la acción con más votos
+    MOVE ganadora = null;
+    for (MOVE accion : votos.keySet())
+        if (ganadora == null || votos.get(accion) &gt; votos.get(ganadora))
+            ganadora = accion;
+    return ganadora;
+}</code></pre>
+        <p>
+          (Necesita <code>import java.util.Map;</code> y <code>import java.util.HashMap;</code>.) Esta votación cuenta igual
+          a todos los vecinos, se parezcan mucho o poco y les fuera bien o mal, y no tiene plan B. Se puede pesar cada voto
+          por la similitud o por el resultado, que son las otras votaciones de la
+          <a href="reutilizar.html#votar">página 03</a>.
         </p>
       </section>
 
-      <section id="similitud" data-corto="La similitud">
+      <section id="reutilizar" data-corto="Reutilizar y el plan B">
         <div class="sec-head">
-          <span class="num">04</span>
-          <h2 class="sec">Dónde se cambian la similitud y los pesos</h2>
+          <span class="num">08</span>
+          <h2 class="sec">Reutilizar y el plan B</h2>
         </div>
-        <p>Todo está en el <code>configure()</code> de <code>MsPacManCBRengine</code>:</p>
-        <pre><code>simConfig = new NNConfig();
-simConfig.setDescriptionSimFunction(new Average());                 // la media pesada
-simConfig.addMapping(new Attribute("nearestGhost", MsPacManDescription.class), new Interval(650));
-simConfig.addMapping(new Attribute("edibleGhost",  MsPacManDescription.class), new Equal());
-// ...</code></pre>
+        <p>En la plantilla, lo que se hace con el vecino está en estas líneas de <code>reuse</code>:</p>
+<pre><code>MOVE action = solution.getAction();                  // copiar su acción...
+
+if (similarity &lt; 0.7 || result.getScore() &lt; 100)    // ...salvo que no se parezca o le fuera mal
+    action = planB(action);</code></pre>
+        <ul>
+          <li>El <strong>0.7</strong> es el umbral de similitud: por debajo, el caso no se parece lo bastante como para
+            copiarlo.</li>
+          <li>El <strong>100</strong> es lo que se considera que "fue bien".</li>
+          <li><code>planB</code> es lo que se hace cuando ningún caso sirve. En la plantilla elige una dirección al azar
+            (distinta de la del vecino), y ahí podéis poner reglas vuestras.</li>
+        </ul>
+        <div class="note mine">
+          <span class="note-label">El plan B en el concurso</span>
+          <p>
+            En el concurso el plan B va apagado (el tercer argumento del constructor es <code>false</code>), y
+            <code>planB</code> juega al azar diga lo que diga. Así los puntos miden lo que ha aprendido la base, y no
+            vuestras reglas.
+          </p>
+        </div>
+      </section>
+
+      <section id="revisar" data-corto="Revisar y retener">
+        <div class="sec-head">
+          <span class="num">09</span>
+          <h2 class="sec">Revisar y retener</h2>
+        </div>
+        <p>Las dos están en <code>MsPacManStorageManager</code>.</p>
+        <h3 class="label">Revisar: el resultado del caso</h3>
         <p>
-          Cada <code>addMapping</code> dice qué similitud local usa un atributo <!--cite recio-cbr-jcolibri | transp. 27–29--><span class="cita">[<a href="#ref-recio-cbr-jcolibri">2</a>, transp. 27–29]</span><!--/cite-->. Un atributo
- de la descripción sin su
-          <code>addMapping</code> no cuenta en la similitud, que es la forma más rápida de probar qué pasa sin él. Para darle
-          un peso:
+          <code>TIME_WINDOW</code> dice cuántos casos espera la cola antes de puntuar el más viejo, y
+          <code>reviseCase</code> calcula el resultado:
         </p>
-        <pre><code>simConfig.setWeight(new Attribute("nearestGhost", MsPacManDescription.class), 3.0);</code></pre>
+<pre><code>private final static int TIME_WINDOW = 3;
+
+private void reviseCase(CBRCase bCase) {
+    MsPacManDescription description = (MsPacManDescription) bCase.getDescription();
+    int oldScore = description.getScore();       // los puntos en el cruce del caso
+    int currentScore = game.getScore();          // los puntos ahora
+    int resultValue = currentScore - oldScore;
+
+    MsPacManResult result = (MsPacManResult) bCase.getResult();
+    result.setScore(resultValue);
+}</code></pre>
         <p>
-          Sin <code>setWeight</code> cada atributo pesa 1, así que en la plantilla los puntos y el tiempo pesan lo mismo que el
-          fantasma más cercano.
+          Con un <code>TIME_WINDOW</code> más grande, el resultado mira más lejos. Si queréis que el resultado tenga en
+          cuenta otra cosa además de los puntos, se calcula aquí, con <code>game</code> (el juego de ahora) y la descripción
+          del caso (cómo estaba entonces).
         </p>
+        <h3 class="label">Retener: qué casos se guardan</h3>
+        <p>
+          <code>retainCase</code> guarda todos. Para no guardar alguno, basta con salir antes de la línea que lo guarda.
+          Por ejemplo, para no guardar los que no dieron ningún punto:
+        </p>
+<pre><code>private void retainCase(CBRCase bCase) {
+    MsPacManResult result = (MsPacManResult) bCase.getResult();
+    if (result.getScore() == 0)        // éste no se guarda
+        return;
+    StoreCasesMethod.storeCase(caseBase, bCase);
+}</code></pre>
       </section>
 
       <section id="atributo" data-corto="Añadir un atributo">
         <div class="sec-head">
-          <span class="num">05</span>
-          <h2 class="sec">Añadir un atributo: cuatro sitios</h2>
+          <span class="num">10</span>
+          <h2 class="sec">Añadir un atributo, paso a paso</h2>
         </div>
-        <p>Por ejemplo, el tiempo que le queda al fantasma comestible más cercano, al que llamaremos <code>edibleTime</code>:</p>
-        <ol>
-          <li>En <code>MsPacManDescription</code>, el campo <code>Integer edibleTime</code> con <code>getEdibleTime</code> y
-            <code>setEdibleTime</code> (y en <code>toString</code>, si queréis verlo).</li>
-          <li>En <code>MsPacManInput</code>, calcularlo en <code>parseInput</code> (con
-            <code>game.getGhostEdibleTime(g)</code>) y ponerlo en la descripción en <code>getQuery</code>.</li>
-          <li>En <code>plaintextconfig.xml</code>, un <code>&lt;Map&gt;edibleTime&lt;/Map&gt;</code> dentro de
-            <code>DescriptionMappings</code>.</li>
-          <li>En <code>MsPacManCBRengine.configure</code>, su <code>addMapping</code> con un rango que tenga sentido (el tiempo
-            de comestible no pasa de 200 tics).</li>
-        </ol>
         <p>
-          Y borrar los CSV viejos. Si os olvidáis del paso 3, el atributo se calcula y se compara durante la partida pero no
-          se guarda, y los casos que se lean del fichero lo tendrán vacío (con lo que su similitud en ese atributo será 0).
+          Un atributo nuevo se toca en cuatro ficheros. Como ejemplo, el tiempo que le queda al fantasma más cercano para
+          dejar de ser comestible, que llamaremos <code>edibleTime</code>.
         </p>
+        <div class="step">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <h3 class="label"><code>MsPacManDescription.java</code>: el campo</h3>
+            <p>El campo, con su getter y su setter (en Eclipse, <span class="path">Source &gt; Generate Getters and Setters…</span>):</p>
+<pre><code>Integer edibleTime;
+
+public Integer getEdibleTime() {
+    return edibleTime;
+}
+
+public void setEdibleTime(Integer edibleTime) {
+    this.edibleTime = edibleTime;
+}</code></pre>
+            <p>Con <code>Integer</code> y no <code>int</code>, como el resto de campos.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <h3 class="label"><code>MsPacManInput.java</code>: calcularlo</h3>
+            <p>Un campo más, que se calcula al mirar el juego y se pasa a la descripción:</p>
+<pre><code>Integer edibleTime;                                  // con los otros campos
+
+// en computeNearestGhost, al principio:
+edibleTime = 0;
+
+// y al final, donde se mira si el más cercano es comestible:
+if (nearest != null) {
+    edible = game.isGhostEdible(nearest);
+    edibleTime = game.getGhostEdibleTime(nearest);
+}
+
+// en getQuery, con los otros set:
+description.setEdibleTime(edibleTime);</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <h3 class="label"><code>plaintextconfig.xml</code>: la columna</h3>
+            <p>Un <code>&lt;Map&gt;</code> más dentro de <code>DescriptionMappings</code>, con el mismo nombre que el campo:</p>
+<pre><code>&lt;DescriptionMappings&gt;
+    &lt;Map&gt;score&lt;/Map&gt;
+    &lt;Map&gt;time&lt;/Map&gt;
+    &lt;Map&gt;nearestPPill&lt;/Map&gt;
+    &lt;Map&gt;nearestGhost&lt;/Map&gt;
+    &lt;Map&gt;edibleGhost&lt;/Map&gt;
+    &lt;Map&gt;edibleTime&lt;/Map&gt;
+&lt;/DescriptionMappings&gt;</code></pre>
+            <p>Si os olvidáis de este paso, el atributo funciona durante la partida pero no se guarda, y los casos que se lean del CSV lo tendrán vacío.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <div class="step-body">
+            <h3 class="label"><code>MsPacManCBRengine.java</code>: cómo se compara</h3>
+            <p>En <code>configure()</code>, su <code>addMapping</code>. Un fantasma es comestible como mucho 200 tics, así que su rango es 200:</p>
+<pre><code>simConfig.addMapping(new Attribute("edibleTime", MsPacManDescription.class), new Interval(200));</code></pre>
+          </div>
+        </div>
+        <p>
+          Y por último, borrad <code>cbrdata/grupoYY/</code>, porque el CSV tiene ahora una columna más. La misma línea de
+          antes saldría así, con el 0 en el sitio de <code>edibleTime</code>:
+        </p>
+        <pre>2,70,43,36,75,false,0,DOWN,200</pre>
+      </section>
+
+      <section id="depurar" data-corto="Depurar">
+        <div class="sec-head">
+          <span class="num">11</span>
+          <h2 class="sec">Depurar: qué caso ha usado y por qué</h2>
+        </div>
+        <p>
+          Cuando Ms.&nbsp;Pac-Man hace algo raro, casi siempre la pregunta es la misma: ¿qué caso ha recuperado, cuánto se
+          parecía y qué le había pasado a ese caso? Estas son las formas de verlo, de la más rápida a la más trabajada.
+        </p>
+
+        <h3 class="label">1. Verla jugar despacio</h3>
+        <p>
+          En <code>VerPartida</code>, el último número de <code>runGame</code> son los milisegundos de cada tic. Con 200 en
+          vez de 40 da tiempo a ver qué hace en cada cruce:
+        </p>
+<pre><code>executor.runGame(new MsPacMan(), new GhostsAggressive(), 200);</code></pre>
+
+        <h3 class="label">2. Imprimir el vecino en cada cruce</h3>
+        <p>
+          En <code>MsPacManCBRengine</code>, una constante para encenderlo y apagarlo, y tres líneas en <code>cycle</code>,
+          justo después de la de <code>evaluateSimilarity</code>:
+        </p>
+<pre><code>public static boolean DEPURAR = false;          // con los otros campos
+
+// en cycle, después de calcular eval:
+if (DEPURAR) {
+    RetrievalResult mejor = SelectCases.selectTopKRR(eval, 1).iterator().next();
+    System.out.println("ahora:  " + query.getDescription());
+    System.out.println("vecino: " + mejor.get_case().getDescription() + "  similitud " + mejor.getEval());
+    System.out.println("        " + mejor.get_case().getSolution() + "  " + mejor.get_case().getResult());
+}</code></pre>
+        <p>
+          Y en <code>VerPartida</code>, antes de <code>runGame</code>, <code>MsPacManCBRengine.DEPURAR = true;</code> (con su
+          <code>import</code>, que pone <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>). Así se queda apagado en
+          <code>Entrenar</code>, que juega cientos de partidas. En la consola sale un cruce detrás de otro, así:
+        </p>
+<pre>ahora:  MsPacManDescription [id=null, score=4830, time=724, nearestPPill=136, nearestGhost=650, edibleGhost=false]
+vecino: MsPacManDescription [id=886, score=4070, time=718, nearestPPill=48, nearestGhost=650, edibleGhost=false]  similitud 0.96
+        MsPacManSolution [id=886, action=RIGHT]  MsPacManResult [id=886, score=0]</pre>
+        <p>
+          Esto es un cruce de verdad, y se lee así: el vecino más parecido es el caso 886, con un 0,96 de similitud aunque
+          su píldora estaba a 48 pasos y la de ahora a 136. Ese caso fue a la derecha y ganó 0 puntos, así que la plantilla
+          no se fía y tira del plan B. Con el número del caso (886) lo podéis buscar en el CSV.
+        </p>
+
+        <h3 class="label">3. Pintar los cruces en el laberinto</h3>
+        <p>
+          El simulador puede pintar puntos de colores encima del laberinto con <code>GameView.addPoints</code>. Por ejemplo,
+          en verde los cruces donde copió el caso y en rojo los cruces donde no se fió. Son tres cambios:
+        </p>
+        <p>En <code>MsPacManCBRengine</code>, dos listas, un método para pintarlas y apuntar cada cruce en <code>reuse</code>:</p>
+<pre><code>private final List&lt;Integer&gt; copiados = new ArrayList&lt;&gt;();
+private final List&lt;Integer&gt; noSeFio = new ArrayList&lt;&gt;();
+
+public void pintar(Game game) {
+    GameView.addPoints(game, Color.GREEN, copiados.stream().mapToInt(Integer::intValue).toArray());
+    GameView.addPoints(game, Color.RED, noSeFio.stream().mapToInt(Integer::intValue).toArray());
+}
+
+// en reuse, el if del plan B queda así:
+if (similarity &lt; 0.7 || result.getScore() &lt; 100) {
+    action = planB(action);
+    noSeFio.add(game.getPacmanCurrentNodeIndex());
+} else
+    copiados.add(game.getPacmanCurrentNodeIndex());</code></pre>
+        <p>En <code>MsPacMan</code>, una constante y una línea al principio de <code>getMove</code>:</p>
+<pre><code>public static boolean PINTAR = false;     // VerPartida lo enciende
+
+public MOVE getMove(Game game, long timeDue) {
+    if (PINTAR)
+        cbrEngine.pintar(game);
+    // ... lo de antes</code></pre>
+        <p>Y en <code>VerPartida</code>, antes de <code>runGame</code>, <code>MsPacMan.PINTAR = true;</code>. Sale algo así:</p>
+        <figure>
+          <img loading="lazy" class="lab pixel" src="../../assets/img/cbr-cruces-pintados.png" width="456" height="560"
+               alt="El laberinto a mitad de partida, con cuadrados verdes en unos pocos cruces y rojos en muchos más.">
+          <figcaption>Una partida con la base que deja <code>Entrenar</code>: en verde, los cruces donde copió un caso; en rojo, donde no se fió y jugó al azar</figcaption>
+        </figure>
+        <div class="note trap">
+          <span class="note-label">Sólo en VerPartida</span>
+          <p>
+            El simulador borra los puntos cada vez que dibuja la pantalla, y sin pantalla no los borra nunca. Por eso
+            <code>PINTAR</code> empieza apagado: si lo encendéis en <code>Entrenar</code>, los puntos se acumulan partida
+            tras partida hasta que se acaba la memoria.
+          </p>
+        </div>
+
+        <h3 class="label">4. Parar en un cruce con el depurador</h3>
+        <p>
+          <code>VerPartida</code> espera a que Ms.&nbsp;Pac-Man decida, así que si la paráis con el depurador, la partida se
+          para con ella.
+        </p>
+        <ol>
+          <li>Doble clic en el margen izquierdo de la primera línea de <code>reuse</code>, y sale un punto azul (un
+            <em>breakpoint</em>).</li>
+          <li>Clic derecho sobre <code>VerPartida</code>, <span class="path">Debug As &gt; Java Application</span>.</li>
+          <li>En el primer cruce se para. En la vista <strong>Variables</strong> están <code>similarity</code>,
+            <code>action</code>, el caso... y con <kbd>F6</kbd> se avanza línea a línea, y con <kbd>F8</kbd> hasta el
+            cruce siguiente.</li>
+          <li>Para parar sólo en los cruces que os interesan, clic derecho sobre el punto azul,
+            <span class="path">Breakpoint Properties…</span>, marcad <strong>Conditional</strong> y escribid la condición,
+            por ejemplo <code>similarity &lt; 0.7</code>.</li>
+        </ol>
+
+        <h3 class="label">Los errores típicos</h3>
+        <div class="table-scroll">
+          <table class="ancha">
+            <thead><tr><th scope="col">Lo que pasa</th><th scope="col">Por qué</th><th scope="col">Qué hacer</th></tr></thead>
+            <tbody>
+              <tr><td>La consola se llena de <code>Error creating case: null</code> y <code>Error converting types: For input string: "DOWN"</code>.</td><td>El CSV es de antes de cambiar las columnas.</td><td>Borrar <code>cbrdata/grupoYY/</code> y volver a entrenar.</td></tr>
+              <tr><td><code>NullPointerException ... because "this.field" is null</code>, y la base no pasa de 0 casos.</td><td>Un <code>&lt;Map&gt;</code> del XML no se llama igual que ningún campo de la clase (una letra de más o de menos).</td><td>Comparar letra a letra el XML con los campos.</td></tr>
+              <tr><td><code>InitializingException</code> con <code>Cannot invoke "java.net.URL.openStream()"</code>, y después muchos <code>NullPointerException</code> de <code>getCases()</code>.</td><td>No encuentra <code>plaintextconfig.xml</code>: se ha cambiado <code>grupoYY</code> por vuestra letra en el paquete pero no en <code>TEAM</code>.</td><td>Cambiarlo también en <code>TEAM</code> y en los tres nombres de clase del XML (la <a href="../cbr-paso-a-paso.html#proyecto">guía</a> dice dónde).</td></tr>
+              <tr><td>No aparece la carpeta <code>cbrdata</code> en Eclipse.</td><td>Eclipse no mira el disco solo.</td><td>Clic derecho en el proyecto, <span class="path">Refresh</span> (<kbd>F5</kbd>).</td></tr>
+              <tr><td>Juega exactamente igual que antes del cambio.</td><td>El cambio está en un sitio por el que no pasa (por ejemplo, en el plan B con el plan B apagado).</td><td>Un <code>println</code> o un breakpoint en la línea cambiada, para ver si llega.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="medir" data-corto="Entrenar y medir">
         <div class="sec-head">
-          <span class="num">06</span>
+          <span class="num">12</span>
           <h2 class="sec">Entrenar y medir</h2>
         </div>
-        <p>La plantilla trae cuatro programas para lanzar como Java Application:</p>
+        <p>Los cuatro programas de la raíz se lanzan con <span class="path">Run As &gt; Java Application</span>:</p>
         <ul>
-          <li><code>Entrenar</code> juega sin pantalla 20 partidas contra cada uno de los cinco fantasmas de referencia,
-            aprendiendo sobre la marcha, y os dice cuántos casos tenía cada base antes y después. Se le puede pasar otro número de partidas como
-            argumento, y cada vez que lo lanzáis la base sigue creciendo desde donde se quedó.</li>
-          <li><code>Comparar</code> es el banco de las prácticas 3 y 4, con las mismas partidas para cada versión. Aquí la
-            v0 es Ms. Pac-Man con la base vacía (o sea, al azar en cada cruce) y la v1 la que tiene la base que haya dejado
-            <code>Entrenar</code>. Ninguna de las dos escribe en los CSV mientras compara.</li>
-          <li><code>Curva</code> mide si aprende: vacía una base aparte, juega 50 partidas seguidas contra un rival
-            aprendiendo, y apunta en un CSV los puntos, los casos, el tiempo por decisión y la duración de cada partida. Juega
-            con el plan B apagado, como el concurso (con <code>planB</code> como cuarto argumento, encendido). Es la medida de
-            la <a href="../../practicas/practica-6.html#curvas">Práctica&nbsp;6</a>.</li>
-          <li><code>VerPartida</code> os enseña una partida en pantalla.</li>
+          <li><code>VerPartida</code>: una partida en pantalla, para ver qué hace.</li>
+          <li><code>Entrenar</code>: juega sin pantalla 20 partidas contra cada uno de los cinco fantasmas, aprendiendo, y
+            dice cuántos casos tiene cada base antes y después. Cada vez que lo lanzáis, la base sigue creciendo desde donde
+            se quedó. Para jugar otro número de partidas, se le pasa como argumento
+            (<span class="path">Run As &gt; Run Configurations… &gt; Arguments</span>).</li>
+          <li><code>Comparar</code>: el banco de las prácticas 3 y 4. Juega las mismas partidas con dos versiones sin que
+            aprendan: la v0, con la base vacía (o sea, al azar), y la v1, con la base que haya dejado
+            <code>Entrenar</code>.</li>
+          <li><code>Curva</code>: borra una base aparte, juega 50 partidas seguidas contra un rival aprendiendo, y apunta en
+            un CSV los puntos y los casos de cada partida. Es lo que pide la
+            <a href="../../practicas/practica-6.html#curvas">Práctica&nbsp;6</a> para ver si aprende.</li>
+        </ul>
+        <h3 class="label">Cómo se lee una curva</h3>
+        <p>
+          <code>Curva</code> saca por consola una fila por partida y deja lo mismo en <code>curva-Aggressive.csv</code> (en la
+          carpeta del proyecto, con punto y coma, para abrirlo tal cual con una hoja de cálculo). Las primeras filas de una
+          curva con la plantilla tal cual:
+        </p>
+<pre> partida   puntos    casos  ms por decisión   tics
+       1     1380       40            0,242    869
+       2     2270       67            0,115    600
+       3      760       79            0,111    298</pre>
+        <p>Y las 50 partidas dibujadas:</p>
+        <figure class="wide">
+          <figcaption>Una Curva de 50 partidas contra GhostsAggressive, con la plantilla tal cual</figcaption>
+          <svg class="explica" viewBox="0 0 640 352" role="img" aria-label="Dos gráficas de una Curva de 50 partidas contra GhostsAggressive con la plantilla tal cual. Arriba, los puntos de cada partida, que saltan entre 260 y 5 890 sin una tendencia clara; la media de las diez primeras es 2 472 y la de las diez últimas 1 913. Abajo, los casos de la base, que crecen de 40 a 2 256.">
+          <rect x="50.0" y="16" width="115.6" height="180" fill="var(--line-soft)" opacity=".6"/>
+          <rect x="510.4" y="16" width="115.6" height="180" fill="var(--line-soft)" opacity=".6"/>
+          <path d="M50 196.0H626" stroke="var(--line)" stroke-width="1"/>
+          <text x="46" y="199.5" class="mc-t mc-dcha">0</text>
+          <path d="M50 136.0H626" stroke="var(--line)" stroke-width="1"/>
+          <text x="46" y="139.5" class="mc-t mc-dcha">2 000</text>
+          <path d="M50 76.0H626" stroke="var(--line)" stroke-width="1"/>
+          <text x="46" y="79.5" class="mc-t mc-dcha">4 000</text>
+          <path d="M50 16.0H626" stroke="var(--line)" stroke-width="1"/>
+          <text x="46" y="19.5" class="mc-t mc-dcha">6 000</text>
+          <text x="50" y="10" class="mc-t" font-weight="700">puntos por partida</text>
+          <circle cx="56.0" cy="154.6" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="67.5" cy="127.9" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="79.0" cy="173.2" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="90.5" cy="134.2" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="102.0" cy="96.4" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="113.6" cy="122.2" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="125.1" cy="173.8" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="136.6" cy="174.7" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="148.1" cy="19.3" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="159.6" cy="42.1" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="171.1" cy="172.3" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="182.6" cy="127.9" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="194.1" cy="152.2" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="205.6" cy="163.3" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="217.1" cy="141.7" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="228.7" cy="182.8" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="240.2" cy="152.8" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="251.7" cy="128.5" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="263.2" cy="164.8" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="274.7" cy="57.7" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="286.2" cy="141.1" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="297.7" cy="152.8" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="309.2" cy="109.6" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="320.7" cy="180.7" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="332.2" cy="90.1" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="343.8" cy="99.4" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="355.3" cy="183.1" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="366.8" cy="139.6" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="378.3" cy="161.8" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="389.8" cy="129.1" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="401.3" cy="149.8" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="412.8" cy="67.6" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="424.3" cy="26.8" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="435.8" cy="143.8" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="447.3" cy="25.0" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="458.9" cy="188.2" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="470.4" cy="160.9" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="481.9" cy="175.3" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="493.4" cy="150.7" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="504.9" cy="137.5" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="516.4" cy="157.0" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="527.9" cy="113.5" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="539.4" cy="90.4" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="550.9" cy="149.5" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="562.4" cy="120.4" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="574.0" cy="148.3" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="585.5" cy="173.5" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="597.0" cy="180.1" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="608.5" cy="111.4" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <circle cx="620.0" cy="142.0" r="4" fill="var(--maze)" fill-opacity=".55" stroke="var(--surface)" stroke-width="1"/>
+          <path d="M159.6 121.8 L171.1 123.6 L182.6 123.6 L194.1 121.5 L205.6 124.4 L217.1 128.9 L228.7 135.0 L240.2 132.9 L251.7 128.3 L263.2 142.8 L274.7 144.4 L286.2 141.3 L297.7 143.8 L309.2 139.5 L320.7 141.2 L332.2 136.1 L343.8 127.8 L355.3 130.8 L366.8 131.9 L378.3 131.6 L389.8 138.7 L401.3 139.6 L412.8 131.1 L424.3 122.8 L435.8 119.1 L447.3 112.6 L458.9 121.5 L470.4 119.3 L481.9 122.8 L493.4 121.7 L504.9 122.6 L516.4 123.3 L527.9 127.9 L539.4 134.2 L550.9 134.8 L562.4 144.3 L574.0 140.3 L585.5 141.6 L597.0 142.1 L608.5 138.2 L620.0 138.6" fill="none" stroke="var(--pill-ink)" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M50.0 121.8H165.6" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M510.4 138.6H626.0" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="62" y="28" class="mc-t">10 primeras: 2 472</text>
+          <text x="614" y="28" class="mc-t mc-dcha">10 últimas: 1 913</text>
+          <text x="366.8" y="88.0" class="mc-t" fill="var(--pill-ink)" style="fill:var(--pill-ink)" font-weight="700">media de las 10 anteriores</text>
+          <text x="56.0" y="212" class="mc-t mc-centro">1</text>
+          <text x="159.6" y="212" class="mc-t mc-centro">10</text>
+          <text x="274.7" y="212" class="mc-t mc-centro">20</text>
+          <text x="389.8" y="212" class="mc-t mc-centro">30</text>
+          <text x="504.9" y="212" class="mc-t mc-centro">40</text>
+          <text x="620.0" y="212" class="mc-t mc-centro">50</text>
+          <text x="620" y="226" class="mc-t mc-dcha">partida</text>
+          <text x="50" y="236" class="mc-t" font-weight="700">casos en la base</text>
+          <path d="M50 316.0H626" stroke="var(--line)" stroke-width="1"/>
+          <text x="46" y="319.5" class="mc-t mc-dcha">0</text>
+          <path d="M50 288.0H626" stroke="var(--line)" stroke-width="1"/>
+          <text x="46" y="291.5" class="mc-t mc-dcha">1 000</text>
+          <path d="M50 260.0H626" stroke="var(--line)" stroke-width="1"/>
+          <text x="46" y="263.5" class="mc-t mc-dcha">2 000</text>
+          <path d="M56.0 314.9 L67.5 314.1 L79.0 313.8 L90.5 311.6 L102.0 309.8 L113.6 309.0 L125.1 308.4 L136.6 308.1 L148.1 303.0 L159.6 301.2 L171.1 300.7 L182.6 299.5 L194.1 298.8 L205.6 298.0 L217.1 297.0 L228.7 296.8 L240.2 296.1 L251.7 295.0 L263.2 294.3 L274.7 293.0 L286.2 290.8 L297.7 289.7 L309.2 288.6 L320.7 288.2 L332.2 286.0 L343.8 283.6 L355.3 283.4 L366.8 282.1 L378.3 281.4 L389.8 279.6 L401.3 278.4 L412.8 277.4 L424.3 272.5 L435.8 271.8 L447.3 269.9 L458.9 269.5 L470.4 268.7 L481.9 268.3 L493.4 267.4 L504.9 266.3 L516.4 265.5 L527.9 264.6 L539.4 263.3 L550.9 262.2 L562.4 260.5 L574.0 259.4 L585.5 259.0 L597.0 258.6 L608.5 253.9 L620.0 252.8" fill="none" stroke="var(--maze)" stroke-width="2" stroke-linejoin="round"/>
+          <text x="616.0" y="244.8" class="mc-t mc-dcha">2 256 casos</text>
+          <text x="56.0" y="332" class="mc-t mc-centro">1</text>
+          <text x="159.6" y="332" class="mc-t mc-centro">10</text>
+          <text x="274.7" y="332" class="mc-t mc-centro">20</text>
+          <text x="389.8" y="332" class="mc-t mc-centro">30</text>
+          <text x="504.9" y="332" class="mc-t mc-centro">40</text>
+          <text x="620.0" y="332" class="mc-t mc-centro">50</text>
+          <text x="620" y="346" class="mc-t mc-dcha">partida</text>
+          </svg>
+        </figure>
+        <p>Se mira así:</p>
+        <ul>
+          <li><strong>Cada punto es una partida.</strong> Saltan muchísimo (de 260 a 5&#8239;890 puntos contra el mismo
+            rival), porque en Ms.&nbsp;Pac-Man la suerte pesa mucho. Una partida suelta no dice nada.</li>
+          <li><strong>La línea es la media de las 10 partidas anteriores</strong>, y es lo que hay que mirar: si la base
+            aprende, sube. Aquí no sube, se queda plana.</li>
+          <li><strong>Las dos bandas grises</strong> son lo que <code>Curva</code> compara al final: las 10 primeras frente a
+            las 10 últimas. Aquí las últimas salen incluso peor (1&#8239;913 frente a 2&#8239;472), y <code>Curva</code> dice
+            <code>ruido</code>, porque con partidas tan distintas entre sí esa diferencia puede salir sólo por suerte.</li>
+          <li><strong>Los casos</strong> crecen sin parar, unos 45 por partida: la base se llena, aunque no por eso juegue
+            mejor.</li>
+          <li><strong>Los ms por decisión</strong>, en la tabla, tienen que quedar muy por debajo de los 40&nbsp;ms que
+            tiene cada tic. Con muchos casos suben, porque cada cruce se compara con toda la base.</li>
         </ul>
         <p>
-          Con la plantilla tal cual, estas son las medias de puntos frente a la Ms. Pac-Man al azar, contra los cinco rivales
-          juntos:
-        </p>
-        <div class="table-scroll">
-          <table class="ancha">
-            <thead><tr><th scope="col">Partidas de entrenamiento por rival</th><th scope="col">Casos por rival</th><th scope="col">v0, al azar</th><th scope="col">v1, con casos</th><th scope="col">Diferencia</th></tr></thead>
-            <tbody>
-              <tr><td>20</td><td>de 600 a 1&#8239;300</td><td>1512</td><td>1545</td><td>+33, ruido</td></tr>
-              <tr><td>100</td><td>de 3&#8239;100 a 6&#8239;600</td><td>1532</td><td>1582</td><td>+51, ruido</td></tr>
-              <tr><td>unas 500</td><td>de 15&#8239;000 a 53&#8239;000</td><td>1521</td><td>1615</td><td>+94, ya se nota</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          (En las tres filas, dos errores típicos de la diferencia son unos 59 puntos, y por debajo de eso no se distingue de
-          la suerte.) Con quinientas partidas y decenas de miles de casos, la versión con casos apenas juega mejor que tirar
-          una moneda en cada cruce. La plantilla lo hace todo de la forma más simple, y en la sección siguiente está por qué
-          (y por dónde mejorarla).
+          Con una versión que aprende, la línea sube, sobre todo en las primeras partidas. Como una curva sola tiene mucha
+          suerte dentro, conviene lanzarla dos o tres veces y ver si sale parecida.
         </p>
       </section>
 
       <section id="mejorar" data-corto="Por dónde mejorar">
         <div class="sec-head">
-          <span class="num">07</span>
+          <span class="num">13</span>
           <h2 class="sec">Lo que la plantilla hace de la forma más simple</h2>
         </div>
-        <p>Cada punto lleva a la página donde se explica la alternativa:</p>
+        <p>Cada punto lleva a la página donde se explican las alternativas:</p>
         <ul>
           <li>Describe con atributos que a lo mejor no ayudan (los puntos y el tiempo) y deja fuera otros que sí (por dónde
             viene el fantasma, cuánto le queda de comestible). <a href="similitud.html#atributos">Página 02</a>.</li>
-          <li>Pesa todo igual y usa rangos grandes, con lo que casi todo se parece a casi todo.
-            <a href="similitud.html#global">Página 02</a>.</li>
+          <li>Pesa todo igual y usa rangos grandes, con lo que casi todo se parece a casi todo (como en el ejemplo del
+            fantasma a 400 pasos). <a href="similitud.html#global">Página 02</a>.</li>
           <li>Copia un solo vecino, y si ese vecino salió mal (menos de 100 puntos) juega al azar. Contra
-            <code>GhostsAggressive</code>, tres de cada cuatro casos de la base acaban con menos de 100 puntos, así que la
-            mayoría de las decisiones siguen siendo al azar. <a href="reutilizar.html#votar">Página 03</a>.</li>
-          <li>Guarda movimientos absolutos, también los imposibles. <a href="reutilizar.html#adaptar">Página 03</a>.</li>
+            <code>GhostsAggressive</code>, tres de cada cuatro casos acaban con menos de 100 puntos, así que casi todas las
+            decisiones siguen siendo al azar. <a href="reutilizar.html#votar">Página 03</a>.</li>
+          <li>Guarda movimientos (<code>UP</code>, <code>DOWN</code>...), que no dicen si iba hacia el fantasma o huía de
+            él. <a href="reutilizar.html#adaptar">Página 03</a>.</li>
           <li>No castiga morir, porque el resultado son sólo puntos. <a href="revisar-retener.html#revisar">Página 04</a>.</li>
           <li>Lo guarda todo, y la base sólo crece. <a href="revisar-retener.html#retener">Página 04</a>.</li>
-          <li>Aprende desde cero y al azar, cuando ya tenéis controladores de reglas y borrosos que juegan bien.
-            <a href="revisar-retener.html#frio">Página 04</a>.</li>
+          <li>Empieza desde cero y al azar. <a href="revisar-retener.html#frio">Página 04</a>.</li>
         </ul>
-        <div class="note mine">
-          <span class="note-label">Antes de cambiar nada</span>
-          <p>
-            Medid la plantilla con <code>Comparar</code> y apuntad la cifra. Después, cambiad una cosa cada vez y volved a
-            medir, como en las prácticas 3 y 4. Y acordaos de que cada cambio en la descripción o en el resultado obliga a
-            vaciar la base y entrenar otra vez, así que os recomiendo entrenar con pocas partidas para descartar ideas y con
-            muchas sólo para las que funcionan.
-          </p>
-        </div>
+        <p>
+          La <a href="../cbr-paso-a-paso.html">guía de la Práctica&nbsp;6</a> arregla lo de los movimientos con una primera
+          versión, y trae una lista de ideas para seguir desde ahí.
+        </p>
       </section>
 
       <!--ICI:REFS-->
@@ -313,12 +1009,18 @@ simConfig.addMapping(new Attribute("edibleGhost",  MsPacManDescription.class), n
         <nav aria-labelledby="en-esta-pagina">
           <h2 id="en-esta-pagina">En esta página</h2>
           <ol>
-            <li><a href="#piezas">Las piezas</a></li>
-            <li><a href="#csv">Un caso en el CSV</a></li>
-            <li><a href="#cruce">En cada cruce</a></li>
-            <li><a href="#similitud">La similitud</a></li>
+            <li><a href="#idea">La idea</a></li>
+            <li><a href="#piezas">Dónde está cada cosa</a></li>
+            <li><a href="#controlador">El controlador</a></li>
+            <li><a href="#csv">Los CSV</a></li>
+            <li><a href="#cruce">Un cruce, paso a paso</a></li>
+            <li><a href="#similitud">Similitud y pesos</a></li>
+            <li><a href="#vecinos">Cuántos vecinos</a></li>
+            <li><a href="#reutilizar">Reutilizar</a></li>
+            <li><a href="#revisar">Revisar y retener</a></li>
             <li><a href="#atributo">Añadir un atributo</a></li>
-            <li><a href="#medir">Entrenar y medir</a></li>
+            <li><a href="#depurar">Depurar</a></li>
+            <li><a href="#medir">Entrenar y la curva</a></li>
             <li><a href="#mejorar">Por dónde mejorar</a></li>
             <li><a href="#referencias">Referencias</a></li>
           </ol>
@@ -339,6 +1041,7 @@ simConfig.addMapping(new Attribute("edibleGhost",  MsPacManDescription.class), n
   </div>
 
 
+
   <!--ICI:FOOT-->
   <footer class="page">
     <p>
@@ -351,7 +1054,7 @@ simConfig.addMapping(new Attribute("edibleGhost",  MsPacManDescription.class), n
       <a href="../../index.html#profesor">tutorías</a>
     </p>
     <p class="fine">
-      Los comunicados oficiales y las entregas van por el Campus Virtual: esta wiki es el material de consulta. Última actualización: 30 de noviembre de 2026.
+      Los comunicados oficiales y las entregas van por el Campus Virtual: esta wiki es el material de consulta. Última actualización: 3 de diciembre de 2026.
     </p>
     <p class="credito">
       Los enunciados están adaptados del material original de Juan A. Recio-García. El simulador es una
