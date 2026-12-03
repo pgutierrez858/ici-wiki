@@ -809,6 +809,7 @@ public MOVE getMove(Game game, long timeDue) {
               <tr><td>La consola se llena de <code>Error creating case: null</code> y <code>Error converting types: For input string: "DOWN"</code>.</td><td>El CSV es de antes de cambiar las columnas.</td><td>Borrar <code>cbrdata/grupoYY/</code> y volver a entrenar.</td></tr>
               <tr><td><code>NullPointerException ... because "this.field" is null</code>, y la base no pasa de 0 casos.</td><td>Un <code>&lt;Map&gt;</code> del XML no se llama igual que ningún campo de la clase (una letra de más o de menos).</td><td>Comparar letra a letra el XML con los campos.</td></tr>
               <tr><td><code>InitializingException</code> con <code>Cannot invoke "java.net.URL.openStream()"</code>, y después muchos <code>NullPointerException</code> de <code>getCases()</code>.</td><td>No encuentra <code>plaintextconfig.xml</code>: se ha cambiado <code>grupoYY</code> por vuestra letra en el paquete pero no en <code>TEAM</code>.</td><td>Cambiarlo también en <code>TEAM</code> y en los tres nombres de clase del XML (la <a href="../cbr-paso-a-paso.html#proyecto">guía</a> dice dónde).</td></tr>
+              <tr><td><code>The package org.w3c.dom is accessible from more than one module: &lt;unnamed&gt;, java.xml</code> en <code>CustomPlainTextConnector</code>.</td><td>El <code>MsPacManEngine</code> es el de la P3 o la P4, y trae una copia de <code>org.w3c.dom</code> dentro de jCOLIBRI.</td><td>Añadir la exclusión de xmlbeans a su <code>pom.xml</code> y <span class="path">Maven &gt; Update Project</span> (la <a href="../cbr-paso-a-paso.html#proyecto">guía</a> dice cómo).</td></tr>
               <tr><td>No aparece la carpeta <code>cbrdata</code> en Eclipse.</td><td>Eclipse no mira el disco solo.</td><td>Clic derecho en el proyecto, <span class="path">Refresh</span> (<kbd>F5</kbd>).</td></tr>
               <tr><td>Juega exactamente igual que antes del cambio.</td><td>El cambio está en un sitio por el que no pasa (por ejemplo, en el plan B con el plan B apagado).</td><td>Un <code>println</code> o un breakpoint en la línea cambiada, para ver si llega.</td></tr>
             </tbody>
@@ -983,7 +984,7 @@ public MOVE getMove(Game game, long timeDue) {
         </ul>
         <p>
           La <a href="../cbr-paso-a-paso.html">guía de la Práctica&nbsp;6</a> arregla lo de los movimientos con una primera
-          versión, y trae una lista de ideas para seguir desde ahí.
+          versión, y las <a href="../../practicas/practica-6.html#misiones">misiones del enunciado</a> son formas de seguir desde ahí, cada una con lo que vale.
         </p>
       </section>
 

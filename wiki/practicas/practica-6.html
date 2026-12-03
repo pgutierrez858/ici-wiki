@@ -7,7 +7,7 @@
 <!-- página publicada -->
 <!--/ICI:HEAD-->
 <title>Práctica 6 · Razonamiento basado en casos · ICI</title>
-<meta name="description" content="Enunciado de la Práctica 6: implementar el comportamiento de Ms. Pac-Man con razonamiento basado en casos (jCOLIBRI), con un documento de diseño a mitad de bloque, curvas de aprendizaje que miden si aprende partida a partida, y concurso.">
+<meta name="description" content="Enunciado de la Práctica 6: implementar el comportamiento de Ms. Pac-Man con razonamiento basado en casos (jCOLIBRI), evaluada por misiones (lo obligatorio, 3 puntos, y las que se elijan para mejorarla, hasta 7), con curvas de aprendizaje que miden si aprende partida a partida, y concurso.">
 <meta name="author" content="Pablo Gutiérrez Sánchez">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -75,8 +75,8 @@
 
   <dl class="facts">
     <div class="fact">
-      <dt>Documento de diseño</dt>
-      <dd>6 de diciembre<small>Domingo, a las 23:59, por el Campus Virtual</small></dd>
+      <dt>La nota</dt>
+      <dd><a href="#misiones">Las misiones<span class="arrow" aria-hidden="true">&#8594;</span></a><small>3 de lo obligatorio, hasta 7 de misiones y +1 del concurso</small></dd>
     </div>
     <div class="fact">
       <dt>Entrega final</dt>
@@ -88,7 +88,7 @@
     </div>
     <div class="fact">
       <dt>Para empezar</dt>
-      <dd><a href="../guias/cbr-paso-a-paso.html">La guía paso a paso<span class="arrow" aria-hidden="true">&#8594;</span></a><small>Una primera versión, cómo medirla e ideas para mejorarla</small></dd>
+      <dd><a href="../guias/cbr-paso-a-paso.html">La guía paso a paso<span class="arrow" aria-hidden="true">&#8594;</span></a><small>Una primera versión, qué se toca y cómo medirla</small></dd>
     </div>
   </dl>
 
@@ -126,7 +126,7 @@
             clase (dónde está cada fase, cómo es el CSV de la base y los cuatro sitios que hay que tocar para añadir un
             atributo), y su última sección cuenta lo que la plantilla hace de la forma más simple. Después, la
             <a href="../guias/cbr-paso-a-paso.html"><strong>guía paso a paso</strong></a> monta una primera versión
-            sobre la plantilla, cuenta cómo medirla y trae una lista de ideas para mejorarla. Es por donde os recomiendo
+            sobre la plantilla y cuenta cómo medirla. Las misiones, que son las que dan la nota, están justo <a href="#misiones">aquí debajo</a>. Es por donde os recomiendo
             empezar.
           </p>
         </div>
@@ -139,34 +139,268 @@
         </p>
       </section>
 
-      <section id="evaluacion">
+      <section id="misiones">
         <div class="sec-head">
           <span class="num">02</span>
-          <h2 class="sec">Cómo se evalúa</h2>
+          <h2 class="sec">Las misiones: cómo se evalúa</h2>
         </div>
+        <p>
+          La nota sale de misiones, y cada misión da un cristal. Lo obligatorio da 3 puntos, las misiones que elijáis para
+          mejorar vuestra Ms.&nbsp;Pac-Man otros 7, y el concurso, uno extra:
+        </p>
+        <ul class="cristales" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <li><img src="../assets/img/misiones/cristal-verde.webp" alt="" width="56" height="56"><span><b>Verde</b>obligatoria · 1</span></li>
+          <li><img src="../assets/img/misiones/cristal-azul.webp" alt="" width="56" height="56"><span><b>Azul</b>sencilla · 1</span></li>
+          <li><img src="../assets/img/misiones/cristal-violeta.webp" alt="" width="56" height="56"><span><b>Violeta</b>media · 1,5</span></li>
+          <li><img src="../assets/img/misiones/cristal-dorado.webp" alt="" width="56" height="56"><span><b>Dorado</b>difícil · 2</span></li>
+        </ul>
         <div class="table-scroll">
-          <table class="ancha">
-            <thead><tr><th scope="col">Se mira</th><th scope="col">En concreto</th></tr></thead>
+          <table>
+            <thead><tr><th scope="col">Parte</th><th scope="col">Qué es</th><th scope="col">Puntos</th></tr></thead>
             <tbody>
-              <tr>
-                <td>El diseño</td>
-                <td>El documento del 6 de diciembre y cómo ha cambiado hasta la entrega: que cada decisión de la tabla de arriba esté tomada y justificada, y que lo que cambiéis después esté explicado con lo que medisteis.</td>
-              </tr>
-              <tr>
-                <td>El aprendizaje</td>
-                <td>Las <a href="#curvas">curvas de aprendizaje</a>, es decir, que vuestra Ms.&nbsp;Pac-Man, empezando con la base vacía, juegue mejor al final que al principio y que el tiempo por decisión aguante. Es lo propio de esta práctica y lo que más pesa.</td>
-              </tr>
-              <tr>
-                <td>El proceso</td>
-                <td>Como en las prácticas 3 y 4: varias versiones, cada una medida contra la anterior con los mismos rivales, y la elegida saliendo de las medidas. Todo en el <a href="#diario">diario</a>.</td>
-              </tr>
-              <tr>
-                <td>El rendimiento</td>
-                <td>Cómo juega la versión elegida, con la base que entreguéis, contra los fantasmas de referencia y en el <a href="#concurso">concurso</a>.</td>
-              </tr>
+              <tr><td style="white-space:nowrap"><strong><a href="#obligatorio">Lo obligatorio</a></strong></td><td>Tres cristales verdes: una versión que funciona, el diseño, y el diario con las curvas. Cada uno, completo, 1 punto, y a medias, 0,5.</td><td>3</td></tr>
+              <tr><td style="white-space:nowrap"><strong><a href="#a-elegir">Las misiones</a></strong></td><td>Las que elijáis, sin límite de cuántas: azul, 1 punto; violeta, 1,5; dorado, 2. Entre todas no pasan de 7.</td><td>hasta 7</td></tr>
+              <tr><td style="white-space:nowrap"><strong><a href="#concurso">El concurso</a></strong></td><td>Según lo cerca que quede vuestra Ms.&nbsp;Pac-Man del primero, como en las otras prácticas. La nota no pasa de 10.</td><td style="white-space:nowrap">+1 como mucho</td></tr>
             </tbody>
           </table>
         </div>
+
+        <h3 class="label" id="obligatorio">Lo obligatorio · 3 puntos</h3>
+        <p>
+          Es lo mínimo para que haya práctica. Cada cristal verde tiene su rúbrica: completo, 1 punto; a medias, 0,5; si no
+          está, 0.
+        </p>
+<div class="misiones">
+<article class="mision" id="ob-version">
+  <img src="../assets/img/misiones/cristal-verde.webp" alt="Cristal verde" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Una versión que funciona <span class="valor">+1</span> <span class="chip free">Obligatoria</span></h3>
+    <p>La del <a href="../guias/cbr-paso-a-paso.html#paso1">paso 1 de la guía</a> (acciones en vez de movimientos), o una vuestra que la mejore. Es la base sobre la que van las misiones.</p>
+    <p class="entrega"><b>Completa (+1):</b> juega sin errores con el plan B apagado, como en el concurso, y está medida con <code>Comparar</code> y con <code>Curva</code> al lado de la plantilla.</p>
+    <p class="entrega"><b>A medias (+0,5):</b> funciona pero no está medida, o da errores en alguna partida.</p>
+  </div>
+</article>
+<article class="mision" id="ob-diseno">
+  <img src="../assets/img/misiones/cristal-verde.webp" alt="Cristal verde" width="80" height="80" loading="lazy">
+  <div>
+    <h3>El diseño <span class="valor">+1</span> <span class="chip free">Obligatoria</span></h3>
+    <p>Cómo es vuestra Ms.&nbsp;Pac-Man con casos, fase a fase (las decisiones de la tabla de <a href="#que-se-pide">Qué se pide</a>), en un apartado del diario que vais actualizando con cada misión.</p>
+    <p class="entrega"><b>Completa (+1):</b> los atributos de la descripción con su tipo y su rango, qué es la solución, cómo es el resultado y cuándo se calcula, la similitud de cada atributo con sus pesos, la <var>k</var> y el umbral, cómo sale la acción de los vecinos y qué casos se guardan. Cada decisión con su porqué, en una línea.</p>
+    <p class="entrega"><b>A medias (+0,5):</b> faltan fases, o están las decisiones pero no por qué.</p>
+  </div>
+</article>
+<article class="mision" id="ob-diario">
+  <img src="../assets/img/misiones/cristal-verde.webp" alt="Cristal verde" width="80" height="80" loading="lazy">
+  <div>
+    <h3>El diario y las curvas <span class="valor">+1</span> <span class="chip free">Obligatoria</span></h3>
+    <p>Lo que habéis ido haciendo, y la prueba de que la versión elegida aprende. Cómo es el diario está <a href="#diario">más abajo</a>, y cómo se sacan las curvas, en <a href="#curvas">las curvas de aprendizaje</a>.</p>
+    <p class="entrega"><b>Completo (+1):</b> una entrada corta por cada versión y cada misión (qué cambia, por qué y qué salió al medirlo), y las curvas de la versión elegida contra tres rivales como mínimo, con sus CSV y sus gráficas.</p>
+    <p class="entrega"><b>A medias (+0,5):</b> falta una de las dos cosas (el diario o las curvas), o hay versiones y misiones sin su entrada.</p>
+  </div>
+</article>
+</div>
+
+        <h3 class="label" id="a-elegir">Las misiones · hasta 7 puntos</h3>
+        <p>
+          Cada una es una forma de mejorar vuestra Ms.&nbsp;Pac-Man. Elegís las que queráis, sin límite de cuántas, pero
+          entre todas no pasan de 7: con dos doradas y dos violetas ya llegáis. La idea es que cada misión mejore la versión
+          que tenéis, así que la de después parte de la anterior.
+        </p>
+        <p>
+          Una misión cuenta si está hecha, medida y apuntada en el diario (tres o cuatro líneas: qué habéis cambiado, por qué
+          y qué salió), aunque no mejore nada. Si cambia alguna decisión, se actualiza también el diseño. Algunas van bien
+          solas y otras funcionan mejor junto con alguna otra. Si queréis hacer una vuestra, preguntadme antes cuánto vale.
+        </p>
+        <p>
+          Debajo de cada una pone dónde se toca, con un enlace a la sección de los apuntes que explica cómo. Qué ficheros se
+          tocan y cuáles no está en la <a href="../guias/cbr-paso-a-paso.html#que-tocar">guía</a>.
+        </p>
+<div class="misiones">
+<article class="mision" id="idea-votar">
+  <img src="../assets/img/misiones/cristal-violeta.webp" alt="Cristal violeta" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Votar entre varios vecinos <span class="valor">+1,5</span> <span class="chip free">Reutilizar</span></h3>
+    <p>La primera versión copia al vecino más parecido, y en Ms.&nbsp;Pac-Man hay muchos casos que salieron bien o mal por pura suerte. Mirad varios vecinos y quedaos con la acción a la que mejor le fue entre ellos. Está en la <a href="../guias/tema6/reutilizar.html#votar">página 03 de los apuntes</a>.</p>
+    <p>Se toca en <code>reuse</code> de <code>MsPacManCBRengine</code>. <a href="../guias/tema6/jcolibri.html#vecinos">Cómo coger k vecinos y votar</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> un <code>reuse</code> que vota entre <var>k</var> vecinos, medido contra la versión que copia al más parecido.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p><code>SelectCases.selectTopKRR(evaluados, k)</code> ya os da los <code>k</code> más parecidos, cada uno con su similitud.</p>
+<pre class="pseudo"><b>para cada</b> acción:
+    media(acción) = resultados de los vecinos que la hicieron,
+                    pesados por su similitud
+<b>devolver</b> la acción con mejor media</pre>
+    </details>
+  </div>
+</article>
+<article class="mision" id="idea-olvidar">
+  <img src="../assets/img/misiones/cristal-violeta.webp" alt="Cristal violeta" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Olvidar casos <span class="valor">+1,5</span> <span class="chip free">Retener</span></h3>
+    <p>La base sólo crece: cada cruce de cada partida es un caso nuevo, aunque ya haya cien iguales. Probad a no guardar los casos que no aportan, o a quitar los que contradicen a sus vecinos. Hay varias formas en la <a href="../guias/tema6/revisar-retener.html#retener">página 04 de los apuntes</a>.</p>
+    <p>Se toca en <code>retainCase</code> de <code>MsPacManStorageManager</code>. <a href="../guias/tema6/jcolibri.html#revisar">Cómo no guardar un caso</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> una regla en <code>retainCase</code> que deja fuera casos (o quita los que sobran), medida, y en el diario cuántos casos tiene la base con ella y sin ella.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p>Además del resultado, vigilad el tamaño de la base y el tiempo por decisión, que tienen que quedar lejos de los 40&nbsp;ms.</p>
+    </details>
+  </div>
+</article>
+<article class="mision" id="idea-explorar">
+  <img src="../assets/img/misiones/cristal-violeta.webp" alt="Cristal violeta" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Probar lo que no se ha probado <span class="valor">+1,5</span> <span class="chip free">Reutilizar</span></h3>
+    <p>Si en una situación la primera acción que se probó salió mal, y nunca se prueba otra, la base no sabrá nunca si había algo mejor. De vez en cuando, en vez de lo que dicen los vecinos, probad una acción que no aparece entre ellos.</p>
+    <p>Se toca en <code>reuse</code> de <code>MsPacManCBRengine</code>. <a href="../guias/tema6/jcolibri.html#reutilizar">Reutilizar en los apuntes</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> la exploración, sólo mientras aprende, y la curva con ella y sin ella.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p>Sólo tiene sentido mientras aprende: con la base congelada, como en el concurso, no se explora.</p>
+<pre class="pseudo"><b>si</b> estoy aprendiendo <b>y</b> hay acciones sin probar entre los vecinos:
+    <b>con probabilidad</b> p: devolver una de ellas
+devolver lo que digan los vecinos</pre>
+    </details>
+  </div>
+</article>
+<article class="mision" id="idea-morir">
+  <img src="../assets/img/misiones/cristal-azul.webp" alt="Cristal azul" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Que morir cuente <span class="valor">+1</span> <span class="chip free">Revisar</span></h3>
+    <p>El resultado de un caso son los puntos de los cruces siguientes. Un caso en el que Ms.&nbsp;Pac-Man se comió una pastilla y luego murió puede salir igual de bien que uno en el que no pasó nada. Restad algo si pierde una vida dentro de la ventana.</p>
+    <p>Se toca en <code>reviseCase</code> de <code>MsPacManStorageManager</code>. <a href="../guias/tema6/jcolibri.html#revisar">El resultado en los apuntes</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> el castigo en <code>reviseCase</code>, medido con dos valores como mínimo.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p><code>game.getPacmanNumberOfLivesRemaining()</code> en el cruce del caso y en el de la revisión. Cuánto restar es parte del experimento.</p>
+    </details>
+  </div>
+</article>
+<article class="mision" id="idea-descripcion">
+  <img src="../assets/img/misiones/cristal-azul.webp" alt="Cristal azul" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Quitar lo que no sirve <span class="valor">+1</span> <span class="chip free">Descripción</span></h3>
+    <p>La descripción de la plantilla lleva la puntuación y el tiempo de la partida. ¿Ayudan a decidir qué hacer en un cruce, o sólo hacen que dos situaciones iguales parezcan distintas porque una pasa al principio y otra al final?</p>
+    <p>Se toca en <code>configure</code> de <code>MsPacManCBRengine</code>. <a href="../guias/tema6/jcolibri.html#similitud">Quitar un atributo de la similitud</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> la versión sin uno de los atributos (la puntuación, el tiempo o el que elijáis), medida contra la que lo tiene.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p>Quitar un atributo es más fácil que añadirlo: basta con sacarlo de la similitud en <code>configure()</code>, sin tocar el CSV.</p>
+    </details>
+  </div>
+</article>
+<article class="mision" id="idea-referencia">
+  <img src="../assets/img/misiones/cristal-violeta.webp" alt="Cristal violeta" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Una regla a la que ganar <span class="valor">+1,5</span> <span class="chip free">Medir</span></h3>
+    <p>La Ms.&nbsp;Pac-Man de las acciones al azar dice cuánto aprende la base. Una regla de cuatro líneas escrita a mano (huir si el fantasma está cerca, ir a la píldora si...) dice si lo que aprende vale la pena. Medidla igual que vuestras versiones y ponedla en la tabla.</p>
+    <p>Se hace con una clase nueva con su <code>getMove</code>, y una línea más en <code>MIS_PACMANS</code> de <code>Comparar</code>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> la regla como una versión más en <code>Comparar</code>, y en el diario dónde queda vuestra base respecto a ella.</p>
+  </div>
+</article>
+<article class="mision" id="idea-k">
+  <img src="../assets/img/misiones/cristal-azul.webp" alt="Cristal azul" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Cuántos vecinos <span class="valor">+1</span> <span class="chip free">Recuperar</span></h3>
+    <p>Si votáis entre varios vecinos, ¿cuántos? Pocos se creen la suerte de un caso suelto, y muchos mezclan situaciones que no se parecen. Probad varios valores y quedaos con el que mida mejor.</p>
+    <p>Se toca la <var>k</var> de <code>selectTopKRR</code>, en <code>reuse</code>. <a href="../guias/tema6/jcolibri.html#vecinos">Cuántos vecinos</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> tres valores de <var>k</var> como mínimo, medidos, con la votación ya hecha.</p>
+  </div>
+</article>
+<article class="mision" id="idea-pocos">
+  <img src="../assets/img/misiones/cristal-azul.webp" alt="Cristal azul" width="80" height="80" loading="lazy">
+  <div>
+    <h3>No fiarse de un caso suelto <span class="valor">+1</span> <span class="chip free">Reutilizar</span></h3>
+    <p>Aunque votéis, una acción con un solo caso que salió muy bien puede ganar a otra con veinte casos que salieron bastante bien. Pedid un mínimo de casos, o tirad hacia abajo la media de las acciones que tienen pocos.</p>
+    <p>Se toca en <code>reuse</code> de <code>MsPacManCBRengine</code>, al contar los votos. <a href="../guias/tema6/jcolibri.html#vecinos">Leer cada vecino</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> el mínimo de casos (o la corrección de la media) en <code>reuse</code>, medido.</p>
+  </div>
+</article>
+<article class="mision" id="idea-atributo">
+  <img src="../assets/img/misiones/cristal-violeta.webp" alt="Cristal violeta" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Un atributo nuevo <span class="valor">+1,5</span> <span class="chip free">Descripción</span></h3>
+    <p>La descripción no sabe por dónde viene el fantasma, ni cuánto le queda al comestible, ni cuántas pastillas quedan en el nivel. Elegid lo que creáis que cambia la decisión y añadidlo. Son los <a href="../guias/tema6/jcolibri.html#atributo">cuatro sitios de los apuntes</a>.</p>
+    <p>Se toca en cuatro ficheros. <a href="../guias/tema6/jcolibri.html#atributo">Añadir un atributo, paso a paso</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> el atributo en los cuatro sitios, con la base nueva, medido contra la versión sin él.</p>
+  </div>
+</article>
+<article class="mision" id="idea-similitud">
+  <img src="../assets/img/misiones/cristal-violeta.webp" alt="Cristal violeta" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Afinar la similitud <span class="valor">+1,5</span> <span class="chip free">Recuperar</span></h3>
+    <p>Cada atributo tiene su función de similitud y su rango, y la global los mezcla. ¿Un fantasma a 10 pasos se parece a uno a 30? ¿Pesa lo mismo la distancia al fantasma que a la píldora? Está en la <a href="../guias/tema6/similitud.html#local">página 02 de los apuntes</a>.</p>
+    <p>Se toca en <code>configure</code> de <code>MsPacManCBRengine</code>. <a href="../guias/tema6/jcolibri.html#similitud">Similitudes y pesos, con las cuentas</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> otra función, otro rango u otro peso en dos atributos como mínimo, medido, y en el diario la cuenta de la similitud de un caso.</p>
+  </div>
+</article>
+<article class="mision" id="idea-umbral">
+  <img src="../assets/img/misiones/cristal-azul.webp" alt="Cristal azul" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Si nadie se parece <span class="valor">+1</span> <span class="chip free">Reutilizar</span></h3>
+    <p>Con la base casi vacía, el vecino más parecido puede no parecerse en nada. Poned un umbral de similitud, y por debajo, otra cosa: explorar, o el plan B. Los apuntes lo cuentan en <a href="../guias/tema6/reutilizar.html#sin-caso">cuando no hay un caso parecido</a>.</p>
+    <p>Se toca el <code>0.7</code> de <code>reuse</code>, en <code>MsPacManCBRengine</code>. <a href="../guias/tema6/jcolibri.html#reutilizar">Reutilizar y el plan B</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> dos umbrales como mínimo, medidos, y qué se hace por debajo.</p>
+  </div>
+</article>
+<article class="mision" id="idea-ventana">
+  <img src="../assets/img/misiones/cristal-azul.webp" alt="Cristal azul" width="80" height="80" loading="lazy">
+  <div>
+    <h3>La ventana del resultado <span class="valor">+1</span> <span class="chip free">Revisar</span></h3>
+    <p>La plantilla puntúa cada caso con los puntos que gana hasta dos cruces después (<code>TIME_WINDOW = 3</code>, contando el suyo). Con una ventana más corta, una buena acción que tarda en dar puntos (ir a la píldora) sale mal; con una más larga, el resultado mezcla lo que hicieron otros casos. Probad otras, o medir otra cosa que no sean puntos.</p>
+    <p>Se tocan <code>TIME_WINDOW</code> y <code>reviseCase</code>, en <code>MsPacManStorageManager</code>. <a href="../guias/tema6/jcolibri.html#revisar">Revisar en los apuntes</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> otra ventana u otro resultado, medido contra el de la plantilla.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p>La <a href="../guias/tema6/revisar-retener.html#revisar">página 04 de los apuntes</a> tiene una demo con la ventana.</p>
+    </details>
+  </div>
+</article>
+<article class="mision" id="idea-acciones">
+  <img src="../assets/img/misiones/cristal-violeta.webp" alt="Cristal violeta" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Otras acciones <span class="valor">+1,5</span> <span class="chip free">Solución</span></h3>
+    <p>Las cuatro acciones de la guía son las más simples. Huir lejos de todos los fantasmas y no sólo del más cercano, huir hacia la píldora, comer pastillas lejos de los fantasmas... Cada acción nueva es una opción más entre las que elige la base, y también más casos que hace falta ver.</p>
+    <p>Se toca en <code>Accion.java</code>: un valor más en el <code>enum</code> y su <code>case</code> en <code>mover</code>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> una acción nueva como mínimo en <code>Accion</code>, medida.</p>
+  </div>
+</article>
+<article class="mision" id="idea-rival">
+  <img src="../assets/img/misiones/cristal-dorado.webp" alt="Cristal dorado" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Una base para todos <span class="valor">+2</span> <span class="chip free">Retener</span></h3>
+    <p>La plantilla guarda una base por rival, y cada una empieza vacía. Se puede probar lo contrario: una sola base para todos los rivales, que se llena antes, con algo en la descripción que distinga a unos fantasmas de otros (si persiguen o van a su aire, por ejemplo). Los apuntes lo cuentan en <a href="../guias/tema6/revisar-retener.html#por-rival">una base por rival</a>.</p>
+    <p>Se toca la línea de <code>setCaseBaseFile</code> en <code>configure</code> de <code>MsPacManCBRengine</code>. <a href="../guias/tema6/jcolibri.html#csv">De dónde salen los CSV</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> una sola base para todos los rivales, con un atributo que los distinga, medida con <code>Comparar</code> y con <code>Curva</code> contra la base por rival.</p>
+  </div>
+</article>
+<article class="mision" id="idea-frio">
+  <img src="../assets/img/misiones/cristal-dorado.webp" alt="Cristal dorado" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Empezar con algo <span class="valor">+2</span> <span class="chip free">Retener</span></h3>
+    <p>Con la base vacía, las primeras partidas son a ciegas. Se puede entrenar antes contra varios rivales, o llenar la base con partidas de una Ms.&nbsp;Pac-Man de reglas para que aprenda de ella. Está en <a href="../guias/tema6/revisar-retener.html#frio">el arranque en frío</a>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> la base llenada de antemano (con otro controlador o con un entrenamiento previo), y la curva que empieza con ella al lado de la que empieza vacía.</p>
+  </div>
+</article>
+<article class="mision" id="idea-indice">
+  <img src="../assets/img/misiones/cristal-dorado.webp" alt="Cristal dorado" width="80" height="80" loading="lazy">
+  <div>
+    <h3>Buscar en menos casos <span class="valor">+2</span> <span class="chip free">Recuperar</span></h3>
+    <p>En cada cruce, la plantilla calcula la similitud con todos los casos de la base, aunque muchos sean de situaciones que no tienen nada que ver (con un fantasma comestible cuando ahora no lo hay, por ejemplo). Quedaos antes con los candidatos que pueden servir, y calculad la similitud sólo con ellos. Los apuntes lo cuentan en <a href="../guias/tema6/similitud.html#coste">lo que cuesta recuperar</a>.</p>
+    <p>Se toca en <code>cycle</code> de <code>MsPacManCBRengine</code>, justo antes de <code>evaluateSimilarity</code>. Es la única misión que toca <code>cycle</code>.</p>
+    <p class="entrega"><b>Para conseguirlo:</b> el filtro funcionando, y en el diario el tiempo por decisión y los puntos con él y sin él.</p>
+    <details class="pista">
+      <summary>Pista</summary>
+<p><code>caseBase.getCases()</code> es una colección normal, así que se puede filtrar antes de pasársela a <code>evaluateSimilarity</code>. Si el filtro la deja vacía, tiene que ir al plan B, como cuando la base está vacía.</p>
+<pre class="pseudo">candidatos = los casos de la base que cumplen el filtro
+<b>si</b> candidatos está vacío:
+    acción = plan B
+<b>si no</b>:
+    evaluar la similitud sólo con candidatos</pre>
+    </details>
+  </div>
+</article>
+</div>
+
         <div class="note mine">
           <span class="note-label">Con jugar bien no basta</span>
           <p>
@@ -178,42 +412,9 @@
         </div>
       </section>
 
-      <section id="diseno">
-        <div class="sec-head">
-          <span class="num">03</span>
-          <h2 class="sec">El documento de diseño</h2>
-        </div>
-        <p>
-          A mitad de bloque, el <strong>domingo 6 de diciembre</strong>, cada grupo entrega un documento corto (dos o tres
-          páginas, en PDF) con su diseño. No hace falta tenerlo programado todavía, es lo que pensáis hacer y por qué, y os
-          lo devuelvo comentado para que lo tengáis antes de la entrega final. Tiene estas partes:
-        </p>
-        <div class="table-scroll">
-          <table class="ancha">
-            <thead><tr><th scope="col">Parte</th><th scope="col">Qué contar</th></tr></thead>
-            <tbody>
-              <tr><td>Estructura del caso</td><td>Los atributos de la descripción con su tipo y su rango, qué es la solución y cómo se representa el resultado (puntos, positivo o negativo, un valor entre −100 y 100...).</td></tr>
-              <tr><td>Persistencia</td><td>Una base o varias, partida por rival, por si hay fantasmas comestibles, por nivel...</td></tr>
-              <tr><td>Organización en memoria</td><td>Lineal, como en la plantilla, o con alguna división o índice para buscar menos.</td></tr>
-              <tr><td>Recuperación</td><td>Qué atributos se comparan (todos o los más relevantes), la similitud local de cada uno y la global, los pesos, cuántos vecinos (<var>k</var>), si hay umbral, y cuándo se recupera (en cada cruce, en cada cambio de posición...).</td></tr>
-              <tr><td>Reutilización</td><td>Cómo se combinan las soluciones de los vecinos (copia, votación, votación por similitud, por resultado), cómo se adapta, y cuándo y cómo se explora.</td></tr>
-              <tr><td>Revisión</td><td>La función que da el resultado de un caso y cuándo se calcula (por ejemplo, la diferencia de puntos a los cinco cruces, menos un castigo si muere).</td></tr>
-              <tr><td>Retención</td><td>Qué casos se guardan (todos, los que no tienen un vecino muy parecido, los que no contradicen a los que ya hay...) y si se olvida alguno.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note tip">
-          <span class="note-label">Medid la plantilla antes de escribirlo</span>
-          <p>
-            Os recomiendo pasar <code>Curva</code> con la plantilla tal cual antes de diseñar nada. Así sabéis de dónde
-            partís, y algunas decisiones (el umbral, los rangos) se toman mucho mejor viendo números que en abstracto.
-          </p>
-        </div>
-      </section>
-
       <section id="como-trabajar">
         <div class="sec-head">
-          <span class="num">04</span>
+          <span class="num">03</span>
           <h2 class="sec">Cómo trabajar</h2>
         </div>
         <div class="step">
@@ -243,10 +444,10 @@
         <div class="step">
           <span class="step-num">2</span>
           <div class="step-body">
-            <h3 class="label">El diseño</h3>
+            <h3 class="label">Lo obligatorio, y luego misiones</h3>
             <p>
-              Las decisiones de la tabla de <a href="#que-se-pide">Qué se pide</a>, escritas en el
-              <a href="#diseno">documento</a>, para el 6 de diciembre.
+              Con la primera versión funcionando, escribid el <a href="#ob-diseno">diseño</a> en el diario, y a partir de
+              ahí, <a href="#a-elegir">misiones</a>: cada una mejora la versión anterior y deja su entrada en el diario.
             </p>
           </div>
         </div>
@@ -296,7 +497,7 @@
 
       <section id="curvas">
         <div class="sec-head">
-          <span class="num">05</span>
+          <span class="num">04</span>
           <h2 class="sec">Las curvas de aprendizaje</h2>
         </div>
         <p>
@@ -322,7 +523,7 @@
           (la plantilla explora al azar), así que si diez partidas no bastan para distinguir el principio del final, jugad
           más.
         </p>
-        <p>En la entrega final va la curva de la versión elegida contra tres rivales como mínimo, y en cada una mirad:</p>
+        <p>En la entrega final va la curva de la versión elegida contra tres rivales como mínimo (es parte del cristal verde <a href="#ob-diario">El diario y las curvas</a>), y en cada una mirad:</p>
         <ul>
           <li>Los puntos, que deberían subir. De una partida a otra hay mucho ruido, así que fijaos en la tendencia o en la
             media de cada diez.</li>
@@ -333,13 +534,14 @@
 
       <section id="diario">
         <div class="sec-head">
-          <span class="num">06</span>
+          <span class="num">05</span>
           <h2 class="sec">El diario de desarrollo</h2>
         </div>
         <p>
           Como el de la <a href="practica-4.html#diario">Práctica&nbsp;4</a>: un solo <code>diario.md</code>, escrito
-          <strong>mientras</strong> trabajáis, con entradas cortas y con fecha. Arriba van los integrantes, los rivales y qué
-          versión y qué base van al concurso, y en cada versión:
+          <strong>mientras</strong> trabajáis, con entradas cortas y con fecha. Arriba van los integrantes, los rivales, qué
+          versión y qué base van al concurso y la lista de misiones que habéis hecho, cada una con un enlace a su entrada.
+          En cada versión:
         </p>
         <ul>
           <li>Qué cambia y por qué, en una o dos líneas (lo que visteis y el cambio que lo ataca).</li>
@@ -352,7 +554,7 @@
 
       <section id="concurso">
         <div class="sec-head">
-          <span class="num">07</span>
+          <span class="num">06</span>
           <h2 class="sec">El concurso</h2>
         </div>
         <p>
@@ -398,19 +600,17 @@
 
       <section id="entrega">
         <div class="sec-head">
-          <span class="num">08</span>
+          <span class="num">07</span>
           <h2 class="sec">Reglas de entrega</h2>
         </div>
         <p>
-          Esta práctica se desarrolla en <strong>grupos de 3 o 4 estudiantes</strong> y tiene dos entregas en el Campus
-          Virtual: el documento de diseño antes del <strong>domingo 6 de diciembre a las 23:59</strong>, y la práctica antes
-          del <strong>domingo 13 de diciembre a las 23:59</strong>.
+          Esta práctica se desarrolla en <strong>grupos de 3 o 4 estudiantes</strong> y se entrega en el Campus Virtual
+          antes del <strong>domingo 13 de diciembre a las 23:59</strong>.
         </p>
         <div class="table-scroll">
           <table class="ancha">
             <thead><tr><th scope="col">Qué</th><th scope="col">Cómo exactamente</th></tr></thead>
             <tbody>
-              <tr><td>Documento de diseño</td><td><code>diseno-grupoYY.pdf</code>, con las partes de <a href="#diseno">arriba</a>.</td></tr>
               <tr><td>Archivo de la práctica</td><td><code>practica6-grupoYY.zip</code>, donde <code>YY</code> es la letra de vuestro grupo.</td></tr>
               <tr><td>Paquete</td><td><code>es.ucm.fdi.ici.c2627.practica6.grupoYY</code></td></tr>
               <tr><td>Controlador a concurso</td><td><code>MsPacMan</code>, con el constructor <code>MsPacMan(String base, boolean aprender, boolean planB)</code> de la plantilla funcionando con la versión elegida: el concurso entrena con <code>("concurso", true, false)</code> y evalúa con <code>("concurso", false, false)</code>.</td></tr>
@@ -453,8 +653,7 @@
           <h2 id="en-esta-pagina">Contenido</h2>
           <ol>
             <li><a href="#que-se-pide">Qué se pide</a></li>
-            <li><a href="#evaluacion">Cómo se evalúa</a></li>
-            <li><a href="#diseno">El documento de diseño</a></li>
+            <li><a href="#misiones">Las misiones</a></li>
             <li><a href="#como-trabajar">Cómo trabajar</a></li>
             <li><a href="#curvas">Las curvas de aprendizaje</a></li>
             <li><a href="#diario">El diario</a></li>

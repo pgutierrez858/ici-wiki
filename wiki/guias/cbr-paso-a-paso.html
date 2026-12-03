@@ -7,7 +7,7 @@
 <!-- página publicada -->
 <!--/ICI:HEAD-->
 <title>Una Ms. Pac-Man que aprende de sus casos · Guías · ICI</title>
-<meta name="description" content="Por dónde empezar la Práctica 6: el proyecto, una primera Ms. Pac-Man con CBR que decide entre cuatro acciones, cómo medirla y una lista larga de ideas para que su base aprenda de verdad.">
+<meta name="description" content="Por dónde empezar la Práctica 6: el proyecto, una primera Ms. Pac-Man con CBR que decide entre cuatro acciones, cómo medirla y dónde están las misiones que dan la nota, para que su base aprenda de verdad.">
 <meta name="author" content="Pablo Gutiérrez Sánchez">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -58,12 +58,12 @@
   <header class="masthead">
     <h1>
       Una Ms.&nbsp;Pac-Man que aprende de sus casos
-      <span class="thin">Por dónde empezar la Práctica&nbsp;6: una primera versión que funciona, cómo medirla y muchas ideas para mejorarla.</span>
+      <span class="thin">Por dónde empezar la Práctica&nbsp;6: una primera versión que funciona, cómo medirla y las misiones que dan los puntos.</span>
     </h1>
     <p class="standfirst">
       Veamos cómo pasar de la plantilla, que guarda casos pero apenas los usa, a una primera Ms.&nbsp;Pac-Man que decide
       entre cuatro acciones. Es un cambio pequeño y lo tenéis entero, con su código. A partir de ahí, que la base aprenda
-      de verdad es cosa vuestra, y al final hay una lista larga de ideas por las que tirar.
+      de verdad es cosa vuestra, con las misiones del enunciado.
     </p>
   </header>
 
@@ -76,7 +76,7 @@
         <li>Ver por qué la plantilla no aprende (<a href="#paso0">paso 0</a>).</li>
         <li>Montar una primera versión que guarda acciones en vez de movimientos (<a href="#paso1">paso 1</a>), y
           medirla (<a href="#medir">sección 03</a>).</li>
-        <li>Elegir ideas de la <a href="#ideas">lista del final</a>, de una en una, y medir cada una.</li>
+        <li>Hacer las <a href="#misiones">misiones</a>: lo obligatorio y las que elijáis para mejorarla, de una en una, midiendo cada una.</li>
       </ol>
       <p>
         Tened abiertos a la vez los apuntes de <a href="tema6/jcolibri.html">CBR en Ms.&nbsp;Pac-Man</a>: dicen dónde está
@@ -118,8 +118,24 @@
             </ol>
             <p>
               Si ya teníais <code>MsPacManEngine</code> de otra práctica sale en gris: importad sólo <code>Practica6</code>,
-              pero haced igualmente el <span class="path">Maven &gt; Update Project…</span>, porque jCOLIBRI no hacía falta
-              hasta ahora y puede que no lo tengáis descargado.
+              pero antes de lanzar nada hay que cambiarle una cosa al vuestro. El de la P3 y la P4 trae jCOLIBRI con una
+              librería (xmlbeans) que tiene su propia copia de <code>org.w3c.dom</code>, y Eclipse no deja compilar el
+              conector de la plantilla: sale <code>The package org.w3c.dom is accessible from more than one module:
+              &lt;unnamed&gt;, java.xml</code>. Se arregla así:
+            </p>
+            <ol>
+              <li>Abrid el <code>pom.xml</code> de <code>MsPacManEngine</code> y, en la pestaña <strong>pom.xml</strong> (la
+                del texto), buscad la dependencia de <code>jCOLIBRI</code>.</li>
+              <li>Dentro de su <code>&lt;exclusions&gt;</code>, debajo de la que ya hay, pegad esto y guardad:
+<pre><code>&lt;exclusion&gt;
+  &lt;groupId&gt;org.apache.xmlbeans&lt;/groupId&gt;
+  &lt;artifactId&gt;xmlbeans&lt;/artifactId&gt;
+&lt;/exclusion&gt;</code></pre></li>
+              <li><span class="path">Maven &gt; Update Project…</span> sobre <code>MsPacManEngine</code>, con
+                <strong>"Force Update of Snapshots/Releases"</strong> marcado.</li>
+            </ol>
+            <p>
+              Es el único cambio: el resto del simulador es igual que el de las otras prácticas.
             </p>
           </div>
         </div>
@@ -191,7 +207,8 @@
                 de casos). Son piezas de jCOLIBRI adaptadas a la práctica.</li>
               <li>En <code>MsPacManCBRengine</code>, <code>cycle</code>, <code>createNewCase</code>,
                 <code>preCycle</code> y <code>postCycle</code>, que son el armazón del ciclo (como mucho, un
-                <code>println</code> para depurar).</li>
+                <code>println</code> para depurar, y el filtro de la misión <a href="../practicas/practica-6.html#idea-indice">Buscar en menos
+                casos</a>, que es la única que toca <code>cycle</code>).</li>
               <li><code>Rivales</code>, <code>Metrica</code>, <code>GhostsAggressive</code>, <code>GhostsRandom</code> y la
                 carpeta <code>lib/</code>: son los rivales y las medidas, y tienen que ser iguales para todos.</li>
               <li>El proyecto <code>MsPacManEngine</code> entero.</li>
@@ -392,7 +409,7 @@ lo que pone la base              2 645 − 2 438 = 207</pre>
                 No. Las acciones dicen <em>cómo</em> se hace cada cosa, pero <em>cuál</em> se hace en cada cruce lo decide la
                 base. Con el plan B apagado, como en el concurso, una Ms.&nbsp;Pac-Man sin casos elige al azar entre las
                 cuatro, y todo lo que gane por encima de eso lo han aprendido los casos. Es la idea de
-                <a href="../practicas/practica-6.html#evaluacion">"con jugar bien no basta"</a> del enunciado.
+                <a href="../practicas/practica-6.html#misiones">"con jugar bien no basta"</a> del enunciado.
               </p>
             </div>
           </div>
@@ -421,161 +438,28 @@ lo que pone la base              2 645 − 2 438 = 207</pre>
         </p>
       </section>
 
-      <section id="ideas">
+      <section id="misiones">
         <div class="sec-head">
           <span class="num">04</span>
-          <h2 class="sec">Ideas para que aprenda</h2>
+          <h2 class="sec">Las misiones</h2>
         </div>
         <p>
-          Estas son cosas que se hacen en CBR a partir de una primera versión como la vuestra, sin ningún orden. Ninguna se
-          puede valorar por separado: algunas van bien solas y otras funcionan mejor junto con alguna otra, así que lo que
-          cuenta es cómo juega la combinación que montéis. Podéis hacer las que queráis, en el orden que queráis, o
-          inventar otras. La etiqueta de cada una dice qué fase del ciclo toca.
+          A partir de la primera versión, la nota sale de misiones, cada una con su cristal: lo obligatorio (una versión
+          que funciona, el diseño y el diario) da 3 puntos, y las misiones que elijáis para mejorarla, otros 7. Están todas
+          juntas, con lo que vale cada una y lo que pide, en el enunciado:
         </p>
+        <ul class="links">
+          <li>
+            <a href="../practicas/practica-6.html#misiones">
+              <span class="lt">Las misiones de la Práctica&nbsp;6<span class="arrow" aria-hidden="true">&#8594;</span></span>
+              <span class="lm">Enunciado · Las misiones</span>
+              <span class="ld">Lo obligatorio con su rúbrica y las dieciséis misiones a elegir, cada una con dónde se toca y su pista.</span>
+            </a>
+          </li>
+        </ul>
         <p>
-          Debajo de cada una pone dónde se toca, con un enlace a la sección de los apuntes que explica cómo. Después de cada
-          cambio, los cuatro pasos de <a href="#medir">cómo medir</a>.
-        </p>
-<div class="misiones">
-<article class="mision idea" id="idea-votar">
-  <div>
-    <h3>Votar entre varios vecinos <span class="chip free">Reutilizar</span></h3>
-    <p>La primera versión copia al vecino más parecido, y en Ms.&nbsp;Pac-Man hay muchos casos que salieron bien o mal por pura suerte. Mirad varios vecinos y quedaos con la acción a la que mejor le fue entre ellos. Está en la <a href="tema6/reutilizar.html#votar">página 03 de los apuntes</a>.</p>
-    <p>Se toca en <code>reuse</code> de <code>MsPacManCBRengine</code>. <a href="tema6/jcolibri.html#vecinos">Cómo coger k vecinos y votar</a>.</p>
-    <details class="pista">
-      <summary>Pista</summary>
-<p><code>SelectCases.selectTopKRR(evaluados, k)</code> ya os da los <code>k</code> más parecidos, cada uno con su similitud.</p>
-<pre class="pseudo"><b>para cada</b> acción:
-    media(acción) = resultados de los vecinos que la hicieron,
-                    pesados por su similitud
-<b>devolver</b> la acción con mejor media</pre>
-    </details>
-  </div>
-</article>
-<article class="mision idea" id="idea-olvidar">
-  <div>
-    <h3>Olvidar casos <span class="chip free">Retener</span></h3>
-    <p>La base sólo crece: cada cruce de cada partida es un caso nuevo, aunque ya haya cien iguales. Probad a no guardar los casos que no aportan, o a quitar los que contradicen a sus vecinos. Hay varias formas en la <a href="tema6/revisar-retener.html#retener">página 04 de los apuntes</a>.</p>
-    <p>Se toca en <code>retainCase</code> de <code>MsPacManStorageManager</code>. <a href="tema6/jcolibri.html#revisar">Cómo no guardar un caso</a>.</p>
-    <details class="pista">
-      <summary>Pista</summary>
-<p>Además del resultado, vigilad el tamaño de la base y el tiempo por decisión, que tienen que quedar lejos de los 40&nbsp;ms.</p>
-    </details>
-  </div>
-</article>
-<article class="mision idea" id="idea-explorar">
-  <div>
-    <h3>Probar lo que no se ha probado <span class="chip free">Reutilizar</span></h3>
-    <p>Si en una situación la primera acción que se probó salió mal, y nunca se prueba otra, la base no sabrá nunca si había algo mejor. De vez en cuando, en vez de lo que dicen los vecinos, probad una acción que no aparece entre ellos.</p>
-    <p>Se toca en <code>reuse</code> de <code>MsPacManCBRengine</code>. <a href="tema6/jcolibri.html#reutilizar">Reutilizar en los apuntes</a>.</p>
-    <details class="pista">
-      <summary>Pista</summary>
-<p>Sólo tiene sentido mientras aprende: con la base congelada, como en el concurso, no se explora.</p>
-<pre class="pseudo"><b>si</b> estoy aprendiendo <b>y</b> hay acciones sin probar entre los vecinos:
-    <b>con probabilidad</b> p: devolver una de ellas
-devolver lo que digan los vecinos</pre>
-    </details>
-  </div>
-</article>
-<article class="mision idea" id="idea-morir">
-  <div>
-    <h3>Que morir cuente <span class="chip free">Revisar</span></h3>
-    <p>El resultado de un caso son los puntos de los cruces siguientes. Un caso en el que Ms.&nbsp;Pac-Man se comió una pastilla y luego murió puede salir igual de bien que uno en el que no pasó nada. Restad algo si pierde una vida dentro de la ventana.</p>
-    <p>Se toca en <code>reviseCase</code> de <code>MsPacManStorageManager</code>. <a href="tema6/jcolibri.html#revisar">El resultado en los apuntes</a>.</p>
-    <details class="pista">
-      <summary>Pista</summary>
-<p><code>game.getPacmanNumberOfLivesRemaining()</code> en el cruce del caso y en el de la revisión. Cuánto restar es parte del experimento.</p>
-    </details>
-  </div>
-</article>
-<article class="mision idea" id="idea-descripcion">
-  <div>
-    <h3>Quitar lo que no sirve <span class="chip free">Descripción</span></h3>
-    <p>La descripción de la plantilla lleva la puntuación y el tiempo de la partida. ¿Ayudan a decidir qué hacer en un cruce, o sólo hacen que dos situaciones iguales parezcan distintas porque una pasa al principio y otra al final?</p>
-    <p>Se toca en <code>configure</code> de <code>MsPacManCBRengine</code>. <a href="tema6/jcolibri.html#similitud">Quitar un atributo de la similitud</a>.</p>
-    <details class="pista">
-      <summary>Pista</summary>
-<p>Quitar un atributo es más fácil que añadirlo: basta con sacarlo de la similitud en <code>configure()</code>, sin tocar el CSV.</p>
-    </details>
-  </div>
-</article>
-<article class="mision idea" id="idea-referencia">
-  <div>
-    <h3>Una regla a la que ganar <span class="chip free">Medir</span></h3>
-    <p>La Ms.&nbsp;Pac-Man de las acciones al azar dice cuánto aprende la base. Una regla de cuatro líneas escrita a mano (huir si el fantasma está cerca, ir a la píldora si...) dice si lo que aprende vale la pena. Medidla igual que vuestras versiones y ponedla en la tabla.</p>
-    <p>Se hace con una clase nueva con su <code>getMove</code>, y una línea más en <code>MIS_PACMANS</code> de <code>Comparar</code>.</p>
-  </div>
-</article>
-<article class="mision idea" id="idea-k">
-  <div>
-    <h3>Cuántos vecinos <span class="chip free">Recuperar</span></h3>
-    <p>Si votáis entre varios vecinos, ¿cuántos? Pocos se creen la suerte de un caso suelto, y muchos mezclan situaciones que no se parecen. Probad varios valores y quedaos con el que mida mejor.</p>
-    <p>Se toca la <var>k</var> de <code>selectTopKRR</code>, en <code>reuse</code>. <a href="tema6/jcolibri.html#vecinos">Cuántos vecinos</a>.</p>
-  </div>
-</article>
-<article class="mision idea" id="idea-pocos">
-  <div>
-    <h3>No fiarse de un caso suelto <span class="chip free">Reutilizar</span></h3>
-    <p>Aunque votéis, una acción con un solo caso que salió muy bien puede ganar a otra con veinte casos que salieron bastante bien. Pedid un mínimo de casos, o tirad hacia abajo la media de las acciones que tienen pocos.</p>
-    <p>Se toca en <code>reuse</code> de <code>MsPacManCBRengine</code>, al contar los votos. <a href="tema6/jcolibri.html#vecinos">Leer cada vecino</a>.</p>
-  </div>
-</article>
-<article class="mision idea" id="idea-atributo">
-  <div>
-    <h3>Un atributo nuevo <span class="chip free">Descripción</span></h3>
-    <p>La descripción no sabe por dónde viene el fantasma, ni cuánto le queda al comestible, ni cuántas pastillas quedan en el nivel. Elegid lo que creáis que cambia la decisión y añadidlo. Son los <a href="tema6/jcolibri.html#atributo">cuatro sitios de los apuntes</a>.</p>
-    <p>Se toca en cuatro ficheros. <a href="tema6/jcolibri.html#atributo">Añadir un atributo, paso a paso</a>.</p>
-  </div>
-</article>
-<article class="mision idea" id="idea-similitud">
-  <div>
-    <h3>Afinar la similitud <span class="chip free">Recuperar</span></h3>
-    <p>Cada atributo tiene su función de similitud y su rango, y la global los mezcla. ¿Un fantasma a 10 pasos se parece a uno a 30? ¿Pesa lo mismo la distancia al fantasma que a la píldora? Está en la <a href="tema6/similitud.html#local">página 02 de los apuntes</a>.</p>
-    <p>Se toca en <code>configure</code> de <code>MsPacManCBRengine</code>. <a href="tema6/jcolibri.html#similitud">Similitudes y pesos, con las cuentas</a>.</p>
-  </div>
-</article>
-<article class="mision idea" id="idea-umbral">
-  <div>
-    <h3>Si nadie se parece <span class="chip free">Reutilizar</span></h3>
-    <p>Con la base casi vacía, el vecino más parecido puede no parecerse en nada. Poned un umbral de similitud, y por debajo, otra cosa: explorar, o el plan B. Los apuntes lo cuentan en <a href="tema6/reutilizar.html#sin-caso">cuando no hay un caso parecido</a>.</p>
-    <p>Se toca el <code>0.7</code> de <code>reuse</code>, en <code>MsPacManCBRengine</code>. <a href="tema6/jcolibri.html#reutilizar">Reutilizar y el plan B</a>.</p>
-  </div>
-</article>
-<article class="mision idea" id="idea-ventana">
-  <div>
-    <h3>La ventana del resultado <span class="chip free">Revisar</span></h3>
-    <p>La plantilla puntúa cada caso con los puntos que gana hasta dos cruces después (<code>TIME_WINDOW = 3</code>, contando el suyo). Con una ventana más corta, una buena acción que tarda en dar puntos (ir a la píldora) sale mal; con una más larga, el resultado mezcla lo que hicieron otros casos. Probad otras, o medir otra cosa que no sean puntos.</p>
-    <p>Se tocan <code>TIME_WINDOW</code> y <code>reviseCase</code>, en <code>MsPacManStorageManager</code>. <a href="tema6/jcolibri.html#revisar">Revisar en los apuntes</a>.</p>
-    <details class="pista">
-      <summary>Pista</summary>
-<p>La <a href="tema6/revisar-retener.html#revisar">página 04 de los apuntes</a> tiene una demo con la ventana.</p>
-    </details>
-  </div>
-</article>
-<article class="mision idea" id="idea-acciones">
-  <div>
-    <h3>Otras acciones <span class="chip free">Solución</span></h3>
-    <p>Las cuatro acciones de la guía son las más simples. Huir lejos de todos los fantasmas y no sólo del más cercano, huir hacia la píldora, comer pastillas lejos de los fantasmas... Cada acción nueva es una opción más entre las que elige la base, y también más casos que hace falta ver.</p>
-    <p>Se toca en <code>Accion.java</code>: un valor más en el <code>enum</code> y su <code>case</code> en <code>mover</code>.</p>
-  </div>
-</article>
-<article class="mision idea" id="idea-rival">
-  <div>
-    <h3>Una base para todos <span class="chip free">Retener</span></h3>
-    <p>La plantilla guarda una base por rival, y cada una empieza vacía. Se puede probar lo contrario: una sola base para todos los rivales, que se llena antes, con algo en la descripción que distinga a unos fantasmas de otros (si persiguen o van a su aire, por ejemplo). Los apuntes lo cuentan en <a href="tema6/revisar-retener.html#por-rival">una base por rival</a>.</p>
-    <p>Se toca la línea de <code>setCaseBaseFile</code> en <code>configure</code> de <code>MsPacManCBRengine</code>. <a href="tema6/jcolibri.html#csv">De dónde salen los CSV</a>.</p>
-  </div>
-</article>
-<article class="mision idea" id="idea-frio">
-  <div>
-    <h3>Empezar con algo <span class="chip free">Retener</span></h3>
-    <p>Con la base vacía, las primeras partidas son a ciegas. Se puede entrenar antes contra varios rivales, o llenar la base con partidas de una Ms.&nbsp;Pac-Man de reglas para que aprenda de ella. Está en <a href="tema6/revisar-retener.html#frio">el arranque en frío</a>.</p>
-  </div>
-</article>
-</div>
-        <p>
-          Sea cual sea la que probéis, lo que cuenta es que cada cambio vaya medido contra el anterior y apuntado en el
-          diario, también los que no salen.
+          Para cada misión, el mismo ciclo: un cambio, los cuatro pasos de <a href="#medir">cómo medir</a> y tres o cuatro
+          líneas en el diario.
         </p>
       </section>
 
@@ -594,7 +478,7 @@ devolver lo que digan los vecinos</pre>
             <li><a href="#proyecto">El proyecto de partida</a></li>
             <li><a href="#basico">Una primera versión</a></li>
             <li><a href="#medir">Cómo medir</a></li>
-            <li><a href="#ideas">Ideas para que aprenda</a></li>
+            <li><a href="#misiones">Las misiones</a></li>
           </ol>
         </nav>
         <nav aria-labelledby="de-la-practica">
