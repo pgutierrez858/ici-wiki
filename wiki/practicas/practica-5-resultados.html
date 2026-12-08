@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--ICI:HEAD-->
+<!-- página publicada -->
+<!--/ICI:HEAD-->
+<title>Práctica 5 · Resultados del concurso · ICI</title>
+<meta name="description" content="Cierre del concurso de la Práctica 5: las reglas, la clasificación de la liguilla de ajedrez de todos contra todos, el punto extra de cada grupo y la tabla con todos los cruces.">
+<meta name="author" content="Pablo Gutiérrez Sánchez">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/ici.css">
+<script src="../assets/js/tema.js"></script>
+</head>
+<body data-page="practicas">
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!--ICI:NAV-->
+<header class="site">
+  <div class="site-inner">
+    <a class="mark" href="../index.html">
+      <svg width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="Ms. Pac-Man">
+        <path class="pac pac-a" d="M13 13 24.26 6.5A13 13 0 1 0 24.26 19.5Z"/>
+        <path class="pac pac-b" d="M13 13 25.74 10.41A13 13 0 1 0 25.74 15.59Z"/>
+      </svg>
+      <span class="mark-name">ICI <small>Comportamientos inteligentes</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones de la asignatura">
+      <ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../calendario.html">Calendario</a></li>
+        <li><a href="../practicas/index.html" aria-current="page">Prácticas</a></li>
+        <li><a href="../guias/index.html">Apuntes</a></li>
+      </ul>
+    </nav>
+    <button class="theme" type="button">Tema · <b>auto</b></button>
+  </div>
+</header>
+<!--/ICI:NAV-->
+
+
+<div class="wrap">
+
+  <nav class="crumbs" aria-label="Migas de pan">
+    <a href="../index.html">Asignatura</a>
+    <span aria-hidden="true">/</span>
+    <a href="index.html">Prácticas</a>
+    <span aria-hidden="true">/</span>
+    <a href="practica-5.html">Práctica 5</a>
+    <span aria-hidden="true">/</span>
+    <span>Resultados</span>
+  </nav>
+
+  <header class="masthead">
+    <h1>
+      El concurso de ajedrez
+      <span class="thin">Cómo quedó la Práctica 5, con dieciséis jugadores todos contra todos.</span>
+    </h1>
+    <p class="standfirst">
+      Dieciséis grupos han jugado una liguilla con el jugador que crea su <code>jugador()</code>, ocho
+      partidas contra cada rival. Aquí tenéis un recordatorio de las reglas, la clasificación con el punto
+      extra y la tabla con todos los cruces.
+    </p>
+  </header>
+
+  <dl class="facts">
+    <div class="fact">
+      <dt>Partidas</dt>
+      <dd>960<small>120 parejas, 8 partidas cada una</small></dd>
+    </div>
+    <div class="fact">
+      <dt>Primero</dt>
+      <dd>116<small>IE, de 120 puntos posibles</small></dd>
+    </div>
+    <div class="fact">
+      <dt>Acabadas en mate</dt>
+      <dd>849<small>el resto, por repetición o al llegar a 200 medias jugadas</small></dd>
+    </div>
+    <div class="fact">
+      <dt>Fuera del concurso</dt>
+      <dd>2<small>por entrega tardía; ninguna excepción</small></dd>
+    </div>
+  </dl>
+
+  <div class="cols" id="contenido" tabindex="-1">
+    <main>
+
+      <section id="reglas">
+        <div class="sec-head">
+          <span class="num">01</span>
+          <h2 class="sec">Las reglas, como recordatorio</h2>
+        </div>
+        <p>
+          Son las del <a href="practica-5.html#concurso">enunciado</a>. Cada pareja de grupos juega las cuatro
+          aperturas de <code>comparar.py</code> (Italiana, Española, Francesa y Siciliana), cada una con blancas y
+          con negras. Victoria 1 punto, tablas ½, derrota 0, así que contra cada rival hay 8 puntos en juego y, con
+          15 rivales, 120 en total.
+        </p>
+        <ul>
+          <li>1 s por jugada. Una jugada que tarda más de 1,5 s pierde la partida.</li>
+          <li>60 s de reloj por partida para cada uno. Si se acaba, desde ahí cada jugada recibe 0,05 s.</li>
+          <li>200 medias jugadas como mucho. Después gana quien tenga 3 o más puntos de material de ventaja; si no, tablas.</li>
+          <li>Una jugada ilegal pierde la partida, y una excepción deja al grupo fuera del concurso.</li>
+          <li>Con 12 horas o más de retraso en la entrega, fuera del concurso.</li>
+        </ul>
+      </section>
+
+      <section id="clasificacion">
+        <div class="sec-head">
+          <span class="num">02</span>
+          <h2 class="sec">La clasificación</h2>
+        </div>
+        <div class="table-scroll">
+          <table class="ranking records">
+            <caption>Clasificación · 120 partidas por grupo</caption>
+            <thead><tr><th scope="col">Puesto</th><th scope="col">Grupo</th><th scope="col" class="num-col">Ganadas</th><th scope="col" class="num-col">Tablas</th><th scope="col" class="num-col">Perdidas</th><th scope="col" class="num-col">Puntos</th><th scope="col" class="num-col">Punto extra</th></tr></thead>
+            <tbody>
+              <tr><td class="num-col">1</td><th scope="row">IE</th><td class="num-col">116</td><td class="num-col">0</td><td class="num-col">4</td><td class="num-col">116</td><td class="num-col">1,00</td></tr>
+              <tr><td class="num-col">2</td><th scope="row">HLI_CSB_EJB</th><td class="num-col">110</td><td class="num-col">2</td><td class="num-col">8</td><td class="num-col">111</td><td class="num-col">0,95</td></tr>
+              <tr><td class="num-col">3</td><th scope="row">PBA_JMN</th><td class="num-col">105</td><td class="num-col">4</td><td class="num-col">11</td><td class="num-col">107</td><td class="num-col">0,92</td></tr>
+              <tr><td class="num-col">4</td><th scope="row">APF_DGR_JPC_SBV</th><td class="num-col">92</td><td class="num-col">4</td><td class="num-col">24</td><td class="num-col">94</td><td class="num-col">0,80</td></tr>
+              <tr><td class="num-col">5</td><th scope="row">ARN</th><td class="num-col">86</td><td class="num-col">1</td><td class="num-col">33</td><td class="num-col">86½</td><td class="num-col">0,73</td></tr>
+              <tr><td class="num-col">6</td><th scope="row">GKPG</th><td class="num-col">58</td><td class="num-col">18</td><td class="num-col">44</td><td class="num-col">67</td><td class="num-col">0,55</td></tr>
+              <tr><td class="num-col">7</td><th scope="row">JJAF</th><td class="num-col">64</td><td class="num-col">5</td><td class="num-col">51</td><td class="num-col">66½</td><td class="num-col">0,54</td></tr>
+              <tr><td class="num-col">8</td><th scope="row">SVU</th><td class="num-col">45</td><td class="num-col">23</td><td class="num-col">52</td><td class="num-col">56½</td><td class="num-col">0,45</td></tr>
+              <tr><td class="num-col">9</td><th scope="row">ASP_AAM</th><td class="num-col">47</td><td class="num-col">18</td><td class="num-col">55</td><td class="num-col">56</td><td class="num-col">0,45</td></tr>
+              <tr><td class="num-col">10</td><th scope="row">GIRM_OGA_LIN_LING</th><td class="num-col">40</td><td class="num-col">21</td><td class="num-col">59</td><td class="num-col">50½</td><td class="num-col">0,40</td></tr>
+              <tr><td class="num-col">11</td><th scope="row">VRC_MS_WFJ</th><td class="num-col">37</td><td class="num-col">22</td><td class="num-col">61</td><td class="num-col">48</td><td class="num-col">0,37</td></tr>
+              <tr><td class="num-col">12</td><th scope="row">GGH_PGP</th><td class="num-col">27</td><td class="num-col">20</td><td class="num-col">73</td><td class="num-col">37</td><td class="num-col">0,27</td></tr>
+              <tr><td class="num-col">13</td><th scope="row">MCM_NRR</th><td class="num-col">24</td><td class="num-col">19</td><td class="num-col">77</td><td class="num-col">33½</td><td class="num-col">0,24</td></tr>
+              <tr><td class="num-col">14</td><th scope="row">ABC</th><td class="num-col">9</td><td class="num-col">11</td><td class="num-col">100</td><td class="num-col">14½</td><td class="num-col">0,06</td></tr>
+              <tr><td class="num-col">15</td><th scope="row">DIE</th><td class="num-col">5</td><td class="num-col">7</td><td class="num-col">108</td><td class="num-col">8½</td><td class="num-col">0,01</td></tr>
+              <tr><td class="num-col">16</td><th scope="row">VM</th><td class="num-col">6</td><td class="num-col">3</td><td class="num-col">111</td><td class="num-col">7½</td><td class="num-col">0,00</td></tr>
+              <tr class="fuera"><td class="num-col">—</td><th scope="row">EMPL</th><td class="num-col" colspan="4">entrega tardía</td><td class="num-col">0,00</td></tr>
+              <tr class="fuera"><td class="num-col">—</td><th scope="row">He_Deng</th><td class="num-col" colspan="4">entrega tardía</td><td class="num-col">0,00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="label">Lo que se lee en la tabla</h3>
+        <p>
+          Arriba hay tres grupos bastante por delante del resto. IE sólo pierde cuatro partidas en todo el
+          concurso, y las cuatro son contra HLI_CSB_EJB, que le saca un 4 a 4. HLI_CSB_EJB y PBA_JMN también
+          empatan a 4 entre ellos, así que el orden de los tres lo deciden las partidas contra los demás (IE le
+          gana las 8 a PBA_JMN).
+        </p>
+        <p>
+          Por el medio, varios grupos tienen muchas tablas (GKPG 18, SVU 23, VRC_MS_WFJ 22), casi todas por
+          triple repetición. Un jugador que va ganando y repite jugadas regala medio punto... si os pasa en
+          vuestras partidas, es buena señal para mirar qué hace la evaluación cuando no hay capturas a la vista.
+        </p>
+        <p>
+          Del tiempo apenas hay nada que contar: sólo se ha perdido una partida por pasarse, una jugada de
+          1,58 s de VRC_MS_WFJ.
+        </p>
+
+        <h3 class="label">El punto extra</h3>
+        <p>
+          El primero se lleva el punto entero, el último se queda a cero y los demás reciben la parte
+          proporcional a lo cerca que quedaron del primero:
+        </p>
+<!--TEX \text{punto extra} = \frac{\text{mis puntos} - \text{puntos del último}}{\text{puntos del primero} - \text{puntos del último}} --><div class="tex-bloque"><span class="katex-display fleqn"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>punto extra</mtext><mo>=</mo><mfrac><mrow><mtext>mis puntos</mtext><mo>−</mo><mrow><mtext>puntos del </mtext><mover accent="true"><mtext>u</mtext><mo>ˊ</mo></mover><mtext>ltimo</mtext></mrow></mrow><mrow><mtext>puntos del primero</mtext><mo>−</mo><mrow><mtext>puntos del </mtext><mover accent="true"><mtext>u</mtext><mo>ˊ</mo></mover><mtext>ltimo</mtext></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{punto extra} = \frac{\text{mis puntos} - \text{puntos del último}}{\text{puntos del primero} - \text{puntos del último}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">punto extra</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2519em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">puntos del primero</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">puntos del </span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord">u</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˊ</span></span></span></span></span></span></span><span class="mord">ltimo</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">mis puntos</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">puntos del </span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord">u</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˊ</span></span></span></span></span></span></span><span class="mord">ltimo</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><!--/TEX-->
+        <p>
+          A modo de ejemplo, HLI_CSB_EJB tiene 111 puntos, el primero tiene 116 y el último, 7½:
+        </p>
+<!--TEX \begin{aligned}
+\text{punto extra} &= \frac{111 - 7,5}{116 - 7,5} \\
+&= \frac{103,5}{108,5} \\
+&\approx 0,95
+\end{aligned} --><div class="tex-bloque"><span class="katex-display fleqn"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mtext>punto extra</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>111</mn><mo>−</mo><mn>7,5</mn></mrow><mrow><mn>116</mn><mo>−</mo><mn>7,5</mn></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mn>103,5</mn><mn>108,5</mn></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mn>0,95</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\text{punto extra} &amp;= \frac{111 - 7{,}5}{116 - 7{,}5} \\
+&amp;= \frac{103{,}5}{108{,}5} \\
+&amp;\approx 0{,}95
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:6.2038em;vertical-align:-2.8519em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.3519em;"><span style="top:-5.3519em;"><span class="pstrut" style="height:3.3214em;"></span><span class="mord"><span class="mord text"><span class="mord">punto extra</span></span></span></span><span style="top:-2.85em;"><span class="pstrut" style="height:3.3214em;"></span><span class="mord"></span></span><span style="top:-0.8296em;"><span class="pstrut" style="height:3.3214em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.8519em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.3519em;"><span style="top:-5.3519em;"><span class="pstrut" style="height:3.3214em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">116</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">7</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">5</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">111</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">7</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-2.85em;"><span class="pstrut" style="height:3.3214em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">108</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">5</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">103</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-0.8296em;"><span class="pstrut" style="height:3.3214em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">95</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.8519em;"><span></span></span></span></span></span></span></span></span></span></span></span></div><!--/TEX-->
+        <p>
+          Se redondea a dos decimales y va aparte de la nota de la práctica, que no pasa de 10.
+        </p>
+        <p class="apunte">
+          La cifra que vale es la del Campus Virtual. Si no coincide con la de esta tabla, escribidme.
+        </p>
+      </section>
+
+      <section id="cruces">
+        <div class="sec-head">
+          <span class="num">03</span>
+          <h2 class="sec">Todos los cruces</h2>
+        </div>
+        <p>
+          Cada casilla son los puntos que saca el grupo de la fila contra el de la columna, de 8 posibles (las
+          ocho partidas, con blancas y con negras). Las filas y las columnas van en el orden de la
+          clasificación, así que lo que está por encima de la diagonal son partidas contra grupos que quedaron
+          por debajo.
+        </p>
+        <div class="table-scroll matriz-scroll">
+          <table class="matriz">
+            <caption>Puntos de la fila contra la columna, de 8</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Grupo contra grupo</span></th><th scope="col">IE</th><th scope="col">HLI_CSB_EJB</th><th scope="col">PBA_JMN</th><th scope="col">APF_DGR_JPC_SBV</th><th scope="col">ARN</th><th scope="col">GKPG</th><th scope="col">JJAF</th><th scope="col">SVU</th><th scope="col">ASP_AAM</th><th scope="col">GIRM_OGA_LIN_LING</th><th scope="col">VRC_MS_WFJ</th><th scope="col">GGH_PGP</th><th scope="col">MCM_NRR</th><th scope="col">ABC</th><th scope="col">DIE</th><th scope="col">VM</th><th scope="col" class="media">Total</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">IE</th><td class="num-col propia"></td><td class="num-col" title="IE contra HLI_CSB_EJB">4</td><td class="num-col" title="IE contra PBA_JMN">8</td><td class="num-col" title="IE contra APF_DGR_JPC_SBV">8</td><td class="num-col" title="IE contra ARN">8</td><td class="num-col" title="IE contra GKPG">8</td><td class="num-col" title="IE contra JJAF">8</td><td class="num-col" title="IE contra SVU">8</td><td class="num-col" title="IE contra ASP_AAM">8</td><td class="num-col" title="IE contra GIRM_OGA_LIN_LING">8</td><td class="num-col" title="IE contra VRC_MS_WFJ">8</td><td class="num-col" title="IE contra GGH_PGP">8</td><td class="num-col" title="IE contra MCM_NRR">8</td><td class="num-col" title="IE contra ABC">8</td><td class="num-col" title="IE contra DIE">8</td><td class="num-col" title="IE contra VM">8</td><td class="num-col media">116</td></tr>
+              <tr><th scope="row">HLI_CSB_EJB</th><td class="num-col" title="HLI_CSB_EJB contra IE">4</td><td class="num-col propia"></td><td class="num-col" title="HLI_CSB_EJB contra PBA_JMN">4</td><td class="num-col" title="HLI_CSB_EJB contra APF_DGR_JPC_SBV">7</td><td class="num-col" title="HLI_CSB_EJB contra ARN">8</td><td class="num-col" title="HLI_CSB_EJB contra GKPG">8</td><td class="num-col" title="HLI_CSB_EJB contra JJAF">8</td><td class="num-col" title="HLI_CSB_EJB contra SVU">8</td><td class="num-col" title="HLI_CSB_EJB contra ASP_AAM">8</td><td class="num-col" title="HLI_CSB_EJB contra GIRM_OGA_LIN_LING">8</td><td class="num-col" title="HLI_CSB_EJB contra VRC_MS_WFJ">8</td><td class="num-col" title="HLI_CSB_EJB contra GGH_PGP">8</td><td class="num-col" title="HLI_CSB_EJB contra MCM_NRR">8</td><td class="num-col" title="HLI_CSB_EJB contra ABC">8</td><td class="num-col" title="HLI_CSB_EJB contra DIE">8</td><td class="num-col" title="HLI_CSB_EJB contra VM">8</td><td class="num-col media">111</td></tr>
+              <tr><th scope="row">PBA_JMN</th><td class="num-col" title="PBA_JMN contra IE">0</td><td class="num-col" title="PBA_JMN contra HLI_CSB_EJB">4</td><td class="num-col propia"></td><td class="num-col" title="PBA_JMN contra APF_DGR_JPC_SBV">7½</td><td class="num-col" title="PBA_JMN contra ARN">8</td><td class="num-col" title="PBA_JMN contra GKPG">8</td><td class="num-col" title="PBA_JMN contra JJAF">8</td><td class="num-col" title="PBA_JMN contra SVU">7½</td><td class="num-col" title="PBA_JMN contra ASP_AAM">8</td><td class="num-col" title="PBA_JMN contra GIRM_OGA_LIN_LING">8</td><td class="num-col" title="PBA_JMN contra VRC_MS_WFJ">8</td><td class="num-col" title="PBA_JMN contra GGH_PGP">8</td><td class="num-col" title="PBA_JMN contra MCM_NRR">8</td><td class="num-col" title="PBA_JMN contra ABC">8</td><td class="num-col" title="PBA_JMN contra DIE">8</td><td class="num-col" title="PBA_JMN contra VM">8</td><td class="num-col media">107</td></tr>
+              <tr><th scope="row">APF_DGR_JPC_SBV</th><td class="num-col" title="APF_DGR_JPC_SBV contra IE">0</td><td class="num-col" title="APF_DGR_JPC_SBV contra HLI_CSB_EJB">1</td><td class="num-col" title="APF_DGR_JPC_SBV contra PBA_JMN">½</td><td class="num-col propia"></td><td class="num-col" title="APF_DGR_JPC_SBV contra ARN">6</td><td class="num-col" title="APF_DGR_JPC_SBV contra GKPG">7½</td><td class="num-col" title="APF_DGR_JPC_SBV contra JJAF">8</td><td class="num-col" title="APF_DGR_JPC_SBV contra SVU">7½</td><td class="num-col" title="APF_DGR_JPC_SBV contra ASP_AAM">8</td><td class="num-col" title="APF_DGR_JPC_SBV contra GIRM_OGA_LIN_LING">7½</td><td class="num-col" title="APF_DGR_JPC_SBV contra VRC_MS_WFJ">8</td><td class="num-col" title="APF_DGR_JPC_SBV contra GGH_PGP">8</td><td class="num-col" title="APF_DGR_JPC_SBV contra MCM_NRR">8</td><td class="num-col" title="APF_DGR_JPC_SBV contra ABC">8</td><td class="num-col" title="APF_DGR_JPC_SBV contra DIE">8</td><td class="num-col" title="APF_DGR_JPC_SBV contra VM">8</td><td class="num-col media">94</td></tr>
+              <tr><th scope="row">ARN</th><td class="num-col" title="ARN contra IE">0</td><td class="num-col" title="ARN contra HLI_CSB_EJB">0</td><td class="num-col" title="ARN contra PBA_JMN">0</td><td class="num-col" title="ARN contra APF_DGR_JPC_SBV">2</td><td class="num-col propia"></td><td class="num-col" title="ARN contra GKPG">7½</td><td class="num-col" title="ARN contra JJAF">7</td><td class="num-col" title="ARN contra SVU">7</td><td class="num-col" title="ARN contra ASP_AAM">8</td><td class="num-col" title="ARN contra GIRM_OGA_LIN_LING">8</td><td class="num-col" title="ARN contra VRC_MS_WFJ">8</td><td class="num-col" title="ARN contra GGH_PGP">8</td><td class="num-col" title="ARN contra MCM_NRR">7</td><td class="num-col" title="ARN contra ABC">8</td><td class="num-col" title="ARN contra DIE">8</td><td class="num-col" title="ARN contra VM">8</td><td class="num-col media">86½</td></tr>
+              <tr><th scope="row">GKPG</th><td class="num-col" title="GKPG contra IE">0</td><td class="num-col" title="GKPG contra HLI_CSB_EJB">0</td><td class="num-col" title="GKPG contra PBA_JMN">0</td><td class="num-col" title="GKPG contra APF_DGR_JPC_SBV">½</td><td class="num-col" title="GKPG contra ARN">½</td><td class="num-col propia"></td><td class="num-col" title="GKPG contra JJAF">5½</td><td class="num-col" title="GKPG contra SVU">5</td><td class="num-col" title="GKPG contra ASP_AAM">7</td><td class="num-col" title="GKPG contra GIRM_OGA_LIN_LING">5</td><td class="num-col" title="GKPG contra VRC_MS_WFJ">6</td><td class="num-col" title="GKPG contra GGH_PGP">7</td><td class="num-col" title="GKPG contra MCM_NRR">7</td><td class="num-col" title="GKPG contra ABC">7½</td><td class="num-col" title="GKPG contra DIE">8</td><td class="num-col" title="GKPG contra VM">8</td><td class="num-col media">67</td></tr>
+              <tr><th scope="row">JJAF</th><td class="num-col" title="JJAF contra IE">0</td><td class="num-col" title="JJAF contra HLI_CSB_EJB">0</td><td class="num-col" title="JJAF contra PBA_JMN">0</td><td class="num-col" title="JJAF contra APF_DGR_JPC_SBV">0</td><td class="num-col" title="JJAF contra ARN">1</td><td class="num-col" title="JJAF contra GKPG">2½</td><td class="num-col propia"></td><td class="num-col" title="JJAF contra SVU">6½</td><td class="num-col" title="JJAF contra ASP_AAM">5</td><td class="num-col" title="JJAF contra GIRM_OGA_LIN_LING">7</td><td class="num-col" title="JJAF contra VRC_MS_WFJ">5½</td><td class="num-col" title="JJAF contra GGH_PGP">8</td><td class="num-col" title="JJAF contra MCM_NRR">7</td><td class="num-col" title="JJAF contra ABC">8</td><td class="num-col" title="JJAF contra DIE">8</td><td class="num-col" title="JJAF contra VM">8</td><td class="num-col media">66½</td></tr>
+              <tr><th scope="row">SVU</th><td class="num-col" title="SVU contra IE">0</td><td class="num-col" title="SVU contra HLI_CSB_EJB">0</td><td class="num-col" title="SVU contra PBA_JMN">½</td><td class="num-col" title="SVU contra APF_DGR_JPC_SBV">½</td><td class="num-col" title="SVU contra ARN">1</td><td class="num-col" title="SVU contra GKPG">3</td><td class="num-col" title="SVU contra JJAF">1½</td><td class="num-col propia"></td><td class="num-col" title="SVU contra ASP_AAM">3</td><td class="num-col" title="SVU contra GIRM_OGA_LIN_LING">5</td><td class="num-col" title="SVU contra VRC_MS_WFJ">5½</td><td class="num-col" title="SVU contra GGH_PGP">6½</td><td class="num-col" title="SVU contra MCM_NRR">6½</td><td class="num-col" title="SVU contra ABC">7½</td><td class="num-col" title="SVU contra DIE">8</td><td class="num-col" title="SVU contra VM">8</td><td class="num-col media">56½</td></tr>
+              <tr><th scope="row">ASP_AAM</th><td class="num-col" title="ASP_AAM contra IE">0</td><td class="num-col" title="ASP_AAM contra HLI_CSB_EJB">0</td><td class="num-col" title="ASP_AAM contra PBA_JMN">0</td><td class="num-col" title="ASP_AAM contra APF_DGR_JPC_SBV">0</td><td class="num-col" title="ASP_AAM contra ARN">0</td><td class="num-col" title="ASP_AAM contra GKPG">1</td><td class="num-col" title="ASP_AAM contra JJAF">3</td><td class="num-col" title="ASP_AAM contra SVU">5</td><td class="num-col propia"></td><td class="num-col" title="ASP_AAM contra GIRM_OGA_LIN_LING">4</td><td class="num-col" title="ASP_AAM contra VRC_MS_WFJ">7</td><td class="num-col" title="ASP_AAM contra GGH_PGP">5½</td><td class="num-col" title="ASP_AAM contra MCM_NRR">6½</td><td class="num-col" title="ASP_AAM contra ABC">8</td><td class="num-col" title="ASP_AAM contra DIE">8</td><td class="num-col" title="ASP_AAM contra VM">8</td><td class="num-col media">56</td></tr>
+              <tr><th scope="row">GIRM_OGA_LIN_LING</th><td class="num-col" title="GIRM_OGA_LIN_LING contra IE">0</td><td class="num-col" title="GIRM_OGA_LIN_LING contra HLI_CSB_EJB">0</td><td class="num-col" title="GIRM_OGA_LIN_LING contra PBA_JMN">0</td><td class="num-col" title="GIRM_OGA_LIN_LING contra APF_DGR_JPC_SBV">½</td><td class="num-col" title="GIRM_OGA_LIN_LING contra ARN">0</td><td class="num-col" title="GIRM_OGA_LIN_LING contra GKPG">3</td><td class="num-col" title="GIRM_OGA_LIN_LING contra JJAF">1</td><td class="num-col" title="GIRM_OGA_LIN_LING contra SVU">3</td><td class="num-col" title="GIRM_OGA_LIN_LING contra ASP_AAM">4</td><td class="num-col propia"></td><td class="num-col" title="GIRM_OGA_LIN_LING contra VRC_MS_WFJ">3</td><td class="num-col" title="GIRM_OGA_LIN_LING contra GGH_PGP">6½</td><td class="num-col" title="GIRM_OGA_LIN_LING contra MCM_NRR">7½</td><td class="num-col" title="GIRM_OGA_LIN_LING contra ABC">7</td><td class="num-col" title="GIRM_OGA_LIN_LING contra DIE">7</td><td class="num-col" title="GIRM_OGA_LIN_LING contra VM">8</td><td class="num-col media">50½</td></tr>
+              <tr><th scope="row">VRC_MS_WFJ</th><td class="num-col" title="VRC_MS_WFJ contra IE">0</td><td class="num-col" title="VRC_MS_WFJ contra HLI_CSB_EJB">0</td><td class="num-col" title="VRC_MS_WFJ contra PBA_JMN">0</td><td class="num-col" title="VRC_MS_WFJ contra APF_DGR_JPC_SBV">0</td><td class="num-col" title="VRC_MS_WFJ contra ARN">0</td><td class="num-col" title="VRC_MS_WFJ contra GKPG">2</td><td class="num-col" title="VRC_MS_WFJ contra JJAF">2½</td><td class="num-col" title="VRC_MS_WFJ contra SVU">2½</td><td class="num-col" title="VRC_MS_WFJ contra ASP_AAM">1</td><td class="num-col" title="VRC_MS_WFJ contra GIRM_OGA_LIN_LING">5</td><td class="num-col propia"></td><td class="num-col" title="VRC_MS_WFJ contra GGH_PGP">5½</td><td class="num-col" title="VRC_MS_WFJ contra MCM_NRR">6½</td><td class="num-col" title="VRC_MS_WFJ contra ABC">7½</td><td class="num-col" title="VRC_MS_WFJ contra DIE">7½</td><td class="num-col" title="VRC_MS_WFJ contra VM">8</td><td class="num-col media">48</td></tr>
+              <tr><th scope="row">GGH_PGP</th><td class="num-col" title="GGH_PGP contra IE">0</td><td class="num-col" title="GGH_PGP contra HLI_CSB_EJB">0</td><td class="num-col" title="GGH_PGP contra PBA_JMN">0</td><td class="num-col" title="GGH_PGP contra APF_DGR_JPC_SBV">0</td><td class="num-col" title="GGH_PGP contra ARN">0</td><td class="num-col" title="GGH_PGP contra GKPG">1</td><td class="num-col" title="GGH_PGP contra JJAF">0</td><td class="num-col" title="GGH_PGP contra SVU">1½</td><td class="num-col" title="GGH_PGP contra ASP_AAM">2½</td><td class="num-col" title="GGH_PGP contra GIRM_OGA_LIN_LING">1½</td><td class="num-col" title="GGH_PGP contra VRC_MS_WFJ">2½</td><td class="num-col propia"></td><td class="num-col" title="GGH_PGP contra MCM_NRR">5</td><td class="num-col" title="GGH_PGP contra ABC">7</td><td class="num-col" title="GGH_PGP contra DIE">8</td><td class="num-col" title="GGH_PGP contra VM">8</td><td class="num-col media">37</td></tr>
+              <tr><th scope="row">MCM_NRR</th><td class="num-col" title="MCM_NRR contra IE">0</td><td class="num-col" title="MCM_NRR contra HLI_CSB_EJB">0</td><td class="num-col" title="MCM_NRR contra PBA_JMN">0</td><td class="num-col" title="MCM_NRR contra APF_DGR_JPC_SBV">0</td><td class="num-col" title="MCM_NRR contra ARN">1</td><td class="num-col" title="MCM_NRR contra GKPG">1</td><td class="num-col" title="MCM_NRR contra JJAF">1</td><td class="num-col" title="MCM_NRR contra SVU">1½</td><td class="num-col" title="MCM_NRR contra ASP_AAM">1½</td><td class="num-col" title="MCM_NRR contra GIRM_OGA_LIN_LING">½</td><td class="num-col" title="MCM_NRR contra VRC_MS_WFJ">1½</td><td class="num-col" title="MCM_NRR contra GGH_PGP">3</td><td class="num-col propia"></td><td class="num-col" title="MCM_NRR contra ABC">7½</td><td class="num-col" title="MCM_NRR contra DIE">8</td><td class="num-col" title="MCM_NRR contra VM">7</td><td class="num-col media">33½</td></tr>
+              <tr><th scope="row">ABC</th><td class="num-col" title="ABC contra IE">0</td><td class="num-col" title="ABC contra HLI_CSB_EJB">0</td><td class="num-col" title="ABC contra PBA_JMN">0</td><td class="num-col" title="ABC contra APF_DGR_JPC_SBV">0</td><td class="num-col" title="ABC contra ARN">0</td><td class="num-col" title="ABC contra GKPG">½</td><td class="num-col" title="ABC contra JJAF">0</td><td class="num-col" title="ABC contra SVU">½</td><td class="num-col" title="ABC contra ASP_AAM">0</td><td class="num-col" title="ABC contra GIRM_OGA_LIN_LING">1</td><td class="num-col" title="ABC contra VRC_MS_WFJ">½</td><td class="num-col" title="ABC contra GGH_PGP">1</td><td class="num-col" title="ABC contra MCM_NRR">½</td><td class="num-col propia"></td><td class="num-col" title="ABC contra DIE">4½</td><td class="num-col" title="ABC contra VM">6</td><td class="num-col media">14½</td></tr>
+              <tr><th scope="row">DIE</th><td class="num-col" title="DIE contra IE">0</td><td class="num-col" title="DIE contra HLI_CSB_EJB">0</td><td class="num-col" title="DIE contra PBA_JMN">0</td><td class="num-col" title="DIE contra APF_DGR_JPC_SBV">0</td><td class="num-col" title="DIE contra ARN">0</td><td class="num-col" title="DIE contra GKPG">0</td><td class="num-col" title="DIE contra JJAF">0</td><td class="num-col" title="DIE contra SVU">0</td><td class="num-col" title="DIE contra ASP_AAM">0</td><td class="num-col" title="DIE contra GIRM_OGA_LIN_LING">1</td><td class="num-col" title="DIE contra VRC_MS_WFJ">½</td><td class="num-col" title="DIE contra GGH_PGP">0</td><td class="num-col" title="DIE contra MCM_NRR">0</td><td class="num-col" title="DIE contra ABC">3½</td><td class="num-col propia"></td><td class="num-col" title="DIE contra VM">3½</td><td class="num-col media">8½</td></tr>
+              <tr><th scope="row">VM</th><td class="num-col" title="VM contra IE">0</td><td class="num-col" title="VM contra HLI_CSB_EJB">0</td><td class="num-col" title="VM contra PBA_JMN">0</td><td class="num-col" title="VM contra APF_DGR_JPC_SBV">0</td><td class="num-col" title="VM contra ARN">0</td><td class="num-col" title="VM contra GKPG">0</td><td class="num-col" title="VM contra JJAF">0</td><td class="num-col" title="VM contra SVU">0</td><td class="num-col" title="VM contra ASP_AAM">0</td><td class="num-col" title="VM contra GIRM_OGA_LIN_LING">0</td><td class="num-col" title="VM contra VRC_MS_WFJ">0</td><td class="num-col" title="VM contra GGH_PGP">0</td><td class="num-col" title="VM contra MCM_NRR">1</td><td class="num-col" title="VM contra ABC">2</td><td class="num-col" title="VM contra DIE">4½</td><td class="num-col propia"></td><td class="num-col media">7½</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note mine">
+          <span class="note-label">Qué se ha tocado del código para jugar</span>
+          <p>
+            El ajedrez es el de la wiki para todos, así que nadie juega con un <code>ajedrez/</code> modificado. En
+            VRC_MS_WFJ, <code>jugador()</code> devolvía el MCTS de la guía, y en sus notas dicen que el que
+            presentan es <code>MinimaxTiempo</code> con profundidad 3 y su heurística: ha jugado ese, que es lo que
+            pedía el enunciado.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="rail">
+      <div class="rail-inner">
+        <nav aria-labelledby="en-esta-pagina">
+          <h2 id="en-esta-pagina">En esta página</h2>
+          <ol>
+            <li><a href="#reglas">Las reglas</a></li>
+            <li><a href="#clasificacion">La clasificación</a></li>
+            <li><a href="#cruces">Todos los cruces</a></li>
+          </ol>
+        </nav>
+        <div class="note mine rail-nota">
+          <span class="note-label">El enunciado</span>
+          <p style="margin:0">
+            <a href="practica-5.html">Práctica 5 · Juegos por turnos</a>.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!--ICI:FOOT-->
+  <footer class="page">
+    <p>
+      <strong>Ingeniería de Comportamientos Inteligentes</strong> · Curso 2026 – 2027 ·
+      Facultad de Informática, Universidad Complutense de Madrid.
+    </p>
+    <p>
+      Pablo Gutiérrez Sánchez · despacho 409 ·
+      <a href="mailto:pabgut02@ucm.es">pabgut02@ucm.es</a> ·
+      <a href="../index.html#profesor">tutorías</a>
+    </p>
+    <p class="fine">
+      Los comunicados oficiales y las entregas van por el Campus Virtual: esta wiki es el material de consulta. Última actualización: 8 de diciembre de 2026.
+    </p>
+    <p class="credito">
+      Los enunciados están adaptados del material original de Juan A. Recio-García. El simulador es una
+      adaptación del motor de la competición <em>Ms. Pac-Man vs Ghosts</em> (Piers R. Williams,
+      University of Essex) realizada en el grupo GAIA de la UCM, y se distribuye bajo GNU GPL v3.
+    </p>
+  </footer>
+  <!--/ICI:FOOT-->
+</div>
+
+<script src="../assets/js/ici.js" defer></script>
+</body>
+</html>
