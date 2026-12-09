@@ -104,7 +104,7 @@
         <div class="table-scroll">
           <table class="ancha cn-tabla">
             <caption class="sr-only">Coseno de cinco pistas con cada una de las ocho cartas</caption>
-            <thead><tr><th scope="col">Pista</th><th scope="col" class="cn-th cn-R">PLAYA</th><th scope="col" class="cn-th cn-A">BARCO</th><th scope="col" class="cn-th cn-N">LUNA</th><th scope="col" class="cn-th cn-R">ISLA</th><th scope="col" class="cn-th cn-X">TIBURÓN</th><th scope="col" class="cn-th cn-R">PIRATA</th><th scope="col" class="cn-th cn-N">GATO</th><th scope="col" class="cn-th cn-A">BANCO</th></tr></thead><tbody><tr><th scope="row">MAR</th><td>0,54</td><td>0,54</td><td>0,29</td><td>0,50</td><td>0,37</td><td>0,29</td><td>−0,03</td><td>0,09</td></tr><tr><th scope="row">COSTA</th><td>0,64</td><td>0,27</td><td>0,22</td><td>0,78</td><td>0,18</td><td>0,29</td><td>−0,25</td><td>0,01</td></tr><tr><th scope="row">ARENA</th><td>0,51</td><td>0,09</td><td>0,30</td><td>0,34</td><td>0,11</td><td>0,02</td><td>−0,08</td><td>0,09</td></tr><tr><th scope="row">TESORO</th><td>−0,04</td><td>0,31</td><td>0,05</td><td>0,20</td><td>0,20</td><td>0,35</td><td>0,10</td><td>0,25</td></tr><tr><th scope="row">PEZ</th><td>0,04</td><td>0,30</td><td>0,16</td><td>0,15</td><td>0,82</td><td>0,35</td><td>0,54</td><td>0,04</td></tr></tbody>
+            <thead><tr><th scope="col">Pista</th><th scope="col" class="cn-th cn-R">PLAYA</th><th scope="col" class="cn-th cn-A">BARCO</th><th scope="col" class="cn-th cn-N">LUNA</th><th scope="col" class="cn-th cn-R">ISLA</th><th scope="col" class="cn-th cn-X">TIBURÓN</th><th scope="col" class="cn-th cn-R">PIRATA</th><th scope="col" class="cn-th cn-N">GATO</th><th scope="col" class="cn-th cn-A">BANCO</th></tr></thead><tbody><tr><th scope="row">MAR</th><td>0.54</td><td>0.54</td><td>0.29</td><td>0.50</td><td>0.37</td><td>0.29</td><td>−0.03</td><td>0.09</td></tr><tr><th scope="row">COSTA</th><td>0.64</td><td>0.27</td><td>0.22</td><td>0.78</td><td>0.18</td><td>0.29</td><td>−0.25</td><td>0.01</td></tr><tr><th scope="row">ARENA</th><td>0.51</td><td>0.09</td><td>0.30</td><td>0.34</td><td>0.11</td><td>0.02</td><td>−0.08</td><td>0.09</td></tr><tr><th scope="row">TESORO</th><td>−0.04</td><td>0.31</td><td>0.05</td><td>0.20</td><td>0.20</td><td>0.35</td><td>0.10</td><td>0.25</td></tr><tr><th scope="row">PEZ</th><td>0.04</td><td>0.30</td><td>0.16</td><td>0.15</td><td>0.82</td><td>0.35</td><td>0.54</td><td>0.04</td></tr></tbody>
           </table>
         </div>
         <p>
@@ -132,13 +132,13 @@
     margen(<span class="var">c</span>) = s(<span class="var">c</span>, <span class="var">p</span>) − s(<span class="var">c</span>, <span class="var">m</span>)
 decir la <span class="var">c</span> de más margen, con el número 1</pre>
         <p>Con las cinco pistas de la tabla:</p>
-<pre class="cuenta">MAR     PLAYA 0,54 − BARCO   0,54 =  0,00
-COSTA   ISLA  0,78 − BARCO   0,27 =  0,51   ← la mejor
-ARENA   PLAYA 0,51 − LUNA    0,30 =  0,21
-TESORO  PIRATA 0,35 − BARCO  0,31 =  0,05
-PEZ     PIRATA 0,35 − TIBURÓN 0,82 = −0,47</pre>
+<pre class="cuenta">MAR     PLAYA 0.54 − BARCO   0.54 =  0.00
+COSTA   ISLA  0.78 − BARCO   0.27 =  0.51   ← la mejor
+ARENA   PLAYA 0.51 − LUNA    0.30 =  0.21
+TESORO  PIRATA 0.35 − BARCO  0.31 =  0.05
+PEZ     PIRATA 0.35 − TIBURÓN 0.82 = −0.47</pre>
         <p>
-          Así que COSTA&nbsp;1 (y buscando entre todas las palabras, PISCINA&nbsp;1 para PLAYA, con 0,52). Es muy difícil que
+          Así que COSTA&nbsp;1 (y buscando entre todas las palabras, PISCINA&nbsp;1 para PLAYA, con 0.52). Es muy difícil que
           salga mal, pero necesita un turno por carta: 9 turnos siempre, que en la competición es una puntuación malísima.
         </p>
         <h3>La media</h3>
@@ -146,8 +146,15 @@ PEZ     PIRATA 0,35 − TIBURÓN 0,82 = −0,47</pre>
           La otra punta. Como vimos en la página anterior, la palabra más cercana a la media de dos vectores es una buena pista
           para las dos. Así que se cogen las <var>m</var> cartas vuestras que más se parecen entre sí, se hace su media y se
           dice la palabra más cercana, con el número <var>m</var>. Con <var>m</var>&nbsp;=&nbsp;2, de vuestras tres cartas las
-          más parecidas son PLAYA e ISLA (0,63, frente a 0,31 de ISLA y PIRATA y 0,18 de PLAYA y PIRATA), y sale BAHÍA&nbsp;2.
-          Con <var>m</var>&nbsp;=&nbsp;3 sale COSTA&nbsp;3, que como vimos depende de 0,02 de diferencia entre PIRATA y BARCO.
+          más parecidas son PLAYA e ISLA (0.63, frente a 0.31 de ISLA y PIRATA y 0.18 de PLAYA y PIRATA), y sale BAHÍA&nbsp;2.
+          Con <var>m</var>&nbsp;=&nbsp;3 sale COSTA&nbsp;3, que como vimos depende de 0.02 de diferencia entre PIRATA y BARCO.
+        </p>
+        <p>
+          Con más de dos cartas, "las más parecidas entre sí" se sigue midiendo a pares: para cada grupo posible de
+          <var>m</var> cartas se suman los cosenos de todas sus parejas (con 3 cartas son 3 parejas; con 4, son 6), y nos
+          quedamos con el grupo que más suma. Aquí, con <var>m</var>&nbsp;=&nbsp;3, sólo hay un grupo, las tres cartas, y suma
+          0.63&nbsp;+&nbsp;0.31&nbsp;+&nbsp;0.18&nbsp;=&nbsp;1.12. En una partida de verdad, con 9 cartas vuestras y
+          <var>m</var>&nbsp;=&nbsp;3, hay 84 grupos que probar, que para un ordenador no es nada.
         </p>
         <p>
           El problema es que la media no mira las malas para nada. Aquí ha salido bien de casualidad, pero en la semilla&nbsp;4
@@ -155,11 +162,11 @@ PEZ     PIRATA 0,35 − TIBURÓN 0,82 = −0,47</pre>
         </p>
         <figure class="cn-fig">
           <figcaption>Semilla 4: el tablero ordenado con VIOLETA. El agente toca ROSA y luego el asesino</figcaption>
-          <ol class="cn-ranking"><li class="cn-fila cn-R"><span class="w">ROSA</span><span class="barra"><i style="width:100.0%"></i></span><span class="num">0,80</span><span class="tipo">rojo</span></li><li class="cn-fila cn-X"><span class="w">DIAMANTE</span><span class="barra"><i style="width:49.7%"></i></span><span class="num">0,40</span><span class="tipo">asesino</span></li><li class="cn-fila cn-R cn-corte"><span class="w">SOMBRA</span><span class="barra"><i style="width:36.7%"></i></span><span class="num">0,29</span><span class="tipo">rojo</span></li><li class="cn-fila cn-N"><span class="w">AZÚCAR</span><span class="barra"><i style="width:31.4%"></i></span><span class="num">0,25</span><span class="tipo">neutral</span></li><li class="cn-fila cn-N"><span class="w">ARAÑA</span><span class="barra"><i style="width:30.4%"></i></span><span class="num">0,24</span><span class="tipo">neutral</span></li><li class="cn-fila cn-R"><span class="w">NARIZ</span><span class="barra"><i style="width:24.6%"></i></span><span class="num">0,20</span><span class="tipo">rojo</span></li></ol>
+          <ol class="cn-ranking"><li class="cn-fila cn-R"><span class="w">ROSA</span><span class="barra"><i style="width:100.0%"></i></span><span class="num">0.80</span><span class="tipo">rojo</span></li><li class="cn-fila cn-X"><span class="w">DIAMANTE</span><span class="barra"><i style="width:49.7%"></i></span><span class="num">0.40</span><span class="tipo">asesino</span></li><li class="cn-fila cn-R cn-corte"><span class="w">SOMBRA</span><span class="barra"><i style="width:36.7%"></i></span><span class="num">0.29</span><span class="tipo">rojo</span></li><li class="cn-fila cn-N"><span class="w">AZÚCAR</span><span class="barra"><i style="width:31.4%"></i></span><span class="num">0.25</span><span class="tipo">neutral</span></li><li class="cn-fila cn-N"><span class="w">ARAÑA</span><span class="barra"><i style="width:30.4%"></i></span><span class="num">0.24</span><span class="tipo">neutral</span></li><li class="cn-fila cn-R"><span class="w">NARIZ</span><span class="barra"><i style="width:24.6%"></i></span><span class="num">0.20</span><span class="tipo">rojo</span></li></ol>
         </figure>
         <p>
           "VIOLETA&nbsp;2" lleva al agente a ROSA y después al DIAMANTE, que es el asesino. Jugando las semillas 1 a 60 en
-          solitario, la media tarda 8,9 turnos y pierde 8 partidas por el asesino, y eso con un compañero que piensa
+          solitario, la media tarda 8.9 turnos y pierde 8 partidas por el asesino, y eso con un compañero que piensa
           exactamente igual. Es más ambiciosa que una a una y le sale casi igual de mal.
         </p>
       </section>
@@ -183,7 +190,7 @@ tocar las <span class="var">n</span> primeras, en orden, mientras salgan vuestra
           lo escribe de otra forma, probando grupos de 1, 2 y 3
           cartas vuestras y exigiendo que la peor del grupo esté más cerca de la pista que la mejor mala, pero es la misma
           cuenta. Además pide que el parecido pase de un mínimo, que llamamos umbral <var>τ</var> (en su código, una distancia
-          de 0,5 o 0,7, que en coseno es 0,5 o 0,3):
+          de 0.5 o 0.7, que en coseno es 0.5 o 0.3):
         </p>
         <pre class="pseudo"><b>Jefe de espías</b>
 para cada pista <span class="var">c</span>:
@@ -191,20 +198,45 @@ para cada pista <span class="var">c</span>:
     <span class="var">n</span>(<span class="var">c</span>) = cuántas vuestras salen seguidas al principio
              y con s(<span class="var">c</span>, carta) ≥ <span class="var">τ</span>
 decir la <span class="var">c</span> de más <span class="var">n</span>(<span class="var">c</span>); si empatan, la de más margen sobre la primera mala</pre>
-        <p>Con <var>τ</var>&nbsp;=&nbsp;0,30, mirando el orden de cada fila de la tabla:</p>
-<pre class="cuenta">MAR     BARCO 0,538 va antes que PLAYA 0,535          → n = 0, no vale
-COSTA   ISLA 0,78, PLAYA 0,64, PIRATA 0,29 < 0,30     → n = 2, margen 0,64 − 0,27 = 0,37
+        <p>Con <var>τ</var>&nbsp;=&nbsp;0.30, mirando el orden de cada fila de la tabla:</p>
+<pre class="cuenta">MAR     BARCO 0.538 va antes que PLAYA 0.535          → n = 0, no vale
+COSTA   ISLA 0.78, PLAYA 0.64, PIRATA 0.29 < 0,30     → n = 2, margen 0,64 − 0,27 = 0,37
 ARENA   PLAYA 0,51, ISLA 0,34, LUNA 0,30 es mala      → n = 2, margen 0,34 − 0,30 = 0,04
 TESORO  PIRATA 0,35, BARCO 0,31 es mala               → n = 1
 PEZ     TIBURÓN 0,82 va el primero                    → n = 0, no vale</pre>
         <p>
           Empatan COSTA y ARENA con 2, y gana COSTA&nbsp;2 por margen. Sin umbral (<var>τ</var> muy bajo) PIRATA también
-          entra, porque 0,289 es más que 0,269, y sale COSTA&nbsp;3.
+          entra, porque 0.289 es más que 0.269, y sale COSTA&nbsp;3.
+        </p>
+        <h3>De dónde salen las pistas, y lo que cuesta</h3>
+        <p>
+          En la tabla he puesto cinco pistas para que se pueda seguir a mano, pero la máquina no tiene ninguna lista corta de
+          pistas "razonables": hace la cuenta de arriba con todas las palabras que conoce, una por una. En el simulador son
+          8&nbsp;773, y quitando las del tablero y las que empiezan igual que alguna carta (que no se pueden decir) quedan unas
+          8&nbsp;600. Para cada una calcula el coseno con cada carta que queda, las ordena y cuenta:
+        </p>
+<pre class="cuenta">pistas posibles:     unas 8 600
+cartas por pista:    25 (al principio de la partida)
+cosenos:             8 600 · 25 = 215 000
+cada coseno:         64 multiplicaciones (una por componente)
+total:               215 000 · 64 = 13.8 millones de multiplicaciones por pista</pre>
+        <p>
+          Es decir, que es caro, aunque a este tamaño se aguanta: en la página son unos milisegundos, y en Python con numpy
+          (el código de la práctica) unos 0.15 segundos por pista. El problema llega al crecer. Con los vectores de fastText
+          enteros, que son 2 millones de palabras con 300 números cada una, saldrían
+          2&nbsp;000&nbsp;000&nbsp;·&nbsp;25&nbsp;·&nbsp;300&nbsp;=&nbsp;15&nbsp;000 millones de multiplicaciones por pista,
+          y en una partida se dan unas cuantas.
         </p>
         <p>
-          Ahora bien, buscando entre las 8&nbsp;500 palabras pasa algo curioso: con <var>τ</var>&nbsp;=&nbsp;0,30 la máquina
+          Por eso la lista de candidatas se recorta antes de empezar. En el simulador me he quedado con las 30 palabras más
+          cercanas a cada una de las que pueden salir en el tablero, más las 5&nbsp;000 más frecuentes (las que una persona
+          entendería). Otras formas habituales son quedarse sólo con las palabras más frecuentes, como DETECT (en las ideas del
+          final), o mirar sólo las vecinas de vuestras cartas sin descubrir, que cambian en cada turno.
+        </p>
+        <p>
+          Ahora bien, buscando entre las 8&nbsp;600 palabras pasa algo curioso: con <var>τ</var>&nbsp;=&nbsp;0.30 la máquina
           dice JUNGLA&nbsp;3, y sin umbral... NUDISTA&nbsp;3 (para PLAYA, PIRATA e ISLA). Y lo peor es que funciona: con un
-          compañero que usa exactamente los mismos vectores, en solitario acaba en 3,7 turnos con umbral y en 2,3 sin él, sin
+          compañero que usa exactamente los mismos vectores, en solitario acaba en 3.7 turnos con umbral y en 2.3 sin él, sin
           tocar nunca el asesino. En partidas enteras dice cosas como TOMAN&nbsp;8. Es la simulación perfecta de la
           página&nbsp;01: si los dos piensan igual, vale cualquier palabra que dé la cuenta, tenga sentido o no.
         </p>
@@ -212,8 +244,8 @@ PEZ     TIBURÓN 0,82 va el primero                    → n = 0, no vale</pre>
           <span class="note-label">Lo que se ha medido</span>
           <p>
             En un estudio con los bots de la competición <!--cite stephenson-codenames--><span class="cita">[<a href="#ref-stephenson-codenames" id="cita-stephenson-codenames">3</a>]</span><!--/cite-->, el bot de word2vec jugando con otro
-            igual acababa en 6,8 turnos y no perdía ninguna partida. Emparejado con un agente que usaba otros vectores (GloVe)
-            pasaba a 12,4 turnos y perdía un 22&nbsp;% de las partidas, que es lo mismo que vamos a ver con el ruido.
+            igual acababa en 6.8 turnos y no perdía ninguna partida. Emparejado con un agente que usaba otros vectores (GloVe)
+            pasaba a 12.4 turnos y perdía un 22&nbsp;% de las partidas, que es lo mismo que vamos a ver con el ruido.
           </p>
         </div>
       </section>
@@ -227,46 +259,46 @@ PEZ     TIBURÓN 0,82 va el primero                    → n = 0, no vale</pre>
           Una persona, otro modelo u otros vectores no van a ordenar el tablero exactamente como vosotros. Para simularlo
           añadimos <strong>ruido</strong>: el agente suma a cada coseno un número al azar, a veces positivo y a veces
           negativo, de tamaño típico <var>σ</var> (una normal de media 0 y desviación <var>σ</var>). Con
-          <var>σ</var>&nbsp;=&nbsp;0 es nuestro agente de siempre; con <var>σ</var>&nbsp;=&nbsp;0,10, dos cartas que se
-          diferencian en menos de 0,1 pueden cambiar de orden con bastante facilidad. Mirad COSTA en una recta:
+          <var>σ</var>&nbsp;=&nbsp;0 es nuestro agente de siempre; con <var>σ</var>&nbsp;=&nbsp;0.10, dos cartas que se
+          diferencian en menos de 0.1 pueden cambiar de orden con bastante facilidad. Mirad COSTA en una recta:
         </p>
         <figure class="wide">
-          <figcaption>El coseno de COSTA con cada carta. En amarillo, la franja de 0,10 por encima de BARCO, la primera mala</figcaption>
-          <svg class="explica" viewBox="0 0 640 160" role="img" aria-label="Recta de −0,3 a 0,8 con las ocho cartas según su coseno con COSTA. Muy a la derecha ISLA, 0,78, y PLAYA, 0,64, las dos rojas. En el centro, muy juntas, PIRATA (roja) 0,29, BARCO (azul) 0,27, LUNA (neutral) 0,22 y TIBURÓN (asesino) 0,18. Más a la izquierda BANCO, 0,01, y GATO, −0,25. Una franja amarilla va de 0,27 a 0,37, y PIRATA queda dentro.">
+          <figcaption>El coseno de COSTA con cada carta. En amarillo, la franja de 0.10 por encima de BARCO, la primera mala</figcaption>
+          <svg class="explica" viewBox="0 0 640 160" role="img" aria-label="Recta de −0.3 a 0.8 con las ocho cartas según su coseno con COSTA. Muy a la derecha ISLA, 0.78, y PLAYA, 0.64, las dos rojas. En el centro, muy juntas, PIRATA (roja) 0.29, BARCO (azul) 0.27, LUNA (neutral) 0.22 y TIBURÓN (asesino) 0.18. Más a la izquierda BANCO, 0.01, y GATO, −0.25. Una franja amarilla va de 0.27 a 0.37, y PIRATA queda dentro.">
             <rect x="330" y="66" width="51" height="28" class="cn-banda"/>
             <line x1="40" y1="80" x2="612" y2="80" class="cn-recta"/>
             <g class="mc-t">
-              <line x1="91" y1="76" x2="91" y2="84" class="cn-recta"/><text x="91" y="152" class="mc-centro">−0,2</text>
+              <line x1="91" y1="76" x2="91" y2="84" class="cn-recta"/><text x="91" y="152" class="mc-centro">−0.2</text>
               <line x1="193" y1="76" x2="193" y2="84" class="cn-recta"/><text x="193" y="152" class="mc-centro">0</text>
-              <line x1="295" y1="76" x2="295" y2="84" class="cn-recta"/><text x="295" y="152" class="mc-centro">0,2</text>
-              <line x1="396" y1="76" x2="396" y2="84" class="cn-recta"/><text x="396" y="152" class="mc-centro">0,4</text>
-              <line x1="498" y1="76" x2="498" y2="84" class="cn-recta"/><text x="498" y="152" class="mc-centro">0,6</text>
-              <line x1="600" y1="76" x2="600" y2="84" class="cn-recta"/><text x="600" y="152" class="mc-centro">0,8</text>
+              <line x1="295" y1="76" x2="295" y2="84" class="cn-recta"/><text x="295" y="152" class="mc-centro">0.2</text>
+              <line x1="396" y1="76" x2="396" y2="84" class="cn-recta"/><text x="396" y="152" class="mc-centro">0.4</text>
+              <line x1="498" y1="76" x2="498" y2="84" class="cn-recta"/><text x="498" y="152" class="mc-centro">0.6</text>
+              <line x1="600" y1="76" x2="600" y2="84" class="cn-recta"/><text x="600" y="152" class="mc-centro">0.8</text>
             </g>
-            <circle cx="590" cy="80" r="6" class="cn-punto cn-R"/><text x="590" y="60" class="mc-t mc-centro cn-t-vec">ISLA 0,78</text>
-            <circle cx="518" cy="80" r="6" class="cn-punto cn-R"/><text x="518" y="60" class="mc-t mc-centro cn-t-vec">PLAYA 0,64</text>
-            <circle cx="340" cy="80" r="6" class="cn-punto cn-R"/><text x="352" y="60" class="mc-t mc-centro cn-t-vec">PIRATA 0,29</text>
-            <circle cx="330" cy="80" r="6" class="cn-punto cn-A"/><text x="340" y="110" class="mc-t mc-centro">BARCO 0,27</text>
-            <circle cx="305" cy="80" r="6" class="cn-punto cn-N"/><text x="285" y="42" class="mc-t mc-centro">LUNA 0,22</text>
-            <circle cx="284" cy="80" r="6" class="cn-punto cn-X"/><text x="262" y="126" class="mc-t mc-centro">TIBURÓN (asesino) 0,18</text>
-            <circle cx="198" cy="80" r="6" class="cn-punto cn-A"/><text x="190" y="110" class="mc-t mc-centro">BANCO 0,01</text>
-            <circle cx="65" cy="80" r="6" class="cn-punto cn-N"/><text x="65" y="110" class="mc-t mc-centro">GATO −0,25</text>
+            <circle cx="590" cy="80" r="6" class="cn-punto cn-R"/><text x="590" y="60" class="mc-t mc-centro cn-t-vec">ISLA 0.78</text>
+            <circle cx="518" cy="80" r="6" class="cn-punto cn-R"/><text x="518" y="60" class="mc-t mc-centro cn-t-vec">PLAYA 0.64</text>
+            <circle cx="340" cy="80" r="6" class="cn-punto cn-R"/><text x="352" y="60" class="mc-t mc-centro cn-t-vec">PIRATA 0.29</text>
+            <circle cx="330" cy="80" r="6" class="cn-punto cn-A"/><text x="340" y="110" class="mc-t mc-centro">BARCO 0.27</text>
+            <circle cx="305" cy="80" r="6" class="cn-punto cn-N"/><text x="285" y="42" class="mc-t mc-centro">LUNA 0.22</text>
+            <circle cx="284" cy="80" r="6" class="cn-punto cn-X"/><text x="262" y="126" class="mc-t mc-centro">TIBURÓN (asesino) 0.18</text>
+            <circle cx="198" cy="80" r="6" class="cn-punto cn-A"/><text x="190" y="110" class="mc-t mc-centro">BANCO 0.01</text>
+            <circle cx="65" cy="80" r="6" class="cn-punto cn-N"/><text x="65" y="110" class="mc-t mc-centro">GATO −0.25</text>
           </svg>
         </figure>
         <p>
-          Con "COSTA&nbsp;3", la tercera carta que toque el agente tiene que ser PIRATA, que saca a BARCO sólo 0,02 y a LUNA y
-          al TIBURÓN muy poco más. Lo he simulado: con <var>σ</var>&nbsp;=&nbsp;0,05, BARCO se cuela por delante de PIRATA en
+          Con "COSTA&nbsp;3", la tercera carta que toque el agente tiene que ser PIRATA, que saca a BARCO sólo 0.02 y a LUNA y
+          al TIBURÓN muy poco más. Lo he simulado: con <var>σ</var>&nbsp;=&nbsp;0.05, BARCO se cuela por delante de PIRATA en
           39 de cada 100 tiradas. ISLA y PLAYA, en cambio, están tan lejos de las malas que no se mueven.
         </p>
         <p>
-          Y en partidas enteras se nota muchísimo. Las semillas 1 a 60 en solitario, ahora con <var>σ</var>&nbsp;=&nbsp;0,10:
+          Y en partidas enteras se nota muchísimo. Las semillas 1 a 60 en solitario, ahora con <var>σ</var>&nbsp;=&nbsp;0.10:
         </p>
         <div class="table-scroll">
           <table class="cn-tabla">
-            <thead><tr><th scope="col">Estrategia</th><th scope="col">Sin ruido</th><th scope="col">Con ruido 0,10</th></tr></thead>
+            <thead><tr><th scope="col">Estrategia</th><th scope="col">Sin ruido</th><th scope="col">Con ruido 0.10</th></tr></thead>
             <tbody>
-              <tr><td>La de la competición (<var>τ</var> = 0,30)</td><td>3,7 turnos, 0 asesinos</td><td>6,8 turnos, 6 asesinos</td></tr>
-              <tr><td>Simular al compañero sin umbral</td><td>2,3 turnos, 0 asesinos</td><td>7,4 turnos, 9 asesinos</td></tr>
+              <tr><td>La de la competición (<var>τ</var> = 0.30)</td><td>3.7 turnos, 0 asesinos</td><td>6.8 turnos, 6 asesinos</td></tr>
+              <tr><td>Simular al compañero sin umbral</td><td>2.3 turnos, 0 asesinos</td><td>7.4 turnos, 9 asesinos</td></tr>
             </tbody>
           </table>
         </div>
@@ -291,15 +323,15 @@ PEZ     TIBURÓN 0,82 va el primero                    → n = 0, no vale</pre>
              s(<span class="var">c</span>, carta) ≥ <span class="var">τ</span>
              s(<span class="var">c</span>, carta) − s(<span class="var">c</span>, primera mala) ≥ <span class="var">δ</span>
              s(<span class="var">c</span>, carta) − s(<span class="var">c</span>, asesino) ≥ 2<span class="var">δ</span></pre>
-        <p>Con <var>τ</var>&nbsp;=&nbsp;0,30 y <var>δ</var>&nbsp;=&nbsp;0,10:</p>
-<pre class="cuenta">COSTA   ISLA   0,78 − 0,27 = 0,51 ≥ 0,10 ✓   0,78 − 0,18 = 0,60 ≥ 0,20 ✓
-        PLAYA  0,64 − 0,27 = 0,37 ≥ 0,10 ✓   0,64 − 0,18 = 0,46 ≥ 0,20 ✓
-        PIRATA 0,29 − 0,27 = 0,02 < 0,10 ✗                                  → n = 2
+        <p>Con <var>τ</var>&nbsp;=&nbsp;0.30 y <var>δ</var>&nbsp;=&nbsp;0.10:</p>
+<pre class="cuenta">COSTA   ISLA   0.78 − 0.27 = 0.51 ≥ 0.10 ✓   0.78 − 0.18 = 0.60 ≥ 0.20 ✓
+        PLAYA  0.64 − 0.27 = 0.37 ≥ 0.10 ✓   0.64 − 0.18 = 0.46 ≥ 0.20 ✓
+        PIRATA 0.29 − 0.27 = 0.02 < 0,10 ✗                                  → n = 2
 ARENA   PLAYA  0,51 − 0,30 = 0,21 ≥ 0,10 ✓   0,51 − 0,11 = 0,40 ≥ 0,20 ✓
         ISLA   0,34 − 0,30 = 0,04 < 0,10 ✗                                  → n = 1</pre>
         <p>
           Sale COSTA&nbsp;2, y entre todas las palabras ZONA&nbsp;2 (correcta, aunque sosa). Lo que se pierde es velocidad
-          cuando todo va bien: sin ruido tarda 4,4 turnos en vez de 3,7. A cambio, con ruido 0,10 se queda en 5,9 turnos y 2
+          cuando todo va bien: sin ruido tarda 4.4 turnos en vez de 3.7. A cambio, con ruido 0.10 se queda en 5.9 turnos y 2
           asesinos, la mejor de las que llevamos. Es la que usa el simulador por defecto cuando la máquina os da pistas, porque
           vosotros sois el "ruido".
         </p>
@@ -317,19 +349,19 @@ ARENA   PLAYA  0,51 − 0,30 = 0,21 ≥ 0,10 ✓   0,51 − 0,11 = 0,40 ≥ 0,20
         </p>
 <!--TEX g(c) = \sum_{x \in I} s(c, x) \; - \; \lambda \cdot \max_{y \text{ mala}} s(c, y) --><div class="tex-bloque"><span class="katex-display fleqn"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>I</mi></mrow></munder><mi>s</mi><mo stretchy="false">(</mo><mi>c</mi><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>−</mo><mtext>  </mtext><mi>λ</mi><mo>⋅</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>y</mi><mtext> mala</mtext></mrow></munder><mi>s</mi><mo stretchy="false">(</mo><mi>c</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(c) = \sum_{x \in I} s(c, x) \; - \; \lambda \cdot \max_{y \text{ mala}} s(c, y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3717em;vertical-align:-1.3217em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">∈</span><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3217em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.6382em;vertical-align:-0.8882em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.3479em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span><span class="mord text mtight"><span class="mord mtight"> mala</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">max</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8882em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span></span></span></span></span></div><!--/TEX-->
         <p>
-          En su artículo, <var>m</var>&nbsp;=&nbsp;2 y <var>λ</var>&nbsp;=&nbsp;0,5. Con nuestras cinco pistas:
+          En su artículo, <var>m</var>&nbsp;=&nbsp;2 y <var>λ</var>&nbsp;=&nbsp;0.5. Con nuestras cinco pistas:
         </p>
-<pre class="cuenta">COSTA   ISLA 0,78 + PLAYA 0,64 − 0,5 · BARCO 0,27   = 1,42 − 0,14 = 1,29   ← la mejor
-MAR     PLAYA 0,54 + ISLA 0,50 − 0,5 · BARCO 0,54   = 1,04 − 0,27 = 0,77
-ARENA   PLAYA 0,51 + ISLA 0,34 − 0,5 · LUNA 0,30    = 0,85 − 0,15 = 0,70
-TESORO  PIRATA 0,35 + ISLA 0,20 − 0,5 · BARCO 0,31  = 0,55 − 0,15 = 0,40
-PEZ     PIRATA 0,35 + ISLA 0,15 − 0,5 · TIBURÓN 0,82 = 0,50 − 0,41 = 0,09</pre>
+<pre class="cuenta">COSTA   ISLA 0.78 + PLAYA 0.64 − 0.5 · BARCO 0.27   = 1.42 − 0.14 = 1.29   ← la mejor
+MAR     PLAYA 0.54 + ISLA 0.50 − 0.5 · BARCO 0.54   = 1.04 − 0.27 = 0.77
+ARENA   PLAYA 0.51 + ISLA 0.34 − 0.5 · LUNA 0.30    = 0.85 − 0.15 = 0.70
+TESORO  PIRATA 0.35 + ISLA 0.20 − 0.5 · BARCO 0.31  = 0.55 − 0.15 = 0.40
+PEZ     PIRATA 0.35 + ISLA 0.15 − 0.5 · TIBURÓN 0.82 = 0.50 − 0.41 = 0.09</pre>
         <p>
           Gana COSTA&nbsp;2, como las demás, pero fijaos en MAR: queda por delante de ARENA aunque manda al agente a BARCO
           lo primero. Con una puntuación que compensa, una pista con una mala por delante puede ganar si sus objetivos son
           muy buenos. Eso tiene sentido si quien adivina es una persona (ellos la evaluaron con personas, pidiéndoles que
-          ordenaran qué cartas tocarían con cada pista), pero con nuestro agente sale caro: en solitario y sin ruido tarda 8,2 turnos y toca 8 veces el
-          asesino. Subiendo <var>λ</var> a 2, baja a 5,8 turnos y 2 asesinos.
+          ordenaran qué cartas tocarían con cada pista), pero con nuestro agente sale caro: en solitario y sin ruido tarda 8.2 turnos y toca 8 veces el
+          asesino. Subiendo <var>λ</var> a 2, baja a 5.8 turnos y 2 asesinos.
         </p>
         <p>
           El mismo artículo tiene otra idea que se puede copiar tal cual: filtrar las pistas demasiado raras o demasiado
@@ -353,25 +385,70 @@ PEZ     PIRATA 0,35 + ISLA 0,15 − 0,5 · TIBURÓN 0,82 = 0,50 − 0,41 = 0,09<
 neutral    0   (y se acaba el turno)
 rival     −1   (y se acaba el turno)
 asesino   −A   (y se acaba la partida; probamos con A = 10)</pre>
-        <pre class="pseudo">candidatas = las 30 mejores de simular al compañero (sin umbral)
-para cada candidata <span class="var">c</span> y cada <span class="var">n</span> posible:
+        <p>
+          La clave está en que cada simulación vuelve a sortear el ruido. <var>σ</var> no es el ruido, es su tamaño típico: en
+          cada repetición se saca un número al azar nuevo para cada carta, y con ellos sale otro orden. Para verlo, tres
+          simulaciones de COSTA&nbsp;3 en el tablero pequeño con <var>σ</var>&nbsp;=&nbsp;0.10 (en cada casilla, el ruido que
+          ha salido y lo que queda al sumárselo al coseno):
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Carta</th><th scope="col">Coseno con COSTA</th><th scope="col">Simulación 1</th><th scope="col">Simulación 2</th><th scope="col">Simulación 3</th></tr></thead>
+            <tbody>
+              <tr><td>ISLA (vuestra)</td><td>0.78</td><td>+0.01 → 0.79</td><td>−0.17 → 0.61</td><td>+0.07 → 0.85</td></tr>
+              <tr><td>PLAYA (vuestra)</td><td>0.64</td><td>−0.01 → 0.63</td><td>−0.13 → 0.51</td><td>−0.10 → 0.54</td></tr>
+              <tr><td>PIRATA (vuestra)</td><td>0.29</td><td><strong>+0.06 → 0.35</strong></td><td>−0.14 → 0.15</td><td>−0.16 → 0.13</td></tr>
+              <tr><td>BARCO (rival)</td><td>0.27</td><td>+0.01 → 0.28</td><td><strong>−0.04 → 0.23</strong></td><td>−0.29 → −0.02</td></tr>
+              <tr><td>LUNA (neutral)</td><td>0.22</td><td>−0.05 → 0.17</td><td>−0.23 → −0.01</td><td>−0.04 → 0.18</td></tr>
+              <tr><td>TIBURÓN (asesino)</td><td>0.18</td><td>+0.04 → 0.22</td><td>−0.02 → 0.16</td><td><strong>+0.12 → 0.30</strong></td></tr>
+              <tr><td>BANCO (rival)</td><td>0.01</td><td>+0.13 → 0.14</td><td>−0.10 → −0.09</td><td>+0.00 → 0.01</td></tr>
+              <tr><td>GATO (neutral)</td><td>−0.25</td><td>+0.09 → −0.16</td><td>+0.09 → −0.16</td><td>+0.05 → −0.20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          En las tres, ISLA y PLAYA siguen siendo las dos primeras, pero la tercera (en negrita) cambia, y con ella lo que vale
+          la pista:
+        </p>
+<pre class="cuenta">simulación 1:  ISLA +1, PLAYA +1, PIRATA +1   = 3
+simulación 2:  ISLA +1, PLAYA +1, BARCO −1    = 1
+simulación 3:  ISLA +1, PLAYA +1, TIBURÓN −10 = −8
+media:         (3 + 1 − 8) / 3 = −4 / 3 = −1.33</pre>
+        <p>
+          Con tres simulaciones la media baila muchísimo (otras tres podrían dar 3, 3 y 3), y por eso se repite muchas veces:
+          con 20&nbsp;000, COSTA&nbsp;3 vale 1.16, como veremos ahora. Si el ruido no se volviera a sortear, las
+          <var>R</var> simulaciones darían todas lo mismo y no servirían de nada.
+        </p>
+        <h3>Qué pistas se simulan</h3>
+        <p>
+          Simular es mucho más caro que la cuenta de la sección 04. Hacerlo con las unas 8&nbsp;600 pistas posibles, 100 veces
+          cada una, serían 860&nbsp;000 turnos simulados por pista, cada uno con su sorteo de 25 ruidos y su ordenación. Así
+          que se hace en dos pasos. Primero la cuenta barata, simular al compañero sin umbral, con todas las pistas, y nos
+          quedamos con las 30 que más puntúan (más vuestras seguidas antes de la primera mala y, entre las que empatan, más
+          margen). Luego sólo esas 30 se simulan, y para cada una se prueban los <var>n</var> de 1 hasta uno más de lo que
+          dio la cuenta barata. Con eso son 30&nbsp;·&nbsp;100&nbsp;=&nbsp;3&nbsp;000 simulaciones por pista. El 30 no tiene
+          nada de especial: con más candidatas se encuentra alguna pista mejor de vez en cuando, y se tarda más.
+        </p>
+        <pre class="pseudo">candidatas = las 30 pistas que más puntúan con simular al compañero sin umbral (sección 04)
+para cada candidata <span class="var">c</span> y cada <span class="var">n</span> de 1 a <span class="var">n</span>(<span class="var">c</span>) + 1:
     repetir <span class="var">R</span> = 100 veces:
-        ordenar las cartas por s(<span class="var">c</span>, carta) + ruido de tamaño <span class="var">σ</span>
+        sortear un ruido nuevo para cada carta (al azar, de tamaño típico <span class="var">σ</span>)
+        ordenar las cartas por s(<span class="var">c</span>, carta) + su ruido
         tocar las <span class="var">n</span> primeras como el agente y sumar lo que valen
     valor(<span class="var">c</span>, <span class="var">n</span>) = la media de esas <span class="var">R</span> sumas
 decir la (<span class="var">c</span>, <span class="var">n</span>) de más valor</pre>
         <p>
-          Volvamos a la duda de COSTA. Con 20&nbsp;000 simulaciones, suponiendo un compañero con <var>σ</var>&nbsp;=&nbsp;0,05,
-          COSTA&nbsp;2 vale 2,00 y COSTA&nbsp;3 vale 1,98: casi lo mismo, porque lo que se gana con PIRATA se pierde cuando
-          se cuela BARCO (−1) o, alguna vez, el TIBURÓN (−10). Con <var>σ</var>&nbsp;=&nbsp;0,10, COSTA&nbsp;2 sigue en 1,98
-          y COSTA&nbsp;3 se hunde a 1,16. Es decir, que la respuesta a "¿arriesgo con la tercera?" depende de lo bien que os
+          Volvamos a la duda de COSTA. Con 20&nbsp;000 simulaciones, suponiendo un compañero con <var>σ</var>&nbsp;=&nbsp;0.05,
+          COSTA&nbsp;2 vale 2.00 y COSTA&nbsp;3 vale 1.98: casi lo mismo, porque lo que se gana con PIRATA se pierde cuando
+          se cuela BARCO (−1) o, alguna vez, el TIBURÓN (−10). Con <var>σ</var>&nbsp;=&nbsp;0.10, COSTA&nbsp;2 sigue en 1.98
+          y COSTA&nbsp;3 se hunde a 1.16. Es decir, que la respuesta a "¿arriesgo con la tercera?" depende de lo bien que os
           conozca vuestro compañero, y esta estrategia lo tiene en cuenta en vez de fijar un margen a ojo.
         </p>
         <p>
-          En solitario, suponiendo <var>σ</var>&nbsp;=&nbsp;0,05, tarda 2,9 turnos sin ruido y 5,8 con ruido 0,10. Y si el
-          <var>σ</var> que supone es el de verdad (0,10 con ruido 0,10), baja a 5,1 turnos y 2 asesinos, la mejor de todas.
-          El precio es que hace unas 3&nbsp;000 simulaciones por pista (30 candidatas por 100), que en la página son unos
-          milisegundos pero con un modelo más caro no lo serían.
+          En solitario, suponiendo <var>σ</var>&nbsp;=&nbsp;0.05, tarda 2.9 turnos sin ruido y 5.8 con ruido 0.10. Y si el
+          <var>σ</var> que supone es el de verdad (0.10 con ruido 0.10), baja a 5.1 turnos y 2 asesinos, la mejor de todas.
+          El precio son esas 3&nbsp;000 simulaciones por pista, que en la página son unos milisegundos pero con un modelo
+          más caro no lo serían.
         </p>
       </section>
 
@@ -409,15 +486,15 @@ decir la (<span class="var">c</span>, <span class="var">n</span>) de más valor<
         <p>Y el resumen, con las semillas 1 a 60 en solitario:</p>
         <div class="table-scroll">
           <table class="ancha cn-tabla">
-            <thead><tr><th scope="col">Estrategia</th><th scope="col">Filosofía</th><th scope="col">Sin ruido</th><th scope="col">Con ruido 0,10</th></tr></thead>
+            <thead><tr><th scope="col">Estrategia</th><th scope="col">Filosofía</th><th scope="col">Sin ruido</th><th scope="col">Con ruido 0.10</th></tr></thead>
             <tbody>
-              <tr><td>Una a una</td><td>Ingenua: no arriesga</td><td>9,0 turnos · 0 asesinos</td><td>9,6 · 2</td></tr>
-              <tr><td>La media (<var>m</var> = 2)</td><td>Ingenua: no mira las malas</td><td>8,9 · 8</td><td>10,4 · 12</td></tr>
-              <tr><td>La de la competición (<var>τ</var> = 0,30)</td><td>Condiciones</td><td>3,7 · 0</td><td>6,8 · 6</td></tr>
-              <tr><td>Simular al compañero sin umbral</td><td>Condiciones</td><td>2,3 · 0</td><td>7,4 · 9</td></tr>
-              <tr><td>Con margen (<var>τ</var> = 0,30, <var>δ</var> = 0,10)</td><td>Condiciones con holgura</td><td>4,4 · 0</td><td>5,9 · 2</td></tr>
-              <tr><td>Blanda (<var>m</var> = 2, <var>λ</var> = 0,5)</td><td>Puntuación que compensa</td><td>8,2 · 8</td><td>9,3 · 10</td></tr>
-              <tr><td>Valor esperado (<var>σ</var> = 0,05, <var>A</var> = 10)</td><td>Simular el error</td><td>2,9 · 0</td><td>5,8 · 5</td></tr>
+              <tr><td>Una a una</td><td>Ingenua: no arriesga</td><td>9.0 turnos · 0 asesinos</td><td>9.6 · 2</td></tr>
+              <tr><td>La media (<var>m</var> = 2)</td><td>Ingenua: no mira las malas</td><td>8.9 · 8</td><td>10.4 · 12</td></tr>
+              <tr><td>La de la competición (<var>τ</var> = 0.30)</td><td>Condiciones</td><td>3.7 · 0</td><td>6.8 · 6</td></tr>
+              <tr><td>Simular al compañero sin umbral</td><td>Condiciones</td><td>2.3 · 0</td><td>7.4 · 9</td></tr>
+              <tr><td>Con margen (<var>τ</var> = 0.30, <var>δ</var> = 0.10)</td><td>Condiciones con holgura</td><td>4.4 · 0</td><td>5.9 · 2</td></tr>
+              <tr><td>Blanda (<var>m</var> = 2, <var>λ</var> = 0.5)</td><td>Puntuación que compensa</td><td>8.2 · 8</td><td>9.3 · 10</td></tr>
+              <tr><td>Valor esperado (<var>σ</var> = 0.05, <var>A</var> = 10)</td><td>Simular el error</td><td>2.9 · 0</td><td>5.8 · 5</td></tr>
             </tbody>
           </table>
         </div>
@@ -535,7 +612,7 @@ decir la (<span class="var">c</span>, <span class="var">n</span>) de más valor<
       <a href="../../index.html#profesor">tutorías</a>
     </p>
     <p class="fine">
-      Los comunicados oficiales y las entregas van por el Campus Virtual: esta wiki es el material de consulta. Última actualización: 8 de diciembre de 2026.
+      Los comunicados oficiales y las entregas van por el Campus Virtual: esta wiki es el material de consulta. Última actualización: 9 de diciembre de 2026.
     </p>
     <p class="credito">
       Los enunciados están adaptados del material original de Juan A. Recio-García. El simulador es una

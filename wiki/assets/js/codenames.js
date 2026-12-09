@@ -2,6 +2,7 @@
  * interactivos del tema bonus (agentes para juegos de lenguaje).
  *
  *   data-cn="coseno"     dos palabras y su coseno, y las más cercanas a una palabra
+ *   data-cn="entrenar"   12 palabras en 2D que aprenden su vector leyendo frases (word2vec en pequeño)
  *   data-cn="suma"       sumar y restar vectores: rey − hombre + mujer
  *   data-cn="ranking"    el tablero pequeño de los apuntes y una pista: cómo lo ordena el que adivina
  *   data-cn="pistas"     lo que propone cada estrategia, en el tablero pequeño o en una partida
@@ -131,11 +132,11 @@
   var ESTR = {
     una:         { tipo: 'una', nombre: 'Una a una' },
     media:       { tipo: 'media', m: 2, nombre: 'La media (m = 2)' },
-    competicion: { tipo: 'companero', tau: 0.3, delta: 0, nombre: 'La de la competición (τ = 0,30)' },
+    competicion: { tipo: 'companero', tau: 0.3, delta: 0, nombre: 'La de la competición (τ = 0.30)' },
     atrevida:    { tipo: 'companero', tau: -1, delta: 0, nombre: 'Simular al compañero, sin umbral' },
-    margen:      { tipo: 'companero', tau: 0.3, delta: 0.1, nombre: 'Con margen (τ = 0,30, δ = 0,10)' },
-    blanda:      { tipo: 'blanda', m: 2, lambda: 0.5, nombre: 'Puntuación blanda (m = 2, λ = 0,5)' },
-    esperado:    { tipo: 'esperado', sigma: 0.05, castigo: 10, nombre: 'Valor esperado (σ = 0,05, asesino −10)' },
+    margen:      { tipo: 'companero', tau: 0.3, delta: 0.1, nombre: 'Con margen (τ = 0.30, δ = 0.10)' },
+    blanda:      { tipo: 'blanda', m: 2, lambda: 0.5, nombre: 'Puntuación blanda (m = 2, λ = 0.5)' },
+    esperado:    { tipo: 'esperado', sigma: 0.05, castigo: 10, nombre: 'Valor esperado (σ = 0.05, asesino −10)' },
   };
 
   // Lo que todas necesitan de una pista: las propias ordenadas y la mala más parecida.
@@ -292,7 +293,7 @@
     return { ganador: p.ganador, empieza: p.empieza, asesino: p.porAsesino, turnos: turnos, est: est, puntos: puntos };
   }
 
-  function fmt(x, d) { return (x == null || isNaN(x)) ? '—' : Number(x).toFixed(d == null ? 2 : d).replace('.', ',').replace(/^-/, '−'); }
+  function fmt(x, d) { return (x == null || isNaN(x)) ? '—' : Number(x).toFixed(d == null ? 2 : d).replace(/^-/, '−'); }
   function miles(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 
   // El tablero pequeño de los apuntes: vuestras son PLAYA, ISLA y PIRATA.
@@ -466,6 +467,109 @@
         c > 0.1 ? 'Poco: alguna relación, pero floja.' : 'Casi nada en común (o lo contrario, que en coseno es casi lo mismo).';
     }
     pinta();
+  }
+
+  /* ============================ 1a · entrenar unos vectores ============================
+     word2vec en pequeño: 12 palabras de tres temas, vectores de 2 números para poder
+     dibujarlos. Cada frase son 3 palabras del mismo tema; por cada pareja (centro,
+     compañía) hay un paso hacia la compañía y otro lejos de una palabra al azar de
+     fuera de la frase. Cada palabra tiene dos vectores (centro y compañía) y se dibuja
+     el de centro. Con 1 palabra al azar y paso 0.1 se forman los grupos en 200-300
+     frases con casi cualquier semilla (con 2 al azar, en 2D, se atascan a menudo). */
+
+  var TEMAS = [['playa', 'arena', 'ola', 'toalla'], ['banco', 'cajero', 'euro', 'tarjeta'], ['gato', 'perro', 'ratón', 'tigre']];
+  var TEMA_CLS = [['cn-vec b', 'g0'], ['cn-vec', 'g3'], ['cn-vec c', 'g2']];
+
+  function creaEntrenar(nodo) {
+    var d = prepara(nodo), NS = 'http://www.w3.org/2000/svg';
+    var pal = [].concat.apply([], TEMAS), N = pal.length, PASO = 0.1;
+    var r, W, C, n, ultima, semilla = 4, animando = 0;
+    function sig(x) { return 1 / (1 + Math.exp(-x)); }
+    function cs(a, b) { return (a[0] * b[0] + a[1] * b[1]) / (Math.hypot(a[0], a[1]) * Math.hypot(b[0], b[1])); }
+    function empieza() {
+      r = rng(semilla); W = []; C = []; n = 0; ultima = null;
+      for (var i = 0; i < N; i++) { W.push([r() - 0.5, r() - 0.5]); C.push([r() - 0.5, r() - 0.5]); }
+    }
+    // u: vector de centro; t: vector de compañía; l: 1 si la pareja es buena, 0 si es inventada
+    function paso(u, t, l, g) {
+      var e = PASO * (l - sig(u[0] * t[0] + u[1] * t[1]));
+      g[0] += e * t[0]; g[1] += e * t[1];
+      t[0] += e * u[0]; t[1] += e * u[1];
+    }
+    function lee() {
+      var tema = Math.floor(r() * 3), ws = TEMAS[tema].map(function (_, k) { return tema * 4 + k; });
+      for (var i = ws.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = ws[i]; ws[i] = ws[j]; ws[j] = t; }
+      ws = ws.slice(0, 3);
+      var azar = [];
+      ws.forEach(function (c) {
+        ws.forEach(function (o) {
+          if (c === o) return;
+          var x; do { x = Math.floor(r() * N); } while (ws.indexOf(x) >= 0);
+          azar.push(x);
+          var g = [0, 0];
+          paso(W[c], C[o], 1, g);
+          paso(W[c], C[x], 0, g);
+          W[c][0] += g[0]; W[c][1] += g[1];
+        });
+      });
+      n++;
+      ultima = { frase: ws.map(function (k) { return pal[k]; }), azar: pal[azar[0]] };
+    }
+    function svg(t, at, txt) {
+      var e = document.createElementNS(NS, t);
+      for (var k in at) e.setAttribute(k, at[k]);
+      if (txt != null) e.textContent = txt;
+      return e;
+    }
+    var lienzo = svg('svg', { viewBox: '0 0 360 300', class: 'explica', role: 'img' });
+    d.stage.appendChild(lienzo);
+    function pinta() {
+      lienzo.innerHTML = '';
+      var cx = 180, cy = 150, R = 115, max = 0;
+      W.forEach(function (w) { max = Math.max(max, Math.hypot(w[0], w[1])); });
+      var k = R / max;
+      lienzo.appendChild(svg('line', { x1: 20, y1: cy, x2: 340, y2: cy, class: 'cn-eje' }));
+      lienzo.appendChild(svg('line', { x1: cx, y1: 15, x2: cx, y2: 285, class: 'cn-eje' }));
+      var puestas = [];   // etiquetas ya colocadas, para que no se pisen cuando las flechas se juntan
+      W.forEach(function (w, i) {
+        var x = cx + w[0] * k, y = cy - w[1] * k, cl = TEMA_CLS[Math.floor(i / 4)];
+        var lx = w[0] * k, ly = w[1] * k, ln = Math.hypot(lx, ly) || 1;
+        lienzo.appendChild(svg('line', { x1: cx, y1: cy, x2: x, y2: y, class: cl[0], 'stroke-width': 1.6 }));
+        lienzo.appendChild(svg('circle', { cx: x, cy: y, r: 4, class: 'cn-mapa-p ' + cl[1] }));
+        var tx = x + lx / ln * 10, ty = y - ly / ln * 10 + 4, an = pal[i].length * 6.4;
+        var x0 = lx < 0 ? tx - an : tx, sube = ly > 0 ? -12 : 12;
+        for (var choca = true, vueltas = 0; choca && vueltas < 12; vueltas++) {
+          choca = puestas.some(function (q) { return Math.abs(q[1] - ty) < 11 && x0 < q[0] + q[2] && q[0] < x0 + an; });
+          if (choca) ty += sube;
+        }
+        puestas.push([x0, ty, an]);
+        lienzo.appendChild(svg('text', { x: tx, y: ty, class: 'mc-t cn-mapa-t' + (lx < 0 ? ' mc-dcha' : '') }, pal[i]));
+      });
+      var c1 = cs(W[0], W[1]), c2 = cs(W[0], W[5]), c3 = cs(W[0], W[8]);
+      lienzo.setAttribute('aria-label', 'Doce flechas, una por palabra, tras ' + n + ' frases. coseno(playa, arena) = ' + fmt(c1) + ', coseno(playa, cajero) = ' + fmt(c2) + ', coseno(playa, gato) = ' + fmt(c3) + '.');
+      d.read.textContent = (n === 0 ? 'Todavía no ha leído nada: las flechas están al azar. ' :
+        'Frases leídas: ' + miles(n) + '. La última, "' + ultima.frase.join(' ') + '", y una de las palabras al azar, ' + ultima.azar + '. ') +
+        'coseno(playa, arena) = ' + fmt(c1) + ' · coseno(playa, cajero) = ' + fmt(c2) + ' · coseno(playa, gato) = ' + fmt(c3) + '.';
+    }
+    function leeVarias(m) {
+      if (animando) return;
+      var quietos = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (quietos || m <= 10) { for (var i = 0; i < m; i++) lee(); pinta(); return; }
+      var faltan = m;
+      animando = 1;
+      (function cuadro() {
+        for (var i = 0; i < 5 && faltan > 0; i++, faltan--) lee();
+        pinta();
+        if (faltan > 0) requestAnimationFrame(cuadro); else animando = 0;
+      })();
+    }
+    var bar = barra();
+    bar.appendChild(boton('Leer 1 frase', function () { leeVarias(1); }));
+    bar.appendChild(boton('Leer 10', function () { leeVarias(10); }));
+    bar.appendChild(boton('Leer 100', function () { leeVarias(100); }));
+    bar.appendChild(boton('Empezar de cero', function () { if (animando) return; semilla++; empieza(); pinta(); }, 'demo-btn-mini'));
+    d.controls.appendChild(bar);
+    empieza(); pinta();
   }
 
   /* ============================ 1b · sumar y restar ============================ */
@@ -1023,7 +1127,7 @@
 
   /* ============================ arranque ============================ */
 
-  var CREA = { coseno: creaCoseno, suma: creaSuma, ranking: creaRanking, pistas: creaPistas, liguilla: creaLiguilla, simulador: creaSimulador };
+  var CREA = { coseno: creaCoseno, entrenar: creaEntrenar, suma: creaSuma, ranking: creaRanking, pistas: creaPistas, liguilla: creaLiguilla, simulador: creaSimulador };
   function arranca() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-cn]'), function (n) {
       var f = CREA[n.getAttribute('data-cn')];

@@ -1,0 +1,41 @@
+{
+  // Los programas de la práctica, en Ejecutar y depurar (Ctrl+Shift+D / Cmd+Shift+D).
+  // Elegid uno en el desplegable de arriba y pulsad F5. Con F5 se para en los puntos de ruptura.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Ver partida",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ver_partida.py",
+      "args": ["${input:semilla}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Comparar versiones",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/comparar.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": false
+    },
+    {
+      "name": "Comprobar la entrega",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/comprobar.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "semilla",
+      "type": "promptString",
+      "description": "¿Qué partida (semilla)? La misma que en el simulador de la wiki",
+      "default": "1"
+    }
+  ]
+}

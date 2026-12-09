@@ -31,3 +31,6 @@ entregas-*/
 
 __pycache__/
 .venv/
+
+# Caché y configuración local del revisor de diseño
+.impeccable/

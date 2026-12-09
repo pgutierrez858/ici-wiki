@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--ICI:HEAD-->
+<!-- página publicada -->
+<!--/ICI:HEAD-->
+<title>Práctica bonus · Código Secreto · ICI</title>
+<meta name="description" content="Práctica bonus de ICI: un jefe de espías y un adivino para Código Secreto en Python, con las condiciones de la competición de bots. Nota extra: la mitad por el trabajo y la mitad por el concurso, y se suma a la media con peso 0.5. Entrega el 21 de diciembre.">
+<meta name="author" content="Pablo Gutiérrez Sánchez">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/ici.css">
+<script src="../assets/js/tema.js"></script>
+</head>
+<body data-page="practicas">
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!--ICI:NAV-->
+<header class="site">
+  <div class="site-inner">
+    <a class="mark" href="../index.html">
+      <svg width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="Ms. Pac-Man">
+        <path class="pac pac-a" d="M13 13 24.26 6.5A13 13 0 1 0 24.26 19.5Z"/>
+        <path class="pac pac-b" d="M13 13 25.74 10.41A13 13 0 1 0 25.74 15.59Z"/>
+      </svg>
+      <span class="mark-name">ICI <small>Comportamientos inteligentes</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones de la asignatura">
+      <ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../calendario.html">Calendario</a></li>
+        <li><a href="../practicas/index.html" aria-current="page">Prácticas</a></li>
+        <li><a href="../guias/index.html">Apuntes</a></li>
+      </ul>
+    </nav>
+    <button class="theme" type="button">Tema · <b>auto</b></button>
+  </div>
+</header>
+<!--/ICI:NAV-->
+
+<div class="wrap">
+
+  <nav class="crumbs" aria-label="Migas de pan">
+    <a href="../index.html">Asignatura</a>
+    <span aria-hidden="true">/</span>
+    <a href="index.html">Prácticas</a>
+    <span aria-hidden="true">/</span>
+    <span>Práctica bonus</span>
+  </nav>
+
+  <header class="masthead">
+    <h1>
+      Práctica bonus · Código Secreto
+      <span class="thin">Un jefe de espías y un adivino que se entienden con vectores de palabras.</span>
+    </h1>
+    <p class="standfirst">
+      El objetivo de esta práctica es programar una estrategia para jugar a <strong>Código Secreto</strong> con las
+      condiciones de la competición de bots: vuestro jefe de espías da pistas, vuestro adivino toca cartas, y gana el
+      equipo que descubre sus nueve cartas en menos turnos. Es <strong>nota extra</strong>: sólo puede subir la media, y
+      todo el que la entregue se lleva algo.
+    </p>
+    <div class="byline">
+      <span><strong>Pablo Gutiérrez Sánchez</strong></span>
+      <span><a href="mailto:pabgut02@ucm.es">pabgut02@ucm.es</a></span>
+      <span>Facultad de Informática · UCM</span>
+    </div>
+  </header>
+
+  <dl class="facts">
+    <div class="fact">
+      <dt>La nota</dt>
+      <dd><a href="#evaluacion">Nota extra<span class="arrow" aria-hidden="true">&#8594;</span></a><small>5 del trabajo y 5 del concurso; suma a la media con peso 0.5</small></dd>
+    </div>
+    <div class="fact">
+      <dt>Entrega final</dt>
+      <dd>21 de diciembre<small>Lunes, a las 23:59, por el Campus Virtual. Sin reentrega</small></dd>
+    </div>
+    <div class="fact">
+      <dt>Modalidad</dt>
+      <dd>Grupos de 3 o 4<small>En Python, como la Práctica&nbsp;5</small></dd>
+    </div>
+    <div class="fact">
+      <dt>Para empezar</dt>
+      <dd><a href="../guias/codigo-secreto-paso-a-paso.html">La guía paso a paso<span class="arrow" aria-hidden="true">&#8594;</span></a><small>El código de partida y la estrategia de clase, línea a línea</small></dd>
+    </div>
+  </dl>
+
+  <div class="cols" id="contenido" tabindex="-1">
+    <main>
+
+      <section id="que-se-pide">
+        <div class="sec-head">
+          <span class="num">01</span>
+          <h2 class="sec">Qué se pide</h2>
+        </div>
+        <p>
+          Dos agentes en Python que jueguen juntos a Código Secreto: un <strong>jefe de espías</strong>, que ve de qué color
+          es cada carta y da una pista (una palabra y un número), y un <strong>adivino</strong>, que sólo ve las palabras y
+          decide qué cartas tocar con esa pista. Os doy el proyecto ya jugando, con la estrategia que hemos visto en clase
+          (simular al compañero, la del bot base de la competición) en el jefe y un adivino que ordena por coseno, para que
+          podáis hacer pruebas desde el primer minuto. Lo vuestro es mejorarlo.
+        </p>
+        <ul class="links">
+          <li>
+            <a href="../recursos/ICI-PracticaBonus.zip" download>
+              <span class="lt"><code>ICI-PracticaBonus.zip</code><span class="arrow" aria-hidden="true">&#8594;</span></span>
+              <span class="lm">Una carpeta para VS Code</span>
+              <span class="ld">
+                El motor de Código Secreto con los vectores del simulador de la wiki, vuestro equipo con la estrategia de clase,
+                y los programas para ver partidas, comparar versiones y comprobar la entrega.
+              </span>
+            </a>
+          </li>
+        </ul>
+        <div class="note tip">
+          <span class="note-label">Antes de empezar</span>
+          <p>
+            Leed los <a href="../guias/bonus/index.html"><strong>apuntes del tema bonus</strong></a>, sobre todo
+            <a href="../guias/bonus/vectores.html">Palabras como vectores</a> y
+            <a href="../guias/bonus/estrategias.html">Estrategias</a>, que trae el ruido, el margen, la puntuación blanda y
+            el valor esperado con sus cuentas. Después, la
+            <a href="../guias/codigo-secreto-paso-a-paso.html"><strong>guía paso a paso</strong></a> explica el código de
+            partida línea a línea sobre una partida de verdad, y acaba con una lista de ideas por dónde seguir.
+          </p>
+        </div>
+      </section>
+
+      <section id="condiciones">
+        <div class="sec-head">
+          <span class="num">02</span>
+          <h2 class="sec">Las condiciones</h2>
+        </div>
+        <p>
+          Son las de la competición de bots de Código Secreto (la Codenames AI Competition), adaptadas a nuestros vectores:
+        </p>
+        <ul>
+          <li>Juega <strong>sólo vuestro equipo</strong>. En la mesa hay 25 cartas: 9 vuestras, 8 del rival, 7 neutrales y el asesino.</li>
+          <li>Cada turno, el jefe da una pista con su número <var>n</var>, y el adivino toca cartas de una en una, hasta
+            <var>n</var>&nbsp;+&nbsp;1, y puede plantarse cuando quiera. El turno se acaba al tocar una carta que no es vuestra.</li>
+          <li>La pista tiene que ser una palabra que conozcan los vectores, que no esté en la mesa y que no empiece igual que
+            ninguna carta (con GATO no vale gatito). Una pista que no vale hace perder el turno.</li>
+          <li>Los <strong>puntos</strong> de una partida son los turnos que tardáis en descubrir vuestras 9 cartas. Si tocáis
+            el asesino, si descubrís las 8 del rival o si a los 25 turnos no habéis acabado, <strong>25</strong>. Menos es
+            mejor.</li>
+          <li>El jefe ve los cosenos limpios, y el adivino los ve con un poco de <strong>ruido</strong>: a cada coseno se le
+            suma un error al azar de tamaño típico <var>σ</var>&nbsp;=&nbsp;0.10, que se sortea al empezar la partida y no
+            cambia. Es el ruido de los <a href="../guias/bonus/estrategias.html#ruido">apuntes</a>, el de un compañero que no
+            piensa exactamente como vosotros.</li>
+          <li><strong>Tiempo:</strong> como mucho 5 segundos por pista y 1 segundo por carta tocada. En el concurso, una
+            partida en la que algo se pasa de tiempo cuenta 25.</li>
+        </ul>
+        <p>
+          Lo del ruido es así para que el jefe no sepa con seguridad qué va a tocar su adivino. Con los dos viendo
+          exactamente lo mismo, cualquier pista que diera la cuenta funcionaría, tuviera sentido o no, y no habría riesgo
+          que manejar (que es justo de lo que van las estrategias del tema).
+        </p>
+      </section>
+
+      <section id="reglas">
+        <div class="sec-head">
+          <span class="num">03</span>
+          <h2 class="sec">Lo que vale y lo que no</h2>
+        </div>
+        <p>
+          Dentro de <code>pista</code> y de <code>toca</code> podéis hacer lo que queráis: simular, precalcular, guardar lo
+          que ha pasado en la partida, usar <code>tablero.historial</code>, la carta de más, plantaros... Pero hay cuatro
+          cosas que no:
+        </p>
+        <ul>
+          <li><strong>Nada de códigos pactados.</strong> El adivino decide sólo con los cosenos que recibe y con lo que se ve
+            en la mesa. Que una pista "signifique" unas cartas por algo que no sea su parecido (su posición en una lista, sus
+            letras, un acuerdo entre los dos) es hacer trampa.</li>
+          <li><strong>Nada de pasarse información por fuera de la pista.</strong> El jefe y el adivino no comparten variables,
+            ficheros ni objetos: lo único que va de uno a otro es la palabra y el número.</li>
+          <li><strong>Sólo los vectores que da el motor.</strong> Nada de descargar otros vectores, ni modelos de lenguaje, ni
+            conectarse a internet, y el adivino no puede abrir el fichero de vectores por su cuenta para quitarse el ruido.</li>
+          <li><strong>No se modifica <code>codigo_secreto/</code></strong>, y sólo se puede usar Python con numpy.</li>
+        </ul>
+        <p>
+          Cualquiera de las cuatro deja al equipo fuera del concurso. Si tenéis una idea y no sabéis si entra, preguntadme
+          antes.
+        </p>
+      </section>
+
+      <section id="evaluacion">
+        <div class="sec-head">
+          <span class="num">04</span>
+          <h2 class="sec">Cómo se evalúa</h2>
+        </div>
+        <p>
+          La práctica se califica sobre 10, en dos mitades:
+        </p>
+        <ul>
+          <li><strong>El trabajo, 5 puntos.</strong> Lo que se ve en el código y en el diario del esfuerzo por montar una
+            estrategia para el concurso: qué habéis probado más allá de la estrategia de base, si lo habéis medido con
+            <code>comparar.py</code> y si se entiende por qué os quedáis con lo que entregáis. Entregar la base con otro
+            <var>τ</var> cuenta poco, y probar dos o tres ideas de verdad, aunque no todas salgan bien, cuenta mucho.</li>
+          <li><strong>El concurso, 5 puntos.</strong> Por puesto: el primero saca 5, el último con una entrega válida saca 1,
+            y el resto va repartido en línea recta entre medias. Así todo el que entrega algo que juega se lleva al menos 1.</li>
+        </ul>
+        <p>
+          Con <var>G</var> grupos en el concurso, el que queda en el puesto <var>k</var> saca:
+        </p>
+<pre class="cuenta">puntos del concurso = 1 + 4 · (G − k) / (G − 1)
+
+con G = 10 grupos:
+  puesto 1:   1 + 4 · 9 / 9 = 5
+  puesto 2:   1 + 4 · 8 / 9 = 4.56
+  puesto 5:   1 + 4 · 5 / 9 = 3.22
+  puesto 10:  1 + 4 · 0 / 9 = 1</pre>
+        <p>
+          Si dos grupos empatan, se quedan los dos con el mejor de los dos puestos.
+        </p>
+
+        <h3 class="label">Cómo cuenta en la nota final</h3>
+        <p>
+          La nota de la asignatura es la media de las prácticas, en la que todas pesan 1 menos la Práctica&nbsp;5, que pesa
+          0.5. La bonus se <strong>suma al numerador con peso 0.5</strong>, pero no cambia el denominador, así que sólo
+          puede subir la media. Por ejemplo, con un 7 en todas y un 8 en la bonus:
+        </p>
+<pre class="cuenta">sin la bonus:
+  numerador:  7 + 7 + 7 + 7 + 0.5 · 7 + 7 = 38.5
+  media:      38.5 / 5.5 = 7.00
+
+con la bonus:
+  numerador:  38.5 + 0.5 · 8 = 38.5 + 4 = 42.5
+  media:      42.5 / 5.5 = 7.73</pre>
+        <p>
+          Es decir, la bonus sube la media en su nota dividida entre 11: un 10 sube 0.91 puntos, y un 5 sube 0.45. La media no
+          pasa de 10.
+        </p>
+        <p>
+          Además, si hay empate para las <strong>matrículas de honor</strong>, se tiene en cuenta esta práctica.
+        </p>
+        <div class="note trap">
+          <span class="note-label">Sin reentrega</span>
+          <p>
+            Esta práctica no tiene reentrega: lo que se sube el 21 es lo que cuenta. Las entregas tardías, como siempre: con
+            12 horas o más de retraso se queda fuera del concurso, y con 36 o más resta además un punto (y otro más por cada
+            24 horas).
+          </p>
+        </div>
+      </section>
+
+      <section id="concurso">
+        <div class="sec-head">
+          <span class="num">05</span>
+          <h2 class="sec">El concurso</h2>
+        </div>
+        <p>
+          Cada grupo juega 500 partidas con vuestro jefe y vuestro adivino, con las condiciones de arriba (el adivino con
+          ruido 0.10 y los límites de tiempo). Las semillas son las mismas para todos y no las sabéis, así que no sirve de
+          nada preparar partidas concretas. Se ordena a los grupos por su <strong>media de puntos</strong>, de menos a más.
+        </p>
+        <p>
+          <code>comparar.py</code> mide exactamente lo mismo con otras semillas, y <code>comprobar.py</code> comprueba
+          vuestra entrega con las reglas del concurso. Os recomiendo lanzarlo antes de subir nada.
+        </p>
+        <div class="note trap">
+          <span class="note-label">Lo de siempre</span>
+          <p>
+            Un equipo que lanza una excepción en el concurso queda fuera de él (y se queda sólo con la nota del trabajo). Y
+            ojo con el tiempo: el ordenador del concurso no tiene por qué ser más rápido que el vuestro, así que dejad margen
+            con los 5 segundos.
+          </p>
+        </div>
+      </section>
+
+      <section id="entrega">
+        <div class="sec-head">
+          <span class="num">06</span>
+          <h2 class="sec">Reglas de entrega</h2>
+        </div>
+        <p>
+          Esta práctica se desarrolla en <strong>grupos de 3 o 4 estudiantes</strong> y se entrega en el Campus Virtual
+          antes del <strong>lunes 21 de diciembre a las 23:59</strong>.
+        </p>
+        <div class="table-scroll">
+          <table class="ancha">
+            <thead><tr><th scope="col">Qué</th><th scope="col">Cómo exactamente</th></tr></thead>
+            <tbody>
+              <tr><td>Archivo de la práctica</td><td><code>practicabonus-grupoYY.zip</code>, donde <code>YY</code> es la letra de vuestro grupo.</td></tr>
+              <tr><td>Vuestro equipo</td><td>La carpeta <code>grupoYY/</code>, con vuestra letra en lugar de <code>YY</code>, con <code>agentes(vectores)</code> en su <code>__init__.py</code> devolviendo <code>(jefe, adivino)</code>.</td></tr>
+              <tr><td>El diario</td><td>Un <code>diario.md</code> corto: qué habéis probado, por qué, y qué salió al medirlo con <code>comparar.py</code> (pegad las tablas). Una entrada por idea basta.</td></tr>
+              <tr><td>Raíz del zip</td><td>La carpeta <code>grupoYY/</code> y el <code>diario.md</code>. Ni <code>codigo_secreto/</code> ni <code>.venv/</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Todas las prácticas serán comprobadas para la detección de plagios.
+        </p>
+
+        <h3 class="label">Antes de subir el zip</h3>
+        <ul class="check" data-guardar="bonus-zip">
+          <li>La carpeta lleva vuestra letra en lugar de <code>YY</code>, y los programas la importan con ese nombre.</li>
+          <li><code>comprobar.py</code> dice "Todo bien", o habéis mirado cada OJO.</li>
+          <li>La pista más lenta está lejos de los 5 segundos.</li>
+          <li>El adivino sólo usa los cosenos del objeto que recibe, y no comparte nada con el jefe.</li>
+          <li>No hay más dependencias que numpy.</li>
+          <li>Está el <code>diario.md</code>, con las tablas de <code>comparar.py</code> de lo que habéis probado.</li>
+          <li>Al abrir el zip aparecen <code>grupoYY/</code> y <code>diario.md</code> en la raíz, y nada más.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <aside class="rail">
+      <div class="rail-inner">
+        <nav aria-labelledby="en-esta-pagina">
+          <h2 id="en-esta-pagina">Contenido</h2>
+          <ol>
+            <li><a href="#que-se-pide">Qué se pide</a></li>
+            <li><a href="#condiciones">Las condiciones</a></li>
+            <li><a href="#reglas">Lo que vale y lo que no</a></li>
+            <li><a href="#evaluacion">Cómo se evalúa</a></li>
+            <li><a href="#concurso">El concurso</a></li>
+            <li><a href="#entrega">Reglas de entrega</a></li>
+          </ol>
+        </nav>
+        <nav aria-labelledby="de-la-practica">
+          <h2 id="de-la-practica">Práctica bonus</h2>
+          <ol>
+            <li><a href="practica-bonus.html" aria-current="page"><span>00</span>El enunciado</a></li>
+            <li><a href="../guias/codigo-secreto-paso-a-paso.html"><span>01</span>Práctica bonus paso a paso</a></li>
+          </ol>
+        </nav>
+        <div class="note mine rail-nota">
+          <span class="note-label">El tema</span>
+          <p style="margin:0">
+            <a href="../guias/bonus/index.html">Juegos de lenguaje</a>: Código Secreto, palabras como vectores, estrategias,
+            modelos de lenguaje y un simulador para jugar en la página.
+          </p>
+        </div>
+        <div class="note mine rail-nota">
+          <span class="note-label">Dudas</span>
+          <p style="margin:0">
+            <a href="mailto:pabgut02@ucm.es">pabgut02@ucm.es</a>. Mejor con la semilla de la partida en la mano.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!--ICI:FOOT-->
+  <footer class="page">
+    <p>
+      <strong>Ingeniería de Comportamientos Inteligentes</strong> · Curso 2026 – 2027 ·
+      Facultad de Informática, Universidad Complutense de Madrid.
+    </p>
+    <p>
+      Pablo Gutiérrez Sánchez · despacho 409 ·
+      <a href="mailto:pabgut02@ucm.es">pabgut02@ucm.es</a> ·
+      <a href="../index.html#profesor">tutorías</a>
+    </p>
+    <p class="fine">
+      Los comunicados oficiales y las entregas van por el Campus Virtual: esta wiki es el material de consulta. Última actualización: 9 de diciembre de 2026.
+    </p>
+    <p class="credito">
+      Los enunciados están adaptados del material original de Juan A. Recio-García. El simulador es una
+      adaptación del motor de la competición <em>Ms. Pac-Man vs Ghosts</em> (Piers R. Williams,
+      University of Essex) realizada en el grupo GAIA de la UCM, y se distribuye bajo GNU GPL v3.
+    </p>
+  </footer>
+  <!--/ICI:FOOT-->
+</div>
+
+<script src="../assets/js/ici.js" defer></script>
+</body>
+</html>

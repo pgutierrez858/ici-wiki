@@ -3102,6 +3102,11 @@ figure.cn-fig { max-width: 46rem; }
 .cn-th.cn-R { color: var(--cn-r); } .cn-th.cn-A { color: var(--cn-a); } .cn-th.cn-N { color: var(--ink-3); } .cn-th.cn-X { color: var(--ink); text-decoration: underline; }
 .demo-controls:empty { display: none; }
 .cn-arco.grueso { stroke-width: 3; }
+.cn-vec.cn-antes { opacity: .45; stroke-dasharray: 5 3; }
+.cn-frase { font-size: 15px; }
+.cn-fr-gris { fill: var(--ink-3); }
+.cn-fr-comp { fill: var(--ink); font-weight: 700; }
+.cn-fr-centro { fill: var(--cn-r); font-weight: 700; }
 @media (max-width: 560px) {
   .cn-puestos .demo-grupo { flex-direction: column; align-items: stretch; gap: .2rem; }
   .cn-puestos th, .cn-puestos td { padding-right: .35rem; vertical-align: top; }

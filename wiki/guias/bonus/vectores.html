@@ -7,7 +7,7 @@
 <!-- página publicada -->
 <!--/ICI:HEAD-->
 <title>Palabras como vectores · Tema bonus · ICI</title>
-<meta name="description" content="Embeddings para Código Secreto: de contar con qué palabras sale cada una a los vectores de fastText, el coseno con sus cuentas paso a paso, cómo ordena el tablero el que adivina y las pegas de los vectores (palabras con dos sentidos, contrarios que salen cerca y sesgos del texto), con ejemplos interactivos.">
+<meta name="description" content="Embeddings para Código Secreto: de contar con qué palabras sale cada una a los vectores de fastText, el coseno con sus cuentas paso a paso, cómo se aprenden los vectores con el juego de adivinar las compañías de word2vec, cómo ordena el tablero el que adivina y las pegas de los vectores (palabras con dos sentidos, contrarios que salen cerca y sesgos del texto), con ejemplos interactivos.">
 <meta name="author" content="Pablo Gutiérrez Sánchez">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
@@ -163,23 +163,24 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
         </p>
 <pre class="cuenta">coseno(playa, arena)
   arriba:  4 · 3 + 1 · 1   = 13
-  ‖playa‖: √(4² + 1²) = √17 = 4,12
-  ‖arena‖: √(3² + 1²) = √10 = 3,16
-  coseno:  13 / (4,12 · 3,16) = 13 / 13,04 = 1,00
+  ‖playa‖: √(4² + 1²) = √17 = 4.12
+  ‖arena‖: √(3² + 1²) = √10 = 3.16
+  coseno:  13 / (4.12 · 3.16) = 13 / 13.04 = 1.00
 
 coseno(playa, cajero)
   arriba:   4 · 0 + 1 · 4    = 4
   ‖cajero‖: √(0² + 4²) = √16 = 4
-  coseno:   4 / (4,12 · 4) = 4 / 16,49 = 0,24</pre>
+  coseno:   4 / (4.12 · 4) = 4 / 16.49 = 0.24</pre>
         <p>
           El coseno va de −1 a 1. Un 1 es la misma dirección (playa y arena, casi), un 0 es que no tienen nada que ver, y
-          un número negativo es que apuntan hacia lados contrarios. Con palabras reales casi todo sale entre −0,3 y 0,8.
+          un número negativo es que apuntan hacia lados contrarios. Con palabras reales casi todo sale entre −0.3 y 0.8.
         </p>
         <h3>Los vectores de verdad</h3>
         <p>
           Nadie cuenta a mano con "agua" y "dinero": los vectores que usamos tienen 300 números por palabra, y esos 300
           números no tienen nombre. Los aprende un programa leyendo miles de millones de frases, ajustando el vector de cada
-          palabra para que sirva para adivinar qué palabras salen a su alrededor. A estos vectores se les llama
+          palabra para que sirva para adivinar qué palabras salen a su alrededor (cómo lo hace lo vemos en la sección
+          siguiente). A estos vectores se les llama
           <strong>vectores de palabras</strong> (word embeddings). Los primeros que se usaron de forma masiva fueron los de
           word2vec, de 2013 <!--cite mikolov-word2vec--><span class="cita">[<a href="#ref-mikolov-word2vec" id="cita-mikolov-word2vec">3</a>]</span><!--/cite-->, y los nuestros son los de fastText en castellano <!--cite grave-fasttext--><span class="cita">[<a href="#ref-grave-fasttext" id="cita-grave-fasttext">4</a>]</span><!--/cite-->, aprendidos
           sobre páginas web y la Wikipedia, que Facebook AI Research publica con licencia CC&nbsp;BY-SA&nbsp;3.0.
@@ -231,26 +232,248 @@ coseno(playa, cajero)
             <span class="demo-label">Ejemplo interactivo</span>
             <h3>El coseno entre dos palabras, y sus vecinas</h3>
           </div>
-          <div class="demo-stage"><p class="demo-nojs">Este ejemplo necesita JavaScript. Con los vectores del simulador, coseno(playa, arena) = 0,51 y coseno(playa, barco) = 0,31.</p></div>
+          <div class="demo-stage"><p class="demo-nojs">Este ejemplo necesita JavaScript. Con los vectores del simulador, coseno(playa, arena) = 0.51 y coseno(playa, barco) = 0.31.</p></div>
           <div class="demo-controls"></div>
           <p class="demo-read" role="status" aria-live="polite"></p>
         </div>
       </section>
 
-      <section id="sumar" data-corto="Sumar y restar">
+      <section id="aprender" data-corto="Cómo se aprenden">
         <div class="sec-head">
           <span class="num">03</span>
+          <h2 class="sec">De dónde salen los números</h2>
+        </div>
+        <p>
+          Hasta aquí he dicho que los vectores los aprende un programa leyendo frases, y dicho así suena un poco a magia.
+          La idea de word2vec <!--cite mikolov-word2vec mikolov-negativo--><span class="cita">[<a href="#ref-mikolov-word2vec">3</a>, <a href="#ref-mikolov-negativo" id="cita-mikolov-negativo">5</a>]</span><!--/cite--> es en realidad bastante sencilla: se le pone a la máquina un "juego" de
+          adivinar que en sí no le importa a nadie, y nos quedamos con lo que ha tenido que aprender para jugarlo bien.
+        </p>
+        <h3>El juego de adivinar las compañías</h3>
+        <p>
+          Cogemos una frase cualquiera, por ejemplo "las olas mojaron la arena de la playa", y nos fijamos en una palabra,
+          arena. Sus compañías son las palabras que tiene alrededor, hasta una distancia fija que se llama ventana. Con una
+          ventana de 2 palabras a cada lado, y saltándonos las que salen en todas partes (la, de, las...), que casi siempre se
+          descartan porque no dicen nada, las compañías de arena son olas, mojaron y playa:
+        </p>
+        <figure class="wide">
+          <figcaption>Las compañías de arena en una frase, y dos parejas inventadas con palabras al azar</figcaption>
+          <svg class="explica" viewBox="0 0 600 190" role="img" aria-label="La frase las olas mojaron la arena de la playa. Arena está resaltada en el centro; las, la, de y la están en gris porque se saltan; olas, mojaron y playa están unidas a arena con arcos. Debajo, las tres parejas buenas: arena con olas, arena con mojaron y arena con playa. Y dos parejas inventadas: arena con cajero y arena con tigre.">
+            <g class="mc-t cn-frase">
+              <text x="40" y="70" class="cn-fr-gris mc-centro">las</text>
+              <text x="105" y="70" class="cn-fr-comp mc-centro">olas</text>
+              <text x="185" y="70" class="cn-fr-comp mc-centro">mojaron</text>
+              <text x="255" y="70" class="cn-fr-gris mc-centro">la</text>
+              <text x="320" y="70" class="cn-fr-centro mc-centro">arena</text>
+              <text x="385" y="70" class="cn-fr-gris mc-centro">de</text>
+              <text x="435" y="70" class="cn-fr-gris mc-centro">la</text>
+              <text x="500" y="70" class="cn-fr-comp mc-centro">playa</text>
+            </g>
+            <path d="M 320 52 Q 212 0 105 52" class="cn-arco"/>
+            <path d="M 320 52 Q 252 18 185 52" class="cn-arco"/>
+            <path d="M 320 52 Q 410 10 500 52" class="cn-arco"/>
+            <text x="40" y="128" class="mc-t cn-t-vec">parejas buenas:</text>
+            <text x="190" y="128" class="mc-t">(arena, olas)   (arena, mojaron)   (arena, playa)</text>
+            <text x="40" y="168" class="mc-t cn-t-vec">parejas inventadas:</text>
+            <text x="190" y="168" class="mc-t">(arena, cajero)   (arena, tigre)</text>
+          </svg>
+        </figure>
+        <p>
+          De cada palabra de cada frase salen así unas cuantas parejas buenas, y el juego consiste en distinguirlas de
+          parejas inventadas, hechas con una palabra cualquiera cogida al azar, como (arena, cajero) o (arena, tigre). O sea,
+          la pregunta que tiene que contestar la máquina una y otra vez es "¿estas dos palabras salen juntas de verdad, o me
+          las he inventado?".
+        </p>
+        <h3>Centro y compañía: dos vectores por palabra</h3>
+        <p>
+          En cada pareja, las dos palabras hacen papeles distintos. En (arena, playa), arena es la palabra del centro, la que
+          estamos mirando, y playa es su compañía. Pero el programa recorre la frase palabra por palabra, y cuando llega a
+          playa los papeles se dan la vuelta: ahora playa es la del centro y arena una de sus compañías. Con la frase de antes
+          (ventana de 2 y sin contar las palabras que se saltan) quedaría así:
+        </p>
+<pre class="cuenta">centro olas     →  compañías mojaron, arena
+centro mojaron  →  compañías olas, arena, playa
+centro arena    →  compañías olas, mojaron, playa
+centro playa    →  compañías mojaron, arena</pre>
+        <p>
+          Como toda palabra hace los dos papeles muchísimas veces, word2vec le da dos vectores: uno de centro, que se usa
+          cuando la palabra es la que estamos mirando, y otro de compañía, que se usa cuando es la de al lado (o la palabra
+          al azar de una pareja inventada). No salen de ninguna fórmula: los dos empiezan con números al azar y se van
+          corrigiendo con el juego, cada uno cuando a su palabra le toca ese papel. Al final se guarda sólo uno de los dos
+          (en word2vec, el de centro) y el otro se tira, porque sólo servía para jugar.
+        </p>
+        <h3>Cómo contesta, y cómo aprende de sus fallos</h3>
+        <p>
+          Para contestar, la máquina hace la misma cuenta que la parte de arriba del coseno. Si llamamos <var>u</var> al
+          vector de centro de la palabra que estamos mirando y <var>v</var> al vector de compañía de la otra, multiplica los dos posición a posición y suma, lo que se escribe <var>u</var>&nbsp;·&nbsp;<var>v</var>
+          (el producto escalar), y ese número lo convierte en una probabilidad entre 0 y 1, que llamaremos <var>p</var>:
+        </p>
+<!--TEX p = \frac{1}{1 + e^{-u \cdot v}} --><div class="tex-bloque"><span class="katex-display fleqn"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>u</mi><mo>⋅</mo><mi>v</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">p = \frac{1}{1 + e^{-u \cdot v}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6973em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">u</span><span class="mbin mtight">⋅</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><!--/TEX-->
+        <p>
+          Es decir, cuanto más apunten <var>u</var> y <var>v</var> hacia el mismo sitio, más grande sale
+          <var>u</var>&nbsp;·&nbsp;<var>v</var> y más se acerca <var>p</var> a 1 ("sí, salen juntas"). Si apuntan a lados
+          contrarios, <var>p</var> se acerca a 0.
+        </p>
+        <p>
+          Para una pareja buena querríamos que <var>p</var> fuera 1, y para una inventada que fuera 0. Lo que le falte para
+          llegar es el error, y la máquina lo corrige moviendo <var>u</var> un poquito hacia la compañía, o lejos de la
+          palabra al azar. Si llamamos <var>z</var> al vector de compañía de la palabra al azar y α al tamaño del paso (la tasa de
+          aprendizaje, learning rate), las dos correcciones son:
+        </p>
+<pre class="cuenta">pareja buena:      u ← u + α · (1 − p) · v     (u se acerca a v)
+pareja inventada:  u ← u − α · p · z           (u se aleja de z)</pre>
+        <p>
+          A la vez, <var>v</var> se acerca a <var>u</var> y <var>z</var> se aleja, con la misma cuenta al revés. Esto
+          significa que cuanto más se equivoca, más grande es el paso: si en una pareja buena ya decía
+          <var>p</var>&nbsp;=&nbsp;0.99, casi no se mueve.
+        </p>
+        <p>
+          Para ilustrarlo, hagamos un paso a mano en dos dimensiones. Playa está en el centro, con
+          <var>u</var>&nbsp;=&nbsp;(0.3,&nbsp;0.7) de vector de centro; su compañía arena tiene de vector de compañía
+          <var>v</var>&nbsp;=&nbsp;(0.8,&nbsp;0.1), y la palabra al azar es cajero, con
+          <var>z</var>&nbsp;=&nbsp;(0,&nbsp;0.8). Al principio, por pura mala suerte del sorteo, playa se parece mucho más a
+          cajero (coseno 0.92) que a arena (0.50). Para que se note en el dibujo uso un paso grande, α&nbsp;=&nbsp;1 (en la
+          realidad son del orden de 0.05):
+        </p>
+<pre class="cuenta">pareja buena (playa, arena)
+  u · v:  0.3 · 0.8 + 0.7 · 0.1 = 0.24 + 0.07 = 0.31
+  p:      1 / (1 + e^−0.31) = 1 / 1.73 = 0.58
+  error:  1 − 0.58 = 0.42
+  u:      (0.3, 0.7) + 0.42 · (0.8, 0.1)
+        = (0.3 + 0.34, 0.7 + 0.04)
+        = (0.64, 0.74)
+
+pareja inventada (playa, cajero)
+  u · z:  0.64 · 0 + 0.74 · 0.8 = 0 + 0.59 = 0.59
+  p:      1 / (1 + e^−0.59) = 1 / 1.55 = 0.64
+  u:      (0.64, 0.74) − 0.64 · (0, 0.8)
+        = (0.64 − 0, 0.74 − 0.51)
+        = (0.64, 0.23)</pre>
+        <figure>
+          <figcaption>Un paso de aprendizaje: la flecha de playa se acerca a arena y se aleja de cajero</figcaption>
+          <svg class="explica" viewBox="0 0 530 300" role="img" aria-label="Plano con la flecha de arena casi horizontal, hacia la derecha, y la de cajero vertical, hacia arriba. La flecha de playa empieza cerca de cajero, en 0.3 y 0.7; tras la pareja buena pasa a 0.64 y 0.74, y tras la pareja inventada baja a 0.64 y 0.23, muy cerca de arena.">
+            <defs><marker id="cn-punta2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" class="cn-punta"/></marker></defs>
+            <g transform="translate(110 0)">
+            <line x1="60" y1="260" x2="330" y2="260" class="cn-eje"/>
+            <line x1="60" y1="260" x2="60" y2="30" class="cn-eje"/>
+            <g class="mc-t">
+              <text x="185" y="276" class="mc-centro">0.5</text><text x="310" y="276" class="mc-centro">1</text>
+              <text x="52" y="139" class="mc-dcha">0.5</text><text x="52" y="14" class="mc-dcha">1</text>
+            </g>
+            <line x1="60" y1="260" x2="135" y2="85" class="cn-vec b cn-antes" marker-end="url(#cn-punta2)"/>
+            <line x1="60" y1="260" x2="220" y2="75" class="cn-vec b cn-antes" marker-end="url(#cn-punta2)"/>
+            <path d="M 141 82 Q 178 66 212 72" class="cn-arco largo" marker-end="url(#cn-punta2)"/>
+            <path d="M 226 84 Q 240 140 226 192" class="cn-arco largo" marker-end="url(#cn-punta2)"/>
+            <line x1="60" y1="260" x2="220" y2="202" class="cn-vec b" marker-end="url(#cn-punta2)"/>
+            <line x1="60" y1="260" x2="260" y2="235" class="cn-vec" marker-end="url(#cn-punta2)"/>
+            <line x1="60" y1="260" x2="60" y2="60" class="cn-vec c" marker-end="url(#cn-punta2)"/>
+            <text x="52" y="64" class="mc-t cn-t-vec mc-dcha">cajero z (0, 0.8)</text>
+            <text x="266" y="240" class="mc-t cn-t-vec">arena v (0.8, 0.1)</text>
+            <text x="135" y="44" class="mc-t mc-centro">playa antes (0.3, 0.7)</text>
+            <text x="228" y="72" class="mc-t">tras el paso 1 (0.64, 0.74)</text>
+            <text x="228" y="200" class="mc-t cn-t-vec">playa después (0.64, 0.23)</text>
+            <text x="246" y="140" class="mc-t cn-t-arco">paso 2</text>
+            <text x="165" y="108" class="mc-t cn-t-arco mc-centro">paso 1</text>
+            </g>
+          </svg>
+        </figure>
+        <p>
+          Después de los dos pasos, coseno(playa, arena) ha subido de 0.50 a 0.98, y coseno(playa, cajero) ha bajado de 0.92
+          a 0.34. En el dibujo sólo se mueve playa, pero en el mismo paso los vectores de compañía de arena y de cajero
+          también se corrigen (arena hacia playa, cajero lejos), con la misma cuenta cambiando los papeles.
+        </p>
+        <p>
+          ¿Y por qué no basta con un vector por palabra? Con uno solo, la cuenta de <var>p</var> diría siempre que una
+          palabra sale mucho consigo misma, porque una flecha siempre apunta hacia donde apunta ella (el producto de un vector
+          consigo mismo es su longitud al cuadrado, así que <var>p</var> sale siempre 0.5 o más). Y en los textos casi nunca sale una palabra al
+          lado de sí misma. Con dos vectores, el de centro y el de compañía de playa pueden apuntar a sitios distintos y el
+          problema desaparece. La demo de abajo también lleva los dos, y dibuja los de centro.
+        </p>
+        <h3>Por qué acaban juntas las que se parecen</h3>
+        <p>
+          Un paso solo no dice mucho, pero el programa repite esto con cada palabra de cada frase, miles de millones de veces.
+          Cada vez que arena sale cerca de playa sus flechas se acercan un poco, y cada vez que le toca una palabra al azar se
+          separa un poco de ella. Lo curioso es lo que pasa con dos palabras que casi nunca salen en la misma frase, como arena
+          y toalla... que da igual, porque a las dos las arrastran hacia las mismas compañías (playa, sol, mar), así que
+          acaban apuntando hacia el mismo sitio. Es el "dime con quién andas" del principio, sólo que ahora nadie elige las
+          columnas "agua" y "dinero": el programa se inventa sus 300 direcciones, las que mejor le sirven para adivinar.
+        </p>
+        <h3>¿Y si la palabra al azar sí iba con ella?</h3>
+        <p>
+          Antes de empezar, el programa da una pasada al texto sólo para contar cuántas veces sale cada palabra (y quitarse
+          de encima las que salen poquísimo), y parejas no cuenta ninguna. Luego lee el texto de principio a fin, varias
+          veces, y cada vez que encuentra una pareja buena da su paso y, ahí mismo, sortea unas pocas palabras al azar para
+          las parejas inventadas (los vectores del simulador usaron 10). El sorteo sale de aquel conteo: las palabras
+          frecuentes tocan más, aunque algo menos de lo que les correspondería, porque se usa la frecuencia elevada a 3/4
+          (una palabra que sale 16 veces más que otra toca 8 veces más) <!--cite mikolov-negativo--><span class="cita">[<a href="#ref-mikolov-negativo">5</a>]</span><!--/cite-->. Y nadie comprueba
+          que la pareja inventada sea mala de verdad.
+        </p>
+        <p>
+          Así que puede tocar perfectamente (playa, agua), o incluso (playa, arena) justo después de haberlas acercado. Que
+          esto no lo estropee todo tiene dos explicaciones. La primera es que lo que cuenta es el saldo. Cada vez que playa
+          está en el centro, agua tiene las mismas papeletas que cuando lo está banco o tigre, porque el sorteo sólo mira lo
+          frecuente que es agua, y cada empujón es pequeñito. Si playa y agua además salen juntas de verdad, ganan los
+          acercamientos; si salen juntas lo mismo que saldrían por casualidad, se quedan más o menos en tablas. Esto significa
+          que la pregunta que contesta la máquina de verdad es si dos palabras salen juntas más de lo que saldrían por
+          casualidad.
+        </p>
+        <p>
+          La segunda tiene que ver con los dos vectores por palabra de más arriba. La pareja inventada (playa, agua) aleja el
+          vector de centro de playa del vector de compañía de agua, pero el vector de centro de agua no lo toca. Y el parecido
+          que usamos (el coseno, también en el simulador) se mide entre los vectores que se guardan, todos del mismo tipo
+          (en word2vec, los de centro), y esos se parecen cuando las dos
+          palabras tienen las mismas compañías, como pasaba con arena y toalla. Si playa y agua no coincidieran nunca en una
+          frase pero las dos fueran siempre con mar, olas o bañarse, acabarían juntas igualmente.
+        </p>
+        <p>
+          Y como el texto no hay que etiquetarlo a mano (cualquier frase vale como ejemplo), se puede entrenar con todo el
+          texto que se tenga. En la demo podéis verlo en pequeño, con 12 palabras de tres temas y vectores de 2 números para
+          que se puedan dibujar. Las frases son de mentira (tres palabras del mismo tema, desordenadas), y por cada pareja
+          buena se coge una palabra al azar de fuera de la frase (aquí sí lo miro, para que con tan pocas palabras el dibujo salga
+          limpio). Leed de 10 en 10 y fijaos en cuándo se forman los tres
+          grupos (suelen hacer falta entre 200 y 300 frases):
+        </p>
+        <div class="demo" data-cn="entrenar">
+          <div class="demo-head">
+            <span class="demo-label">Ejemplo interactivo</span>
+            <h3>Doce palabras aprendiendo su vector</h3>
+          </div>
+          <div class="demo-stage"><p class="demo-nojs">Este ejemplo necesita JavaScript. Doce palabras de tres temas (mar, dinero y animales) empiezan con flechas al azar y, tras leer unas 300 frases, las de cada tema apuntan hacia el mismo sitio.</p></div>
+          <div class="demo-controls"></div>
+          <p class="demo-read" role="status" aria-live="polite"></p>
+        </div>
+        <h3>Lo que añade fastText</h3>
+        <p>
+          Los vectores del simulador son de fastText <!--cite grave-fasttext bojanowski-subword--><span class="cita">[<a href="#ref-grave-fasttext">4</a>, <a href="#ref-bojanowski-subword" id="cita-bojanowski-subword">6</a>]</span><!--/cite-->, que juega a lo mismo con dos cambios. El primero
+          es que lo juega al revés: adivina la palabra del centro a partir de todas las de alrededor a la vez (lo que se llama
+          CBOW, y en este caso lo que se guarda es el vector de las palabras de alrededor), con una ventana de 5 palabras a cada lado y 10 palabras al azar cada vez. El segundo, que en castellano viene
+          muy bien, es que además de un vector por palabra aprende uno por cada trozo de 5 letras, y el vector de una palabra
+          es la suma del suyo y los de sus trozos (los signos &lt; y &gt; marcan dónde empieza y acaba la palabra):
+        </p>
+<pre class="cuenta">playa   → &lt;play  playa  laya&gt;
+playas  → &lt;play  playa  layas  ayas&gt;
+playera → &lt;play  playe  layer  ayera  yera&gt;</pre>
+        <p>
+          Esto significa que playa, playas y playera comparten trozos y se parecen desde el principio, y que una palabra que no
+          ha visto nunca (un plural raro, una errata) tiene vector igualmente, sumando sus trozos. En el simulador no lo
+          aprovechamos, porque me he quedado con una lista cerrada de palabras, y de ahí sale la última de las pegas de esta
+          página.
+        </p>
+      </section>
+
+      <section id="sumar" data-corto="Sumar y restar">
+        <div class="sec-head">
+          <span class="num">04</span>
           <h2 class="sec">Sumar y restar significados</h2>
         </div>
         <p>
           Como son vectores, se pueden sumar y restar, y lo curioso es que el resultado sigue teniendo sentido. El ejemplo
-          famoso <!--cite mikolov-regularidades--><span class="cita">[<a href="#ref-mikolov-regularidades" id="cita-mikolov-regularidades">5</a>]</span><!--/cite--> es coger el vector de "rey", quitarle el de "hombre", sumarle el de "mujer" y
+          famoso <!--cite mikolov-regularidades--><span class="cita">[<a href="#ref-mikolov-regularidades" id="cita-mikolov-regularidades">7</a>]</span><!--/cite--> es coger el vector de "rey", quitarle el de "hombre", sumarle el de "mujer" y
           buscar la palabra más cercana al resultado:
         </p>
-<pre class="cuenta">rey − hombre + mujer       → reina      (coseno 0,78)
-verano + frío − calor      → invierno   (0,83)
-playa + nieve − arena      → esquiar    (0,68)
-perro + gatito − gato      → cachorro   (0,91)</pre>
+<pre class="cuenta">rey − hombre + mujer       → reina      (coseno 0.78)
+verano + frío − calor      → invierno   (0.83)
+playa + nieve − arena      → esquiar    (0.68)
+perro + gatito − gato      → cachorro   (0.91)</pre>
         <p>
           Esto significa que en los vectores hay "direcciones" con significado: de hombre a mujer, de calor a frío, de adulto
           a cría. Nadie las ha programado, salen de cómo se usan las palabras.
@@ -258,7 +481,7 @@ perro + gatito − gato      → cachorro   (0,91)</pre>
         <p>
           Para Código Secreto la operación que más nos interesa es la más tonta, que es <strong>sumar sin restar</strong>. La
           suma de playa e isla (o su media, que apunta hacia el mismo sitio) es un vector "entre las dos", y la palabra más
-          cercana a ese punto es BAHÍA, con 0,84, seguida de costa. O sea, una pista para dos cartas a la vez. Con queso y
+          cercana a ese punto es BAHÍA, con 0.84, seguida de costa. O sea, una pista para dos cartas a la vez. Con queso y
           cebolla sale mozzarella, y luego mantequilla. Es la primera estrategia de la página siguiente, y también la más
           ingenua, porque no mira qué otras cartas hay en la mesa.
         </p>
@@ -275,7 +498,7 @@ perro + gatito − gato      → cachorro   (0,91)</pre>
 
       <section id="tablero" data-corto="Ordenar el tablero">
         <div class="sec-head">
-          <span class="num">04</span>
+          <span class="num">05</span>
           <h2 class="sec">Del coseno al tablero</h2>
         </div>
         <p>
@@ -294,20 +517,20 @@ perro + gatito − gato      → cachorro   (0,91)</pre>
         </p>
         <figure class="cn-fig">
           <figcaption>El tablero ordenado por coseno con MAR (aquí con tres decimales, porque hay empate a dos)</figcaption>
-          <ol class="cn-ranking"><li class="cn-fila cn-A"><span class="w">BARCO</span><span class="barra"><i style="width:100.0%"></i></span><span class="num">0,538</span><span class="tipo">azul</span></li><li class="cn-fila cn-R"><span class="w">PLAYA</span><span class="barra"><i style="width:99.5%"></i></span><span class="num">0,535</span><span class="tipo">rojo</span></li><li class="cn-fila cn-R"><span class="w">ISLA</span><span class="barra"><i style="width:93.2%"></i></span><span class="num">0,502</span><span class="tipo">rojo</span></li><li class="cn-fila cn-X"><span class="w">TIBURÓN</span><span class="barra"><i style="width:69.3%"></i></span><span class="num">0,373</span><span class="tipo">asesino</span></li><li class="cn-fila cn-N"><span class="w">LUNA</span><span class="barra"><i style="width:54.4%"></i></span><span class="num">0,293</span><span class="tipo">neutral</span></li><li class="cn-fila cn-R"><span class="w">PIRATA</span><span class="barra"><i style="width:54.0%"></i></span><span class="num">0,291</span><span class="tipo">rojo</span></li><li class="cn-fila cn-A"><span class="w">BANCO</span><span class="barra"><i style="width:16.5%"></i></span><span class="num">0,089</span><span class="tipo">azul</span></li><li class="cn-fila cn-N"><span class="w">GATO</span><span class="barra"><i style="width:0.0%"></i></span><span class="num">−0,030</span><span class="tipo">neutral</span></li></ol>
+          <ol class="cn-ranking"><li class="cn-fila cn-A"><span class="w">BARCO</span><span class="barra"><i style="width:100.0%"></i></span><span class="num">0.538</span><span class="tipo">azul</span></li><li class="cn-fila cn-R"><span class="w">PLAYA</span><span class="barra"><i style="width:99.5%"></i></span><span class="num">0.535</span><span class="tipo">rojo</span></li><li class="cn-fila cn-R"><span class="w">ISLA</span><span class="barra"><i style="width:93.2%"></i></span><span class="num">0.502</span><span class="tipo">rojo</span></li><li class="cn-fila cn-X"><span class="w">TIBURÓN</span><span class="barra"><i style="width:69.3%"></i></span><span class="num">0.373</span><span class="tipo">asesino</span></li><li class="cn-fila cn-N"><span class="w">LUNA</span><span class="barra"><i style="width:54.4%"></i></span><span class="num">0.293</span><span class="tipo">neutral</span></li><li class="cn-fila cn-R"><span class="w">PIRATA</span><span class="barra"><i style="width:54.0%"></i></span><span class="num">0.291</span><span class="tipo">rojo</span></li><li class="cn-fila cn-A"><span class="w">BANCO</span><span class="barra"><i style="width:16.5%"></i></span><span class="num">0.089</span><span class="tipo">azul</span></li><li class="cn-fila cn-N"><span class="w">GATO</span><span class="barra"><i style="width:0.0%"></i></span><span class="num">−0.030</span><span class="tipo">neutral</span></li></ol>
         </figure>
         <p>
-          ...Pues efectivamente, para los vectores MAR se parece un pelín más a BARCO (0,538) que a PLAYA (0,535). Vuestro
+          ...Pues efectivamente, para los vectores MAR se parece un pelín más a BARCO (0.538) que a PLAYA (0.535). Vuestro
           agente tocaría primero BARCO, que es azul, y el turno se acabaría ahí regalándole una carta al rival. Y detrás, el
-          TIBURÓN (el asesino) con 0,37 está por encima de PIRATA, con 0,29. Comparad con COSTA:
+          TIBURÓN (el asesino) con 0.37 está por encima de PIRATA, con 0.29. Comparad con COSTA:
         </p>
         <figure class="cn-fig">
           <figcaption>El tablero ordenado por coseno con COSTA. La línea discontinua es dónde para el agente con "COSTA 2"</figcaption>
-          <ol class="cn-ranking"><li class="cn-fila cn-R"><span class="w">ISLA</span><span class="barra"><i style="width:100.0%"></i></span><span class="num">0,78</span><span class="tipo">rojo</span></li><li class="cn-fila cn-R"><span class="w">PLAYA</span><span class="barra"><i style="width:81.2%"></i></span><span class="num">0,64</span><span class="tipo">rojo</span></li><li class="cn-fila cn-R cn-corte"><span class="w">PIRATA</span><span class="barra"><i style="width:36.9%"></i></span><span class="num">0,29</span><span class="tipo">rojo</span></li><li class="cn-fila cn-A"><span class="w">BARCO</span><span class="barra"><i style="width:34.4%"></i></span><span class="num">0,27</span><span class="tipo">azul</span></li><li class="cn-fila cn-N"><span class="w">LUNA</span><span class="barra"><i style="width:28.7%"></i></span><span class="num">0,22</span><span class="tipo">neutral</span></li><li class="cn-fila cn-X"><span class="w">TIBURÓN</span><span class="barra"><i style="width:23.6%"></i></span><span class="num">0,18</span><span class="tipo">asesino</span></li><li class="cn-fila cn-A"><span class="w">BANCO</span><span class="barra"><i style="width:0.6%"></i></span><span class="num">0,01</span><span class="tipo">azul</span></li><li class="cn-fila cn-N"><span class="w">GATO</span><span class="barra"><i style="width:0.0%"></i></span><span class="num">−0,25</span><span class="tipo">neutral</span></li></ol>
+          <ol class="cn-ranking"><li class="cn-fila cn-R"><span class="w">ISLA</span><span class="barra"><i style="width:100.0%"></i></span><span class="num">0.78</span><span class="tipo">rojo</span></li><li class="cn-fila cn-R"><span class="w">PLAYA</span><span class="barra"><i style="width:81.2%"></i></span><span class="num">0.64</span><span class="tipo">rojo</span></li><li class="cn-fila cn-R cn-corte"><span class="w">PIRATA</span><span class="barra"><i style="width:36.9%"></i></span><span class="num">0.29</span><span class="tipo">rojo</span></li><li class="cn-fila cn-A"><span class="w">BARCO</span><span class="barra"><i style="width:34.4%"></i></span><span class="num">0.27</span><span class="tipo">azul</span></li><li class="cn-fila cn-N"><span class="w">LUNA</span><span class="barra"><i style="width:28.7%"></i></span><span class="num">0.22</span><span class="tipo">neutral</span></li><li class="cn-fila cn-X"><span class="w">TIBURÓN</span><span class="barra"><i style="width:23.6%"></i></span><span class="num">0.18</span><span class="tipo">asesino</span></li><li class="cn-fila cn-A"><span class="w">BANCO</span><span class="barra"><i style="width:0.6%"></i></span><span class="num">0.01</span><span class="tipo">azul</span></li><li class="cn-fila cn-N"><span class="w">GATO</span><span class="barra"><i style="width:0.0%"></i></span><span class="num">−0.25</span><span class="tipo">neutral</span></li></ol>
         </figure>
         <p>
-          Con COSTA las dos primeras son vuestras y con mucha ventaja (0,64 frente a 0,27 de BARCO). La tercera también es
-          vuestra (PIRATA, 0,29), pero por los pelos: si dijerais "COSTA&nbsp;3" dependeríais de una diferencia de 0,02. Toda
+          Con COSTA las dos primeras son vuestras y con mucha ventaja (0.64 frente a 0.27 de BARCO). La tercera también es
+          vuestra (PIRATA, 0.29), pero por los pelos: si dijerais "COSTA&nbsp;3" dependeríais de una diferencia de 0.02. Toda
           la página siguiente va de decidir eso. Mientras, jugad con el tablero:
         </p>
         <div class="demo" data-cn="ranking">
@@ -315,14 +538,14 @@ perro + gatito − gato      → cachorro   (0,91)</pre>
             <span class="demo-label">Ejemplo interactivo</span>
             <h3>Cómo ordena el agente el tablero pequeño con vuestra pista</h3>
           </div>
-          <div class="demo-stage"><p class="demo-nojs">Este ejemplo necesita JavaScript. Con MAR la primera es BARCO (0,538), que es del rival; con COSTA salen ISLA (0,78) y PLAYA (0,64), y luego PIRATA (0,29) y BARCO (0,27).</p></div>
+          <div class="demo-stage"><p class="demo-nojs">Este ejemplo necesita JavaScript. Con MAR la primera es BARCO (0.538), que es del rival; con COSTA salen ISLA (0.78) y PLAYA (0.64), y luego PIRATA (0.29) y BARCO (0.27).</p></div>
           <div class="demo-controls"></div>
           <p class="demo-read" role="status" aria-live="polite"></p>
         </div>
         <div class="note tip">
           <span class="note-label">Una prueba rápida</span>
           <p>
-            Probad PEZ: el TIBURÓN sale primero con 0,82, así que cualquier pista de animales marinos aquí es jugarse la
+            Probad PEZ: el TIBURÓN sale primero con 0.82, así que cualquier pista de animales marinos aquí es jugarse la
             partida. Y probad VACACIONES, que para una persona va con PLAYA e ISLA y para los vectores sólo con PLAYA.
           </p>
         </div>
@@ -330,7 +553,7 @@ perro + gatito − gato      → cachorro   (0,91)</pre>
 
       <section id="pegas" data-corto="Las pegas">
         <div class="sec-head">
-          <span class="num">05</span>
+          <span class="num">06</span>
           <h2 class="sec">Lo que hay que saber de los vectores</h2>
         </div>
         <p>
@@ -338,9 +561,9 @@ perro + gatito − gato      → cachorro   (0,91)</pre>
           en Código Secreto se notan enseguida:
         </p>
         <ul>
-          <li>Una palabra, un vector, aunque tenga dos sentidos. Las vecinas de BANCO son cajero, sindicato, despacho, banquero..., todas de dinero. Sin embargo coseno(banco, parque) = 0,40, casi lo mismo que coseno(banco, dinero) = 0,41: el vector es una mezcla de los dos sentidos. Las cartas con dos sentidos (BANCO, GATO, LLAVE, PILA, MUÑECA...) son justo donde las personas sacan las mejores pistas, y donde la máquina se lía.</li>
-          <li>Los contrarios salen cerca. La palabra más cercana a FRÍO es calor, con 0,79. Tiene lógica (se dicen en las mismas frases: "hace frío", "hace calor"), pero significa que el coseno mide "de qué se habla", no "qué es lo mismo". En el juego no es malo del todo, porque CALOR es una pista perfectamente válida para FRÍO.</li>
-          <li>Heredan lo que hay en el texto. Si en internet ciertas profesiones salen casi siempre con un género, los vectores lo aprenden, y con ello los prejuicios (hay un artículo muy conocido de 2016 sobre esto <!--cite bolukbasi-sesgo--><span class="cita">[<a href="#ref-bolukbasi-sesgo" id="cita-bolukbasi-sesgo">6</a>]</span><!--/cite-->)
+          <li>Una palabra, un vector, aunque tenga dos sentidos. Las vecinas de BANCO son cajero, sindicato, despacho, banquero..., todas de dinero. Sin embargo coseno(banco, parque) = 0.40, casi lo mismo que coseno(banco, dinero) = 0.41: el vector es una mezcla de los dos sentidos. Las cartas con dos sentidos (BANCO, GATO, LLAVE, PILA, MUÑECA...) son justo donde las personas sacan las mejores pistas, y donde la máquina se lía.</li>
+          <li>Los contrarios salen cerca. La palabra más cercana a FRÍO es calor, con 0.79. Tiene lógica (se dicen en las mismas frases: "hace frío", "hace calor"), pero significa que el coseno mide "de qué se habla", no "qué es lo mismo". En el juego no es malo del todo, porque CALOR es una pista perfectamente válida para FRÍO.</li>
+          <li>Heredan lo que hay en el texto. Si en internet ciertas profesiones salen casi siempre con un género, los vectores lo aprenden, y con ello los prejuicios (hay un artículo muy conocido de 2016 sobre esto <!--cite bolukbasi-sesgo--><span class="cita">[<a href="#ref-bolukbasi-sesgo" id="cita-bolukbasi-sesgo">8</a>]</span><!--/cite-->)
 . En el simulador, además, he tenido que quitar de las pistas una lista de tacos e insultos, porque el texto es de internet y la máquina los diría tan tranquila.</li>
           <li>Lo que no está, no existe. La máquina se sabe unas 8&nbsp;800 palabras, en minúscula y casi todas en singular. Nombres propios (los vectores los guardan con mayúscula y aquí no están), expresiones de varias palabras o palabras nuevas no las conoce, y una persona las usaría sin pensar.</li>
         </ul>
@@ -358,6 +581,8 @@ perro + gatito − gato      → cachorro   (0,91)</pre>
           <li id="ref-salton-vsm">G. Salton, A. Wong y C. S. Yang. "A Vector Space Model for Automatic Indexing". <em>Communications of the ACM 18(11), 613–620</em>, 1975. <a class="volver" href="#cita-salton-vsm" aria-label="Volver a la cita">↩</a></li>
           <li id="ref-mikolov-word2vec">T. Mikolov, K. Chen, G. Corrado y J. Dean. "Efficient Estimation of Word Representations in Vector Space". <em>arXiv:1301.3781</em>, 2013. <a href="https://arxiv.org/abs/1301.3781">arxiv.org/abs/1301.3781</a> <a class="volver" href="#cita-mikolov-word2vec" aria-label="Volver a la cita">↩</a></li>
           <li id="ref-grave-fasttext">E. Grave, P. Bojanowski, P. Gupta, A. Joulin y T. Mikolov. "Learning Word Vectors for 157 Languages". <em>Proceedings of LREC 2018</em>, 2018. <a href="https://fasttext.cc/docs/en/crawl-vectors.html">fasttext.cc/docs/en/crawl-vectors.html</a> <a class="volver" href="#cita-grave-fasttext" aria-label="Volver a la cita">↩</a></li>
+          <li id="ref-mikolov-negativo">T. Mikolov, I. Sutskever, K. Chen, G. Corrado y J. Dean. "Distributed Representations of Words and Phrases and their Compositionality". <em>Advances in Neural Information Processing Systems 26 (NIPS 2013), 3111–3119</em>, 2013. <a href="https://arxiv.org/abs/1310.4546">arxiv.org/abs/1310.4546</a> <a class="volver" href="#cita-mikolov-negativo" aria-label="Volver a la cita">↩</a></li>
+          <li id="ref-bojanowski-subword">P. Bojanowski, E. Grave, A. Joulin y T. Mikolov. "Enriching Word Vectors with Subword Information". <em>Transactions of the Association for Computational Linguistics 5, 135–146</em>, 2017. <a href="https://aclanthology.org/Q17-1010/">aclanthology.org/Q17-1010</a> <a class="volver" href="#cita-bojanowski-subword" aria-label="Volver a la cita">↩</a></li>
           <li id="ref-mikolov-regularidades">T. Mikolov, W. Yih y G. Zweig. "Linguistic Regularities in Continuous Space Word Representations". <em>Proceedings of NAACL-HLT 2013, 746–751</em>, 2013. <a href="https://aclanthology.org/N13-1090/">aclanthology.org/N13-1090</a> <a class="volver" href="#cita-mikolov-regularidades" aria-label="Volver a la cita">↩</a></li>
           <li id="ref-bolukbasi-sesgo">T. Bolukbasi, K.-W. Chang, J. Zou, V. Saligrama y A. Kalai. "Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings". <em>NeurIPS 2016</em>, 2016. <a class="volver" href="#cita-bolukbasi-sesgo" aria-label="Volver a la cita">↩</a></li>
         </ol>
@@ -377,6 +602,7 @@ perro + gatito − gato      → cachorro   (0,91)</pre>
           <ol>
             <li><a href="#idea">La idea</a></li>
             <li><a href="#coseno">El coseno</a></li>
+            <li><a href="#aprender">Cómo se aprenden</a></li>
             <li><a href="#sumar">Sumar y restar</a></li>
             <li><a href="#tablero">Ordenar el tablero</a></li>
             <li><a href="#pegas">Las pegas</a></li>
@@ -410,7 +636,7 @@ perro + gatito − gato      → cachorro   (0,91)</pre>
       <a href="../../index.html#profesor">tutorías</a>
     </p>
     <p class="fine">
-      Los comunicados oficiales y las entregas van por el Campus Virtual: esta wiki es el material de consulta. Última actualización: 8 de diciembre de 2026.
+      Los comunicados oficiales y las entregas van por el Campus Virtual: esta wiki es el material de consulta. Última actualización: 9 de diciembre de 2026.
     </p>
     <p class="credito">
       Los enunciados están adaptados del material original de Juan A. Recio-García. El simulador es una
